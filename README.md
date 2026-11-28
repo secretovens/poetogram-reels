@@ -31,3 +31,5 @@ Owner approved: one still ink-sketch illustration on cream paper with exactly ON
 - `tools/sketch.py <scene> art/<scene>.png <seed>` draws scenes (add new scene functions to SCENES). `lines.json` + `tools/still.py lines.json <ids>` builds reels/covers.
 - Posting: 4 MAIN reels a day at 8:13 AM, 1:13 PM, 5:13 PM, 10:13 PM IST (queue fields: posted, media_id, posted_at, optional not_before). Owner posts his own reel at 8 PM; nothing between 7:30 and 9:30 PM.
 - Brand/plan doc: Claude Docs "its_poetogram — Brand Research & Reel Plan" (pillars, line formula, 5 checks).
+
+- 29 Nov: `figure()` helper (finer standing figure) + `floor()`; `SHIFT` in sketch.py lifts new scenes 90 px so the bottom band stays clear for the signature. still.py now sets text at 76 px (item `size` overrides) with balanced wrapping and shrinks only on height.

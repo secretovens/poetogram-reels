@@ -21,15 +21,14 @@ def page(it):
 html,body{{margin:0}} .p{{width:{W}px;height:{H}px;position:relative;overflow:hidden;background:#efe6d3}}
 .art{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
 .txt{{position:absolute;left:90px;right:90px;top:300px;height:520px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-family:NSD}}
-.l1{{color:{INK};font-weight:600;line-height:1.4;white-space:nowrap}} .l2{{color:{RED};font-weight:700;line-height:1.4;margin-top:.25em;white-space:nowrap}}
+.l1{{color:{INK};font-weight:600;line-height:1.42;text-wrap:balance}} .l2{{color:{RED};font-weight:700;line-height:1.42;margin-top:.35em;text-wrap:balance}}
 .sig{{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:600 50px Cav;color:{INK};opacity:.85;transform:rotate(-3deg)}}
 .sig b{{color:{RED};font-weight:600}}
 </style></head><body><div class="p"><img class="art" src="{art}">
-<div class="txt" id="t" style="font-size:68px"><div class="l1">{e(it['line1'])}</div><div class="l2">{e(it['line2'])}</div></div>
+<div class="txt" id="t" style="font-size:{it.get('size',76)}px"><div class="l1">{e(it['line1'])}</div><div class="l2">{e(it['line2'])}</div></div>
 <div class="sig">its<b>_</b>poetogram</div></div>
-<script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=68;
+<script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=parseInt(t.style.fontSize);
 while(t.scrollHeight>t.clientHeight+1&&s>36){{s-=2;t.style.fontSize=s+'px';}}
-for(const d of t.children){{while(d.scrollWidth>d.clientWidth+2&&s>36){{s-=2;t.style.fontSize=s+'px';}}}}
 document.body.dataset.ready=1;}});</script></body></html>"""
 
 def build(it, b, tmp):
