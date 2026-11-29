@@ -35,16 +35,29 @@ def build(it, b, tmp):
     fh = f"{tmp}/{it['id']}.html"; open(fh, "w").write(page(it))
     pg = b.new_page(viewport={"width": W, "height": H}); pg.goto("file://" + fh)
     pg.wait_for_selector("body[data-ready]", timeout=15000); pg.wait_for_timeout(150)
-    png = f"{tmp}/{it['id']}.png"; pg.screenshot(path=png); pg.close()
+    png = f"{tmp}/{it['id']}.png"; pg.screenshot(path=png)
+    rv = it.get("reveal")   # seconds: line 2 (the turn) fades in after line 1 has been read
+    if rv:
+        pg.evaluate("document.querySelector('.l2').style.visibility='hidden'"); pg.wait_for_timeout(50)
+        png1 = f"{tmp}/{it['id']}_l1.png"; pg.screenshot(path=png1)
+    pg.close()
+    DUR = float(it.get("dur", 10.0))
     wav = f"{tmp}/{it['id']}.wav"
     subprocess.run(["python3", os.path.join(HERE, "music3.py"), wav, str(it.get("seed", 7)), f"{DUR}", "", it.get("mood", "dark"), "soft"],
                    check=True, capture_output=True)
     N = int(DUR * 30); out = os.path.join(ROOT, "reels", it["id"] + ".mp4")
     vf = (f"scale=2160:3840,zoompan=z='1+0.04*on/{N}':d={N}:x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':s=1080x1920:fps=30,"
           f"format=yuv420p")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-t", f"{DUR}", "-i", png, "-i", wav,
-                    "-vf", vf, "-t", f"{DUR}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.3,afade=t=out:st=8.6:d=1.4", "-ar", "48000",
+    if rv:
+        ins = ["-loop", "1", "-framerate", "30", "-t", f"{DUR}", "-i", png1, "-loop", "1", "-framerate", "30", "-t", f"{DUR}", "-i", png, "-i", wav]
+        zp = vf.replace("scale=2160:3840,", "").replace(f"d={N}", "d=1")
+        fl = ["-filter_complex", f"[0:v]scale=2160:3840[a];[1:v]scale=2160:3840,format=rgba,fade=in:st={rv}:d=0.7:alpha=1[b];[a][b]overlay=format=auto,{zp}[v]",
+              "-map", "[v]", "-map", "2:a"]
+    else:
+        ins = ["-loop", "1", "-framerate", "30", "-t", f"{DUR}", "-i", png, "-i", wav]; fl = ["-vf", vf]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins,
+                    *fl, "-t", f"{DUR}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
+                    "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.3,afade=t=out:st={DUR-1.4}:d=1.4", "-ar", "48000",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True, capture_output=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", os.path.join(ROOT, "covers", it["id"] + ".jpg")], check=True)
     print("ok", it["id"], flush=True)

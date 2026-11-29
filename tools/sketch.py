@@ -396,6 +396,172 @@ SCENES = {"umbrella": sc_umbrella, "phone": sc_phone, "tape": sc_tape, "candle":
 
 SHIFT = {"smile": -90, "strings": -90, "lines": -90, "letters": -90}
 
+# ---------- v3 helpers (30 Nov): bigger, bolder scenes ----------
+def arm(p0, c, p1, s=1.0, op=1):
+    """sleeved arm: thick ink outline with paper core."""
+    d = f"M{p0} Q{c} {p1}"
+    return stroke(d, 10*s, INK, op) + stroke(d, 4.5*s, PAPER, op)
+
+def hand(x, y, s=1.0, op=1):
+    return f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{10*s:.0f}" fill="{PAPER}" stroke="{INK}" stroke-width="{3*s:.1f}" opacity="{op}"/>'
+
+def head(x, y, s=1.0, tilt=0, f=1):
+    """faceless head with hair cap and ear, tilt in degrees."""
+    return (f'<g transform="rotate({tilt} {x:.0f} {y:.0f})">'
+            f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{25*s:.0f}" ry="{30*s:.0f}" fill="{PAPER}" stroke="{INK}" stroke-width="{4*s:.1f}"/>'
+            + stroke(f"M{x-25*s:.0f},{y-4*s:.0f} Q{x-24*s:.0f},{y-36*s:.0f} {x+2*s:.0f},{y-33*s:.0f} Q{x+28*s:.0f},{y-30*s:.0f} {x+26*s:.0f},{y-2*s:.0f} Q{x+12*s*f:.0f},{y-20*s:.0f} {x-6*s*f:.0f},{y-16*s:.0f} Q{x-18*s:.0f},{y-12*s:.0f} {x-25*s:.0f},{y+8*s:.0f} Z", 3*s, INK, 1, INK)
+            + stroke(f"M{x-12*s*f:.0f},{y-2*s:.0f} q{-7*s*f:.0f},4 0,{13*s:.0f}", 2.5*s) + '</g>')
+
+def sc_shadow(r):
+    """उसका जवाब ज़रा देर से आया — he sits on the floor with a red-lit phone; his shadow on the wall grows into a giant."""
+    g = []; base = 1690
+    g.append(floor(base)); g.append(stroke(f"M60,{base-34} L1020,{base-34}", 2, INK, .4))
+    # window, night, top right
+    g.append(stroke("M780,1010 L980,1010 L980,1240 L780,1240 Z M880,1010 L880,1240 M780,1125 L980,1125", 5))
+    g.append('<path d="M784,1014 h192 v222 h-192 Z" fill="url(#hatch)" opacity=".6"/>')
+    g.append(f'<circle cx="935" cy="1060" r="22" fill="{PAPER}"/><circle cx="946" cy="1052" r="20" fill="url(#hatch)"/>')
+    # THE SHADOW: huge, stretched, hunched, long fingers reaching forward
+    shp = ('<ellipse cx="330" cy="1128" rx="92" ry="104"/><rect x="290" y="1200" width="80" height="40"/>'
+           '<path d="M150,1700 Q110,1460 190,1300 Q240,1220 330,1214 Q430,1218 480,1290 Q520,1350 540,1420 Q560,1560 590,1700 Z"/>'
+           '<path d="M420,1260 Q560,1200 690,1236 L700,1270 Q570,1250 450,1320 Z"/>')
+    fingers = "".join(f'<path d="M680,{y0} Q{740+k*6},{y0-14+k*8} {790+k*8},{y0+6+k*16}" stroke="black" stroke-width="16" stroke-linecap="round" fill="none"/>' for k, y0 in enumerate((1236, 1248, 1260, 1270)))
+    g.append(f'<mask id="shm"><rect width="{W}" height="{H}" fill="black"/><g fill="white">{shp}</g><g>{fingers.replace("black","white")}</g></mask>')
+    g.append(f'<g mask="url(#shm)" filter="url(#wash)"><rect width="{W}" height="{H}" fill="url(#hatch)" opacity=".85"/><rect width="{W}" height="{H}" fill="url(#hatch2)" opacity=".6"/></g>')
+    # the man, seated on the floor, side view facing right, knees up, phone at knees
+    cx = 500; s = 1.25
+    def P(dx, dy): return f"{cx+dx*s:.0f},{base+dy*s:.0f}"
+    g.append(stroke(f"M{P(-80,0)} Q{P(-100,-110)} {P(-70,-210)} Q{P(-40,-250)} {P(10,-236)} L{P(40,-120)} L{P(-10,0)} Z", 4.5*s, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M{P(-20,-4)} L{P(80,-150)} L{P(120,-148)} L{P(138,-10)} L{P(176,-6)} M{P(-6,-40)} L{P(90,-160)}", 6*s, INK, 1, PAPER))
+    g.append(stroke(f"M{P(130,-14)} q24,-2 50,6", 7*s))
+    g.append(head(cx + 6*s, base - 270*s, s, 24, 1))
+    g.append(arm(P(0, -222), P(40, -180), P(104, -176), s))
+    # RED phone + glow on his face
+    px, py = cx + 118*s, base - 186*s
+    g.append(f'<ellipse cx="{px:.0f}" cy="{py-10:.0f}" rx="70" ry="50" fill="{RED}" opacity=".16" filter="url(#wash)"/>')
+    g.append(f'<g transform="rotate(-30 {px:.0f} {py:.0f})"><rect x="{px-16:.0f}" y="{py-30:.0f}" width="32" height="58" rx="6" fill="{RED}" stroke="{INK}" stroke-width="3"/></g>')
+    g.append(hand(px - 10, py + 10, s))
+    # the waiting bubble: three dots, "typing..." that never ends
+    bx, by_ = px + 150, py - 190
+    g.append(stroke(f"M{bx-70},{by_-36} h140 q20,0 20,20 v32 q0,20 -20,20 h-96 l-26,22 l4,-22 h-22 q-20,0 -20,-20 v-32 q0,-20 20,-20 Z", 3.5, INK, 1, PAPER))
+    for k in (-34, 0, 34): g.append(f'<circle cx="{bx+k}" cy="{by_}" r="8" fill="{INK}" opacity="{.35 if k else .6}"/>')
+    # clock on floor-side table: late
+    return "".join(g)
+
+def sc_tea(r):
+    """माफ़ी माँगनी थी, तो बस पहले से ज़्यादा ख़याल रखने लगे — he quietly sets a red cup of tea beside the one he hurt."""
+    g = []; base = 1700
+    g.append(floor(base))
+    # window behind the table
+    g.append(stroke("M610,1030 L930,1030 L930,1330 L610,1330 Z M770,1030 L770,1330 M610,1180 L930,1180", 5))
+    g.append('<path d="M614,1034 h312 v292 h-312 Z" fill="url(#hatch2)" opacity=".35"/>')
+    g.append(stroke("M590,1030 Q620,1170 590,1340 M950,1030 Q920,1170 950,1340", 3, INK, .7))   # curtains
+    # table
+    ty = base - 250
+    g.append(stroke(f"M520,{ty} L1000,{ty} L1000,{ty+20} L520,{ty+20} Z", 4, INK, 1, "url(#hatch2)"))
+    g.append(stroke(f"M550,{ty+20} L550,{base} M970,{ty+20} L970,{base}", 6))
+    # seated person (the hurt one), facing the window, back to him, head resting on hand
+    sx = 800; s = 1.2
+    def Q(dx, dy): return f"{sx+dx*s:.0f},{base+dy*s:.0f}"
+    g.append(stroke(f"M{Q(-90,-160)} L{Q(40,-160)} M{Q(-80,-160)} L{Q(-84,0)} M{Q(30,-160)} L{Q(34,0)} M{Q(-90,-160)} L{Q(-104,-330)}", 5))
+    g.append(stroke(f"M{Q(-70,-164)} Q{Q(-88,-280)} {Q(-50,-350)} Q{Q(-10,-376)} {Q(30,-344)} Q{Q(54,-270)} {Q(30,-164)} Z", 4.5*s, INK, 1, "url(#hatch2)"))
+    g.append(stroke(f"M{Q(0,-160)} L{Q(70,-150)} L{Q(74,-12)} M{Q(-20,-150)} L{Q(56,-140)} L{Q(56,-12)}", 5*s, INK, 1, PAPER))
+    g.append(head(sx - 2*s, base - 392*s, s, 18, 1))
+    g.append(arm(Q(10, -330), Q(60, -290), Q(56, -250) if False else f"{sx+30*s:.0f},{ty-4:.0f}", s))   # elbow on table
+    # him: standing at left, leaning a little, setting the cup down — never a word
+    g.append(figure(360, base - 2, 1.38, 1, "reach", "hatch"))
+    # RED cup with steam, on the table edge near the seated one
+    cx, cy = 360 + 118*1.38, ty - 4
+    cup = f"M{cx-6:.0f},{cy-62} L{cx+62:.0f},{cy-62} L{cx+54:.0f},{cy} L{cx+2:.0f},{cy} Z"
+    g.append(f'<g filter="url(#wash)"><path d="{cup}" fill="{RED}"/></g>' + stroke(cup, 3))
+    g.append(stroke(f"M{cx+62:.0f},{cy-50} q26,6 18,26 q-6,12 -22,8", 5, RED, 1))
+    g.append(stroke(f"M{cx-20:.0f},{cy} L{cx+86:.0f},{cy}", 3))   # saucer
+    for k in (12, 32, 50):
+        g.append(stroke(f"M{cx+k:.0f},{cy-76} q-12,-24 0,-44 q12,-20 0,-44", 2.2, INK, .55))
+    # a folded note left unsent on the floor near his feet (the apology he never said)
+    nx, ny = 210, base - 12
+    g.append(f'<g transform="rotate(-14 {nx} {ny})">' + stroke(f"M{nx-36},{ny-16} h72 v28 h-72 Z", 2.5, INK, .9, PAPER) + stroke(f"M{nx-26},{ny-4} q8,-6 16,0 t16,0 t16,0", 1.6, INK, .6) + '</g>')
+    return "".join(g)
+
+def sc_burden(r):
+    """सबसे भारी बोझ, वो फ़ैसला जो हम लेते ही नहीं — at a fork in the road, bent under a red sack, not moving."""
+    g = []; base = 1700; vx = 540
+    hz = 1180
+    g.append(stroke(f"M60,{hz} L1020,{hz}", 2, INK, .45))
+    g.append(stroke(f"M200,{base+40} Q480,1520 560,1420 Q470,1300 300,{hz}", 4))
+    g.append(stroke(f"M900,{base+40} Q700,1520 680,1420 Q760,1300 880,{hz}", 4))
+    g.append(stroke(f"M620,1400 Q560,1300 420,{hz} M620,1400 Q680,1300 770,{hz}", 3.5))
+    for (x, y) in ((560, 1330), (520, 1270), (480, 1220), (690, 1330), (725, 1270), (750, 1220)):
+        g.append(stroke(f"M{x},{y} l{-8 if x < 620 else 8},-18", 3, INK, .5))
+    g.append(stroke(f"M540,1440 L540,1410", 0.1))
+    for k in range(4):
+        t = k / 4
+        g.append(stroke(f"M{620+20*k:.0f},{base+20-80*k:.0f} l{-4},-30", 4, INK, .5))
+    g.append(stroke(f"M60,{hz} Q160,{hz-60} 260,{hz-10} M780,{hz-6} Q900,{hz-70} 1020,{hz-20}", 3, INK, .6))
+    # signpost: two blank arrows
+    sx = 880
+    g.append(stroke(f"M{sx},{base-30} L{sx},{base-520}", 7))
+    g.append(stroke(f"M{sx-6},{base-500} L{sx+170},{base-500} L{sx+200},{base-470} L{sx+170},{base-440} L{sx-6},{base-440} Z", 4, INK, 1, PAPER))
+    g.append(stroke(f"M{sx+6},{base-420} L{sx-150},{base-420} L{sx-180},{base-390} L{sx-150},{base-360} L{sx+6},{base-360} Z", 4, INK, 1, PAPER))
+    g.append(stroke(f"M{sx+30},{base-470} q20,-8 40,0 t40,0 M{sx-40},{base-390} q-20,-8 -40,0 t-40,0", 2, INK, .45))
+    # him: bent forward, knees soft, carrying a red sack bigger than himself
+    fx = 330; s = 1.1
+    def P(dx, dy): return f"{fx+dx*s:.0f},{base+dy*s:.0f}"
+    g.append(stroke(f"M{P(-30,-150)} L{P(-46,-14)} L{P(-14,-14)} L{P(-4,-110)} L{P(10,-110)} L{P(24,-14)} L{P(54,-14)} L{P(30,-150)} Z", 4*s, INK, 1, PAPER))
+    g.append(stroke(f"M{P(-50,-14)} Q{P(-56,0)} {P(-44,0)} L{P(-12,0)} L{P(-14,-14)} Z M{P(22,-14)} L{P(22,0)} L{P(64,0)} Q{P(66,-10)} {P(54,-14)} Z", 3.5*s, INK, 1, INK))
+    torso = f"M{P(-34,-150)} L{P(36,-150)} Q{P(70,-210)} {P(84,-262)} L{P(20,-300)} Q{P(-30,-230)} {P(-34,-150)} Z"
+    # sack first (behind torso)
+    sk = f"M{P(-150,-260)} Q{P(-200,-420)} {P(-60,-520)} Q{P(60,-600)} {P(150,-500)} Q{P(210,-420)} {P(110,-300)} Q{P(20,-220)} {P(-60,-230)} Q{P(-130,-230)} {P(-150,-260)} Z"
+    g.append(f'<path d="{sk}" fill="{PAPER}"/><g filter="url(#wash)"><path d="{sk}" fill="{RED}"/></g>')
+    g.append(f'<path d="{sk}" fill="url(#rhatch)" opacity=".4"/>' + stroke(sk, 4))
+    g.append(stroke(f"M{P(-40,-480)} Q{P(10,-500)} {P(60,-470)} M{P(-100,-380)} Q{P(-60,-400)} {P(-20,-372)}", 2.5, INK, .5))
+    g.append(stroke(f"M{P(150,-500)} Q{P(176,-540)} {P(196,-520)} Q{P(186,-500)} {P(160,-496)}", 4))   # tied knot
+    g.append(stroke(torso, 4*s, INK, 1, "url(#hatch)"))
+    g.append(head(fx + 108*s, base - 286*s, s, 52, 1))
+    # strap over shoulder + both hands gripping it at chest
+    g.append(stroke(f"M{P(70,-260)} Q{P(40,-330)} {P(-10,-300)}", 6, INK))
+    g.append(arm(P(60, -250), P(96, -200), P(66, -176), s))
+    g.append(hand(fx + 64*s, base - 172*s, s))
+    g.append(f'<ellipse cx="{fx+8}" cy="{base+8}" rx="120" ry="10" fill="url(#hatch)" opacity=".6"/>')
+    return "".join(g)
+
+def sc_sieve(r):
+    """तारीफ़ पर शक, कमी पर फ़ौरन यक़ीन — praise slips fall through his sieve; the one red stone stays."""
+    g = []; base = 1710; cx = 540; s = 1.42
+    g.append(floor(base))
+    # falling paper slips above (praise), tiny stars doodled on them
+    slips = [(380, 1010, 20), (520, 960, -14), (660, 1030, 34), (470, 1110, -30), (610, 1150, 10), (720, 1110, -6), (400, 1190, 40)]
+    for (x, y, a) in slips:
+        g.append(f'<g transform="rotate({a} {x} {y})">' + stroke(f"M{x-30},{y-18} h60 v36 h-60 Z", 2.6, INK, .95, PAPER)
+                 + stroke(f"M{x-6},{y-8} l4,8 l9,1 l-7,6 l2,9 l-8,-5 l-8,5 l2,-9 l-7,-6 l9,-1 Z", 1.6, INK, .7) + '</g>')
+    # him, holding a big sieve at his waist with both hands
+    g.append(figure(cx, base - 2, s, 1, None, "hatch"))
+    sy = base - 190*s; rx, ry = 210, 58
+    # slips that already fell through, lying below the sieve and drifting
+    for (x, y, a) in ((360, base - 14, 8), (450, base - 8, -20), (700, base - 12, 26), (780, base - 10, -8), (610, base - 300, 50), (300, base - 220, -40)):
+        g.append(f'<g transform="rotate({a} {x} {y})">' + stroke(f"M{x-28},{y-16} h56 v32 h-56 Z", 2.4, INK, .85, PAPER)
+                 + stroke(f"M{x-6},{y-7} l4,7 l8,1 l-6,5 l2,8 l-8,-4 l-7,4 l2,-8 l-6,-5 l8,-1 Z", 1.4, INK, .6) + '</g>')
+    # sieve: rim + mesh (clipped), drawn in front of him
+    g.append(f'<clipPath id="mesh"><ellipse cx="{cx}" cy="{sy:.0f}" rx="{rx-6}" ry="{ry-6}"/></clipPath>')
+    g.append(f'<ellipse cx="{cx}" cy="{sy:.0f}" rx="{rx}" ry="{ry}" fill="{PAPER}" opacity=".85"/>')
+    mesh = "".join(stroke(f"M{x},{sy-ry:.0f} L{x},{sy+ry:.0f}", 1.3, INK, .6) for x in range(cx - rx, cx + rx, 14))
+    mesh += "".join(stroke(f"M{cx-rx},{y:.0f} L{cx+rx},{y:.0f}", 1.3, INK, .6) for y in [sy - ry + k*12 for k in range(11)])
+    g.append(f'<g clip-path="url(#mesh)">{mesh}</g>')
+    g.append(f'<ellipse cx="{cx}" cy="{sy:.0f}" rx="{rx}" ry="{ry}" fill="none" stroke="{INK}" stroke-width="7"/>')
+    g.append(f'<path d="M{cx-rx},{sy:.0f} L{cx-rx+4},{sy+26:.0f} Q{cx},{sy+ry+40:.0f} {cx+rx-4},{sy+26:.0f} L{cx+rx},{sy:.0f}" fill="none" stroke="{INK}" stroke-width="5"/>')
+    # THE RED STONE, caught in the mesh
+    st = f"M{cx+10},{sy-34:.0f} Q{cx+58},{sy-40:.0f} {cx+62},{sy-8:.0f} Q{cx+60},{sy+18:.0f} {cx+16},{sy+18:.0f} Q{cx-30},{sy+16:.0f} {cx-34},{sy-8:.0f} Q{cx-30},{sy-34:.0f} {cx+10},{sy-34:.0f} Z"
+    g.append(f'<g filter="url(#wash)"><path d="{st}" fill="{RED}"/></g>' + stroke(st, 3.5))
+    g.append(stroke(f"M{cx-10},{sy-20:.0f} q14,-6 26,-2", 2, PAPER, .8))
+    # hands on the rim
+    for hx in (cx - rx + 10, cx + rx - 10):
+        g.append(arm(f"{cx + (-40 if hx < cx else 40)*s:.0f},{base-262*s:.0f}", f"{hx + (40 if hx < cx else -40):.0f},{sy-70:.0f}", f"{hx:.0f},{sy-4:.0f}", s*.9))
+        g.append(hand(hx, sy - 2, s))
+    g.append(f'<ellipse cx="{cx}" cy="{base+6}" rx="90" ry="10" fill="url(#hatch)" opacity=".6"/>')
+    return "".join(g)
+
+SCENES.update({"shadow": sc_shadow, "tea": sc_tea, "burden": sc_burden, "sieve": sc_sieve})
+SHIFT.update({"shadow": -40, "tea": -40, "burden": -40, "sieve": -40})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
