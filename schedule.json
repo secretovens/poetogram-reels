@@ -631,9 +631,9 @@
    "media_id": null,
    "posted_at": null,
    "not_before": "2026-11-29T00:00:00+05:30",
-   "trial_posted": false,
-   "trial_media_id": null,
-   "trial_posted_at": null
+   "trial_posted": true,
+   "trial_media_id": "18440661691199789",
+   "trial_posted_at": "2026-11-29T08:16:00+05:30"
   },
   {
    "id": "pg004",
