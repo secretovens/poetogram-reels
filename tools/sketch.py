@@ -1039,6 +1039,91 @@ def sc_mirror(r):
 SCENES.update({"mithai": sc_mithai, "mirror": sc_mirror})
 SHIFT.update({"mithai": -40, "mirror": -40})
 
+def sc_sweets(r):
+    """ज़रूरतें तय करती हैं, बोल कब तक मीठे रहेंगे — one man bows and offers a RED plate of laddoos; behind his back, the other hand hides a rolled-up file (the need)."""
+    g = []; base = 1700
+    for x in range(80, 1020, 52): g.append(stroke(f"M{x},1000 L{x},{base-30}", 1, INK, .14))
+    g.append(stroke(f"M60,{base-30} L1020,{base-30}", 3, INK, .8)); g.append(floor(base))
+    # a window with a plain frame, top left
+    g.append(stroke("M120,1060 h200 v220 h-200 Z M220,1060 v220 M120,1170 h200", 4, INK, .9))
+    # left: the one being asked, standing straight, hands at sides
+    lx = 300; ls = 1.35
+    g.append(f'<ellipse cx="{lx}" cy="{base+6}" rx="96" ry="10" fill="url(#hatch)" opacity=".55"/>')
+    g.append(figure(lx, base - 2, ls, 1, None, "hatch2"))
+    g.append(head(lx + 2*ls, base - 312*ls, ls, 4, 1))
+    # right: the one who needs something, leaning in, head bowed, smiling posture
+    rx = 700; rs = 1.35
+    g.append(f'<ellipse cx="{rx}" cy="{base+6}" rx="96" ry="10" fill="url(#hatch)" opacity=".55"/>')
+    def P(dx, dy): return f"{rx - dx*rs:.0f},{base + dy*rs:.0f}"
+    # back arm first: bends behind him, hand at the small of his back holding a rolled file
+    g.append(arm(P(-34, -262), P(-70, -200), P(-58, -176), rs))
+    fx0, fy0 = rx + 50*rs, base - 196*rs
+    g.append(f'<g transform="rotate(-28 {fx0:.0f} {fy0:.0f})">' + stroke(f"M{fx0-12:.0f},{fy0-70:.0f} h24 v140 h-24 Z", 3.5, INK, 1, PAPER)
+             + f'<ellipse cx="{fx0:.0f}" cy="{fy0-70:.0f}" rx="12" ry="5" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>'
+             + stroke(f"M{fx0-12:.0f},{fy0-10:.0f} h24 M{fx0-12:.0f},{fy0+4:.0f} h24", 2.5) + stroke(f"M{fx0+12:.0f},{fy0-40:.0f} l26,-10 l-8,22 Z", 2.5, INK, .9, PAPER) + '</g>')
+    g.append(hand(rx + 58*rs, base - 176*rs, rs))
+    g.append(f'<g transform="rotate(-8 {rx} {base})">' + figure(rx, base - 2, rs, -1, None, "hatch") + '</g>')
+    g.append(head(rx - 30*rs, base - 300*rs, rs, -30, -1))
+    # front arm reaching out with the RED plate of laddoos
+    hx, hy = rx - 150*rs, base - 222*rs
+    g.append(arm(P(30, -258), P(80, -228), f"{hx+14:.0f},{hy+10:.0f}", rs))
+    plate = f"M{hx-70:.0f},{hy} Q{hx:.0f},{hy+26:.0f} {hx+70:.0f},{hy} Q{hx:.0f},{hy+8:.0f} {hx-70:.0f},{hy} Z"
+    for (dx, dy) in ((-36, -16), (0, -18), (36, -16), (-18, -46), (18, -46), (0, -74)):
+        g.append(red_fill(f"M{hx+dx-17:.0f},{hy+dy:.0f} a17,17 0 1,0 34,0 a17,17 0 1,0 -34,0 Z"))
+        g.append(f'<circle cx="{hx+dx-5:.0f}" cy="{hy+dy-6:.0f}" r="3" fill="{PAPER}" opacity=".6"/>')
+    g.append(red_fill(plate))
+    g.append(hand(hx + 20, hy + 14, rs))
+    # a few sweet sparkles above the plate
+    for (dx, dy) in ((-60, -110), (40, -120), (80, -80)):
+        g.append(stroke(f"M{hx+dx-8:.0f},{hy+dy} h16 M{hx+dx:.0f},{hy+dy-8} v16", 2, INK, .6))
+    return "".join(g)
+
+def sc_wings(r):
+    """the importance of having the right people in your life — a friend stands right behind him, arms spread wide in RED sleeves; in the mirror, hidden behind him, those arms are his wings."""
+    g = []; base = 1700
+    for x in range(80, 1020, 52): g.append(stroke(f"M{x},1000 L{x},{base-30}", 1, INK, .14))
+    g.append(stroke(f"M60,{base-30} L1020,{base-30}", 3, INK, .8)); g.append(floor(base))
+    # standing mirror, left
+    mx0, mx1, my0, my1 = 90, 470, 990, base - 6
+    g.append(f'<g transform="rotate(-2 {mx0} {my1})">')
+    g.append(stroke(f"M{mx0-22},{my0-22} H{mx1+22} V{my1} H{mx0-22} Z", 4, INK, 1, "url(#hatch2)"))
+    g.append(f'<rect x="{mx0}" y="{my0}" width="{mx1-mx0}" height="{my1-my0-24}" fill="{PAPER}"/>')
+    g.append(stroke(f"M{mx0},{my0} H{mx1} V{my1-24} H{mx0} Z", 3, INK, .9))
+    g.append(f'<clipPath id="wc"><rect x="{mx0}" y="{my0}" width="{mx1-mx0}" height="{my1-my0-24}"/></clipPath><g clip-path="url(#wc)">')
+    # reflection: him, facing out, with RED feathered wings from behind the shoulders
+    rx = 280; rs = 1.3; rb = my1 - 34
+    sy = rb - 250*rs
+    for f in (-1, 1):
+        w = (f"M{rx+20*f:.0f},{sy:.0f} Q{rx+110*f:.0f},{sy-120:.0f} {rx+180*f:.0f},{sy-110:.0f} "
+             f"Q{rx+170*f:.0f},{sy-60:.0f} {rx+150*f:.0f},{sy-40:.0f} Q{rx+176*f:.0f},{sy-20:.0f} {rx+150*f:.0f},{sy+10:.0f} "
+             f"Q{rx+166*f:.0f},{sy+40:.0f} {rx+130*f:.0f},{sy+60:.0f} Q{rx+130*f:.0f},{sy+90:.0f} {rx+90*f:.0f},{sy+100:.0f} Q{rx+50*f:.0f},{sy+70:.0f} {rx+20*f:.0f},{sy+40:.0f} Z")
+        feathers = "".join(stroke(f"M{rx+40*f:.0f},{sy+k*14:.0f} Q{rx+100*f:.0f},{sy-40+k*20:.0f} {rx+(150-k*12)*f:.0f},{sy-70+k*34:.0f}", 2, INK, .7) for k in range(4))
+        g.append(red_fill(w, feathers))
+    g.append(figure(rx, rb, rs, 1, None, "hatch2", .95))
+    g.append(head(rx + 2*rs, rb - 312*rs, rs, 0, 1))
+    g.append('</g>')
+    g.append(stroke(f"M{mx0+24},{my0+40} l40,-30 M{mx0+24},{my0+80} l70,-52", 2, INK, .4))
+    g.append('</g>')
+    # friend behind him: mostly hidden, only head top and the RED arms spread wide show
+    fx = 742; fs = 1.42
+    g.append(f'<ellipse cx="{fx+10}" cy="{base+4}" rx="120" ry="10" fill="url(#hatch)" opacity=".5"/>')
+    g.append(figure(fx + 30, base - 6, fs, -1, None, "hatch"))
+    g.append(head(fx + 34, base - 312*fs - 6, fs, 0, -1))
+    shy = base - 262*fs
+    for f in (-1, 1):
+        sx = fx + 30 + 32*fs*f
+        d = f"M{sx:.0f},{shy:.0f} Q{sx+80*f:.0f},{shy-10:.0f} {sx+170*f:.0f},{shy-60:.0f}"
+        g.append(stroke(d, 26, INK) + f'<g filter="url(#wash)">' + stroke(d, 19, RED) + '</g>')
+        g.append(hand(sx + 178*f, shy - 64, fs))
+    # him in front, facing the mirror, standing up straight
+    hx = 760; hs = 1.3
+    g.append(figure(hx, base - 2, hs, -1, None, "hatch2"))
+    g.append(head(hx - 2*hs, base - 312*hs, hs, -6, -1))
+    return "".join(g)
+
+SCENES.update({"sweets": sc_sweets, "wings": sc_wings})
+SHIFT.update({"sweets": -40, "wings": -40})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature

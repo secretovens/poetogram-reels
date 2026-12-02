@@ -68,6 +68,6 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - pg021 जिस पुरानी तस्वीर से नज़रें चुराता था, / आज उससे कहना है, हम निकल आए।
 - pg022 रात दो बजे तक फ़ोन चलाते रहे, / क्योंकि पूरा दिन किसी और का था।
 
-## Sketchbook (2 Dec 2026, owner-inspired)
-- pg023 काम था, तो हर सुबह 'good morning भाई' आता था, / काम निकल गया, अब 'seen' भी नहीं आता।
-- pg024 ख़ुद पर मुझे भरोसा नहीं था, / वो सबसे कहता था, 'देखना, ये कर लेगा'।
+## Sketchbook (2 Dec 2026, owner's reference lines, kept as-is)
+- pg023 ज़रूरतें तय करती हैं, / बोल कब तक मीठे रहेंगे।
+- pg024 the importance of having / the right people in your life.
