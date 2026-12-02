@@ -957,6 +957,88 @@ def sc_twoam(r):
 SCENES.update({"platform": sc_platform, "udhaar": sc_udhaar, "photo": sc_photo, "twoam": sc_twoam})
 SHIFT.update({"platform": -40, "udhaar": -40, "photo": -40, "twoam": -40})
 
+# ---------- v5 (2 Dec night): owner-inspired pg023–pg024 ----------
+def sc_mithai(r):
+    """काम था तो 'good morning' आता था — dusk, he sits on a low wall with his phone; beside him an empty RED mithai box, lid open, only crumbs left."""
+    g = []; base = 1700
+    # dusk sun low on the horizon, a few field rows + trees far away
+    g.append(f'<circle cx="860" cy="1180" r="46" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>')
+    for k in range(5): g.append(stroke(f"M{770-k*30},{1180+k*0} m0,0", 1))
+    g.append(stroke("M60,1200 L1020,1200", 2.5, INK, .7))
+    for x in (130, 210, 330, 610, 690, 980):
+        g.append(stroke(f"M{x},1200 l0,-30", 2.5, INK, .7) + f'<ellipse cx="{x}" cy="1162" rx="26" ry="20" fill="url(#hatch2)" opacity=".7"/>')
+    for k in range(6):
+        y = 1225 + k*26; g.append(stroke(f"M{60+k*10},{y} Q540,{y-8} {1020-k*10},{y}", 1.4, INK, .35))
+    # a distant figure walking away along the field road
+    g.append(person_small(720, 1330, .42, r, -1))
+    # the low wall he sits on
+    g.append(stroke(f"M60,{base-150} L1020,{base-150} L1020,{base} L60,{base} Z", 4.5, INK, 1, PAPER))
+    for y in range(base-150, base, 38):
+        off = 0 if (y // 38) % 2 else 50
+        g.append(stroke(f"M64,{y} L1016,{y}", 1.2, INK, .4))
+        for x in range(90 + off, 1016, 100): g.append(stroke(f"M{x},{y} l0,38", 1.2, INK, .35))
+    g.append(floor(base))
+    # him, seated, back three-quarter, head bowed to the phone
+    g.append(seated_back(360, base, 1.25, 1))
+    g.append(f'<g transform="rotate(-25 438 {base-262})">' + stroke(f"M424,{base-284} h28 v44 h-28 Z", 3.5, INK, 1, INK) + '</g>')
+    g.append(hand(436, base-250, 1.2))
+    for k in range(3): g.append(stroke(f"M{420-k*8},{base-292-k*4} L{400-k*10},{base-340-k*6}", 1.4, INK, .3))
+    # the RED mithai box on the wall beside him: open, lid tilted back, empty except crumbs
+    bx, by = 690, base - 150
+    g.append(red_fill(f"M{bx},{by} L{bx+180},{by} L{bx+168},{by-70} L{bx+12},{by-70} Z"))
+    g.append(f'<g transform="rotate(-24 {bx+12} {by-70})">' + red_fill(f"M{bx+12},{by-70} L{bx+168},{by-70} L{bx+168},{by-146} L{bx+12},{by-146} Z") + '</g>')
+    g.append(stroke(f"M{bx+20},{by-68} L{bx+160},{by-68}", 3, PAPER, .9))
+    # paper liner cups, empty, and crumbs
+    for k in range(3):
+        cx = bx + 46 + k*44; g.append(stroke(f"M{cx-18},{by-70} q18,-14 36,0", 2.2, INK, .8))
+    for _ in range(9):
+        g.append(f'<circle cx="{r.uniform(bx-60, bx+230):.0f}" cy="{by - r.uniform(2,8):.0f}" r="{r.uniform(1.8,3.4):.1f}" fill="{INK}" opacity=".7"/>')
+    # a string from the box, loose on the wall
+    g.append(stroke(f"M{bx+180},{by-30} q40,10 30,40 q-10,30 30,40", 2.4, INK, .8))
+    return "".join(g)
+
+def sc_mirror(r):
+    """वो सबसे कहता था 'देखना, ये कर लेगा' — he stands small in front of a mirror; a friend in a RED muffler rests a hand on his shoulder; in the mirror he stands tall."""
+    g = []; base = 1700
+    for x in range(80, 1020, 52): g.append(stroke(f"M{x},1000 L{x},{base-30}", 1, INK, .16))
+    g.append(stroke(f"M60,{base-30} L1020,{base-30}", 3, INK, .8)); g.append(floor(base))
+    # standing mirror, left, wooden frame leaning slightly
+    mx0, mx1, my0, my1 = 110, 430, 1010, base - 6
+    g.append(f'<g transform="rotate(-3 {mx0} {my1})">')
+    g.append(stroke(f"M{mx0-22},{my0-22} H{mx1+22} V{my1} H{mx0-22} Z", 4, INK, 1, "url(#hatch2)"))
+    g.append(f'<rect x="{mx0}" y="{my0}" width="{mx1-mx0}" height="{my1-my0-24}" fill="{PAPER}"/>')
+    g.append(stroke(f"M{mx0},{my0} H{mx1} V{my1-24} H{mx0} Z", 3, INK, .9))
+    # reflection: him, upright, chin up, bigger
+    g.append(f'<clipPath id="mc"><rect x="{mx0}" y="{my0}" width="{mx1-mx0}" height="{my1-my0-24}"/></clipPath><g clip-path="url(#mc)">')
+    rs = 1.55; rx = 272; rb = my1 - 30
+    g.append(figure(rx, rb, rs, -1, None, "hatch2", .9))
+    g.append(head(rx - 2*rs, rb - 312*rs, rs, -8, -1))
+    g.append('</g>')
+    g.append(stroke(f"M{mx0+30},{my0+40} l40,-30 M{mx0+30},{my0+80} l70,-52", 2, INK, .4))
+    g.append('</g>')
+    # him, real: smaller, shoulders dropped, head bowed, facing the mirror
+    fx = 600; s = 1.12
+    g.append(f'<ellipse cx="{fx}" cy="{base+6}" rx="90" ry="10" fill="url(#hatch)" opacity=".55"/>')
+    g.append(figure(fx, base - 2, s, -1, None, "hatch"))
+    g.append(head(fx - 4*s, base - 300*s, s, -34, -1))
+    # friend behind him, facing left, hand on his shoulder
+    gx = 830; t = 1.32
+    g.append(f'<ellipse cx="{gx}" cy="{base+6}" rx="96" ry="10" fill="url(#hatch)" opacity=".55"/>')
+    g.append(figure(gx, base - 2, t, -1, None, "hatch2"))
+    g.append(head(gx - 2*t, base - 312*t, t, -6, -1))
+    def Q(dx, dy): return f"{gx - dx*t:.0f},{base + dy*t:.0f}"
+    sh = (fx + 30*s, base - 262*s)
+    g.append(arm(Q(30, -262), f"{(gx-30*t + sh[0])/2:.0f},{sh[1]+6:.0f}", f"{sh[0]:.0f},{sh[1]-4:.0f}", t))
+    g.append(hand(sh[0], sh[1] - 6, t))
+    # the RED muffler on the friend: wrap at the neck + one tail down the chest
+    nx, ny = gx, base - 276*t
+    g.append(red_fill(f"M{nx-34},{ny-10} Q{nx},{ny+16} {nx+34},{ny-10} L{nx+36},{ny+14} Q{nx},{ny+40} {nx-36},{ny+14} Z"))
+    g.append(red_fill(f"M{nx+6},{ny+18} L{nx+22},{ny+130} L{nx+2},{ny+136} L{nx-10},{ny+24} Z", stroke(f"M{nx+4},{ny+126} l-2,14 M{nx+12},{ny+126} l0,14 M{nx+20},{ny+124} l2,14", 2)))
+    return "".join(g)
+
+SCENES.update({"mithai": sc_mithai, "mirror": sc_mirror})
+SHIFT.update({"mithai": -40, "mirror": -40})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
