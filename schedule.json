@@ -637,7 +637,9 @@
       "not_before": "2026-11-29T00:00:00+05:30",
       "trial_posted": true,
       "trial_media_id": "18440661691199789",
-      "trial_posted_at": "2026-11-29T08:16:00+05:30"
+      "trial_posted_at": "2026-11-29T08:16:00+05:30",
+      "yt_video_id": "goT9FpnhMxA",
+      "yt_posted_at": "2026-12-02T08:17:00+05:30"
     },
     {
       "id": "pg004",
@@ -742,9 +744,9 @@
       "trial_posted": true,
       "trial_media_id": "17959921422274497",
       "trial_posted_at": "2026-12-01T08:16:00+05:30",
-      "posted": false,
-      "media_id": null,
-      "posted_at": null
+      "posted": true,
+      "media_id": "17945302506385769",
+      "posted_at": "2026-12-02T08:17:00+05:30"
     },
     {
       "id": "pg012",
@@ -791,9 +793,9 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg015.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg015.jpg",
       "caption": "हर बार पहला मैसेज मेरा ही गया,\nवरना ये दोस्ती कब की चुप हो चुकी होती।\n\nएक बार बस देखना था कि उधर से कब आता है।\nतीन हफ़्ते हो गए।\n\nजो दोस्त हमेशा पहले याद करता है, उसे ये भेज दो। उसे भी पता चले कि किसी ने नोटिस किया।\n\n@its_poetogram पर ऐसी ही दो लाइनें, रोज़ रात।\n\none sided friendship | first text | दोस्ती | Hindi lines\n\n#its_poetogram #hindipoetry #onesided #friendship #deeplines",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "18116595929138986",
+      "trial_posted_at": "2026-12-02T08:17:00+05:30",
       "posted": false,
       "media_id": null,
       "posted_at": null
