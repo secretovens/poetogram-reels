@@ -2,7 +2,7 @@
 """its_poetogram v6 "sketchbook" still reels (from 28 Nov 2026).
 One ink illustration (cream paper, one red object) + two lines (line 1 ink, line 2 red) + handwritten signature,
 slow 4% push-in, soft original music, ~10 s. Text is set by code (never AI-drawn).
-Input: lines.json items {id, line1, line2, art (path to the illustration png/jpg), mood?, seed?, caption}
+Input: lines.json items {id, line1, line2, hook? (short on-screen hook at the top, shown from frame 0), art (path to the illustration png/jpg), mood?, seed?, caption}
 Usage: python3 tools/still.py lines.json ID [ID ...] | all   -> reels/ID.mp4, covers/ID.jpg"""
 import json, os, sys, html, subprocess
 from playwright.sync_api import sync_playwright
@@ -24,7 +24,10 @@ html,body{{margin:0}} .p{{width:{W}px;height:{H}px;position:relative;overflow:hi
 .l1{{color:{INK};font-weight:600;line-height:1.42;text-wrap:balance}} .l2{{color:{RED};font-weight:700;line-height:1.42;margin-top:.35em;text-wrap:balance}}
 .sig{{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:600 50px Cav;color:{INK};opacity:.85;transform:rotate(-3deg)}}
 .sig b{{color:{RED};font-weight:600}}
+.hook{{position:absolute;left:90px;right:90px;top:205px;text-align:center;font:600 48px NSD;color:{INK};opacity:.8;text-wrap:balance}}
+.hook:after{{content:'';display:block;width:120px;height:4px;margin:22px auto 0;background:{RED};border-radius:2px;opacity:.85}}
 </style></head><body><div class="p"><img class="art" src="{art}">
+{('<div class="hook">'+e(it['hook'])+'</div>') if it.get('hook') else ''}
 <div class="txt" id="t" style="font-size:{it.get('size',76)}px"><div class="l1">{e(it['line1'])}</div><div class="l2">{e(it['line2'])}</div></div>
 <div class="sig">its<b>_</b>poetogram</div></div>
 <script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=parseInt(t.style.fontSize);

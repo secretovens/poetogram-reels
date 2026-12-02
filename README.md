@@ -34,3 +34,5 @@ Owner approved: one still ink-sketch illustration on cream paper with exactly ON
 
 - 29 Nov: `figure()` helper (finer standing figure) + `floor()`; `SHIFT` in sketch.py lifts new scenes 90 px so the bottom band stays clear for the signature. still.py now sets text at 76 px (item `size` overrides) with balanced wrapping and shrinks only on height.
 - 29 Nov night: still.py items take `reveal` (s, line 2 fades in after line 1) and `dur` (s, default 10; new reels 8). sketch.py v3 helpers arm()/hand()/head() + scenes shadow, tea, burden, sieve.
+
+- 2 Dec 2026: still.py takes an optional `hook` (short on-screen line at the top, visible from frame 0, red rule under it). Every new reel gets one. pg017–pg022 rebuilt with hooks. Viral writing rules for the content task: see insights.md 2 Dec note.
