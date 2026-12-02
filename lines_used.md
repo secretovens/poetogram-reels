@@ -71,3 +71,9 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 ## Sketchbook (2 Dec 2026, owner's reference lines, kept as-is)
 - pg023 ज़रूरतें तय करती हैं, / बोल कब तक मीठे रहेंगे।
 - pg024 the importance of having / the right people in your life.
+
+## Sketchbook (3 Dec 2026)
+- pg025 'तू तो अपना है' कहकर काम करवाया, / 'thank you' बस बाहर वालों को कहा।
+- pg026 दिन भर सबको 'ठीक हूँ' कहा, / उसने पूछा 'आवाज़ को क्या हुआ?', और मैं टूट गया।
+- pg027 भीड़ में वही ख़ुशबू किसी और से आई, / मैं बीच सड़क पर दस साल पीछे खड़ा था।
+- pg028 बचपन वाला मैं अगर आज मुझसे मिले, / …… (complete-the-line, readers write line 2)
