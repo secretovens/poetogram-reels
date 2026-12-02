@@ -669,7 +669,9 @@
       "not_before": "2026-11-29T00:00:00+05:30",
       "trial_posted": true,
       "trial_media_id": "17995293435060359",
-      "trial_posted_at": "2026-11-29T17:16:00+05:30"
+      "trial_posted_at": "2026-11-29T17:16:00+05:30",
+      "yt_video_id": "Bo83kZZdJVo",
+      "yt_posted_at": "2026-12-02T22:16:00+05:30"
     },
     {
       "id": "pg006",
@@ -785,9 +787,9 @@
       "trial_posted": true,
       "trial_media_id": "18140749390648447",
       "trial_posted_at": "2026-12-01T22:16:00+05:30",
-      "posted": false,
-      "media_id": null,
-      "posted_at": null
+      "posted": true,
+      "media_id": "17951563839361406",
+      "posted_at": "2026-12-02T22:15:00+05:30"
     },
     {
       "id": "pg015",
@@ -834,9 +836,9 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg018.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg018.jpg",
       "caption": "मेरी हार पर सबने फ़ोन किया,\nजीत पर बस 'बधाई हो' लिखकर रह गए।\n\nदुख में साथ देना फिर भी आसान है, उसमें हम मज़बूत वाले होते हैं और सामने वाला कमज़ोर। किसी की ख़ुशी में पूरे दिल से शामिल होना मुश्किल है।\n\nPsychologist Shelly Gable और उनके साथियों की research (2006) यही कहती है: रिश्ते की असली परख इससे होती है कि तुम्हारी अच्छी ख़बर पर सामने वाला कैसे रिएक्ट करता है। सवाल पूछना, सच में ख़ुश होना, बात को आगे बढ़ाना। सिर्फ़ 'nice' लिख देना नहीं।\n\nइस हफ़्ते किसी की छोटी-सी जीत पर फ़ोन कर लेना।\nऔर जिसने तुम्हारी जीत पर सच में फ़ोन किया था, उसे ये भेज दो।\n\nऐसे ही सच, बिना शोर के: @its_poetogram\n\ngood news | true friends | relationship psychology | Hindi lines\n\n#its_poetogram #hindipoetry #truefriends #psychology #deeplines",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "18106273391169024",
+      "trial_posted_at": "2026-12-02T22:15:00+05:30",
       "posted": false,
       "media_id": null,
       "posted_at": null
