@@ -66,10 +66,11 @@ def build(it, b, tmp):
     print("ok", it["id"], flush=True)
 
 # ---------- v7 (3 Dec 2026): story reels — hook → beats revealed one by one → red turn → "अगला पन्ना" ----------
-# item: {id, hook, beats:[...], turn, art, series_no, times?:[start of beat1.., turn, end-tag], dur?, mood?, seed?, size?}
+# item: {id, hook, beats:[...], turn, art, series_no, part? ('भाग 1/3'), next? (end-card line), next_sub?, beat? (s/beat, default 2.7), times?:[start of beat1.., turn, end-tag], dur?, mood?, seed?, size?}
 def story_page(it):
     art = "file://" + os.path.abspath(os.path.join(ROOT, it["art"])); ff = "file://" + FONTS
-    beats = "".join(f'<div class="b" id="b{k}">{e(t)}</div>' for k, t in enumerate(it["beats"]))
+    br = lambda t: e(t).replace("\n", "<br>")   # '\n' in a beat/turn = a deliberate line break
+    beats = "".join(f'<div class="b" id="b{k}">{br(t)}</div>' for k, t in enumerate(it["beats"]))
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:NSD;src:url('{ff}/NotoSerifDevanagari%5Bwdth,wght%5D.ttf');font-weight:100 900}}
 @font-face{{font-family:Cav;src:url('{ff}/Caveat%5Bwght%5D.ttf');font-weight:400 700}}
@@ -81,13 +82,14 @@ html,body{{margin:0}} .p{{width:{W}px;height:{H}px;position:relative;overflow:hi
 .txt{{position:absolute;left:100px;right:100px;top:390px;height:570px;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;font-family:NSD}}
 .b{{color:{INK};font-weight:500;line-height:1.38;text-wrap:balance}} .b.old{{opacity:.5}}
 .t{{color:{RED};font-weight:700;line-height:1.38;margin-top:.45em;text-wrap:balance}}
-.nx{{color:{INK};font:italic 500 34px NSD;margin-top:1em;opacity:.75}}
+.nx{{align-self:center;color:{INK};font:600 38px NSD;margin-top:1.1em;padding:14px 34px;border:3px solid {RED};border-radius:14px;background:rgba(239,230,211,.85)}}
+.nx small{{display:block;font:500 30px NSD;color:{RED};margin-top:4px}}
 .sig{{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:600 50px Cav;color:{INK};opacity:.85;transform:rotate(-3deg)}} .sig b{{color:{RED};font-weight:600}}
-.h{{visibility:hidden}}
+.h{{visibility:hidden}} .gone{{display:none}} #nx{{display:none}} #nx.on{{display:block}}
 </style></head><body><div class="p"><img class="art" src="{art}">
-<div class="ser">2 AM डायरी · पन्ना {it.get('series_no', 1)}</div>
+<div class="ser">2 AM डायरी · पन्ना {it.get('series_no', 1)}{(' · ' + e(it['part'])) if it.get('part') else ''}</div>
 <div class="hook">{e(it['hook'])}</div>
-<div class="txt" id="t" style="font-size:{it.get('size',64)}px">{beats}<div class="t" id="turn">{e(it['turn'])}</div><div class="nx" id="nx">{e(it.get('next','अगला पन्ना — कल रात।'))}</div></div>
+<div class="txt" id="t" style="font-size:{it.get('size',64)}px">{beats}<div class="t" id="turn">{br(it['turn'])}</div><div class="nx" id="nx">{e(it.get('next','अगला पन्ना — कल रात।'))}<small>{e(it.get('next_sub','हर रात एक पन्ना · 2 AM डायरी'))}</small></div></div>
 <div class="sig">its<b>_</b>poetogram</div></div>
 <script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=parseInt(t.style.fontSize);
 while(t.scrollHeight>t.clientHeight+1&&s>34){{s-=2;t.style.fontSize=s+'px';}}
@@ -103,10 +105,13 @@ def build_story(it, b, tmp):
         pg.evaluate("""([st,n])=>{for(let k=0;k<n;k++){const el=document.getElementById('b'+k);
             el.classList.toggle('h',k>=st); el.classList.toggle('old',k<st-1 && st<=n);}
             document.getElementById('turn').classList.toggle('h',st<n+1);
-            document.getElementById('nx').classList.toggle('h',st<n+2);}""", [st, n])
+            for(let k=0;k<n;k++) document.getElementById('b'+k).classList.toggle('gone',st==n+2);
+            document.getElementById('nx').classList.toggle('on',st==n+2);}""", [st, n])
         pg.wait_for_timeout(40); p = f"{tmp}/{it['id']}_s{st}.png"; pg.screenshot(path=p); pngs.append(p)
     pg.close()
-    T = it.get("times") or [1.2 + 2.2*k for k in range(n)] + [1.2 + 2.2*n + 0.4, 1.2 + 2.2*n + 6.4]
+    # 4 Dec: beats 2.7 s (readable at ≤8 words), turn held 5.2 s, end card 2.6 s → 4 beats ≈ 20 s
+    bt = float(it.get("beat", 2.7))
+    T = it.get("times") or [1.4 + bt*k for k in range(n)] + [1.4 + bt*n + 0.3, 1.4 + bt*n + 5.5]
     starts = [0.0] + T; DUR = float(it.get("dur", starts[-1] + 2.6)); F = 0.35
     wav = f"{tmp}/{it['id']}.wav"
     subprocess.run(["python3", os.path.join(HERE, "music3.py"), wav, str(it.get("seed", 7)), f"{DUR}", "", it.get("mood", "dark"), "soft"], check=True, capture_output=True)

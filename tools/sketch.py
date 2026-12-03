@@ -1427,6 +1427,200 @@ def sc_twocalls(r):
 
 SCENES.update({"twocalls": sc_twocalls}); SHIFT.update({"twocalls": -40})
 
+# ---------- v8 (4 Dec): 2 AM डायरी pages 2–6 — the friend who holds the group (3 parts), typing bubble, father's list ----------
+def mat(x0, x1, y, op=1):
+    """woven durrie on the ground (perspective strip)."""
+    g = [stroke(f"M{x0},{y} L{x1},{y} L{x1-30},{y-60} L{x0+30},{y-60} Z", 3.5, INK, op, PAPER)]
+    for k in range(1, 6):
+        xx = x0 + (x1 - x0) * k / 6
+        g.append(stroke(f"M{xx:.0f},{y} L{xx + (k-3)*4:.0f},{y-60}", 1.4, INK, .45*op))
+    g.append(stroke(f"M{x0+14},{y-20} L{x1-14},{y-20} M{x0+22},{y-42} L{x1-22},{y-42}", 1.2, INK, .35*op))
+    return "".join(g)
+
+def glass(x, y, s=1.0, op=1):
+    """cutting-chai glass."""
+    return stroke(f"M{x-10*s:.0f},{y-30*s:.0f} L{x-7*s:.0f},{y:.0f} L{x+7*s:.0f},{y:.0f} L{x+10*s:.0f},{y-30*s:.0f}", 2.6*s, INK, op, PAPER) + stroke(f"M{x-9*s:.0f},{y-14*s:.0f} L{x+9*s:.0f},{y-14*s:.0f}", 1.4*s, INK, .6*op)
+
+def sc_canopy(r):
+    """भाग 1/3 — friends sit dry on a durrie under a cloth canopy, laughing, phones out; the canopy stands only because
+    ONE friend stands outside in the rain holding its RED pole up with both hands. Nobody under it sees him."""
+    g = []; base = 1700
+    g.append(floor(base))
+    # rain everywhere except under the canopy
+    g.append(rain(r, 90, 1000, 1690, 780, 1030)); g.append(rain(r, 40, 1060, 1690, 40, 175))
+    # left support: a tree trunk the canopy is tied to
+    g.append(stroke(f"M150,{base} Q160,1400 140,1090 M182,{base} Q186,1400 196,1100", 5))
+    g.append(stroke("M140,1090 Q110,1040 70,1030 M196,1100 Q230,1050 270,1046 M168,1095 Q170,1040 160,1000", 4))
+    for k in range(7): g.append(stroke(f"M{150 + r.randint(-8,8)},{1200 + k*60} l10,18", 1.5, INK, .5))
+    # canopy cloth: tied at the tree (left) and held up at the pole (right)
+    px, ptop = 760, 1150
+    cloth = f"M176,1180 Q470,1250 {px},{ptop} L{px-10},{ptop+46} Q470,1300 180,1226 Z"
+    g.append(stroke(cloth, 4, INK, 1, PAPER)); g.append(stroke(cloth, 0, INK, .5, "url(#hatch2)"))
+    g.append(stroke(f"M176,1180 l-6,24 M180,1196 l-14,8", 2.5))
+    for k in range(6):   # rain bouncing off the cloth
+        x = 260 + k*90; y = 1196 + (x-176)*0.02
+        g.append(stroke(f"M{x},{y-40} l-6,22 M{x+20},{y-24} l6,-10", 1.4, INK, .5))
+    # the durrie + three friends sitting dry, a glass of chai, one phone
+    g.append(mat(220, 700, base))
+    sb = base - 8 - 150*.82   # a long wooden bench on the durrie
+    g.append(stroke(f"M236,{sb:.0f} L690,{sb:.0f} L690,{sb+16:.0f} L236,{sb+16:.0f} Z", 3.5, INK, 1, "url(#hatch2)"))
+    g.append(stroke(f"M256,{sb+16:.0f} L252,{base-8} M670,{sb+16:.0f} L674,{base-8} M462,{sb+16:.0f} L462,{base-8}", 5))
+    g.append(seated_back(290, base - 8, .82, 1)); g.append(seated_back(600, base - 8, .82, -1)); g.append(seated_back(440, base - 8, .78, 1))
+    g.append(glass(500, base - 14, 1.0)); g.append(glass(650, base - 16, .9))
+    g.append(f'<rect x="598" y="{base-230}" width="20" height="34" rx="4" fill="{INK}" transform="rotate(-14 608 {base-213})"/>')
+    # ONE red object: the pole, from the canopy corner to the ground, held by him
+    g.append(red_fill(f"M{px-7},{ptop-8} L{px+7},{ptop-8} L{px+9},{base} L{px-9},{base} Z"))
+    g.append(f'<ellipse cx="{px}" cy="{base+2}" rx="30" ry="6" fill="url(#hatch)" opacity=".5"/>')
+    # him: outside, in the rain, facing the pole (left), both hands gripping it
+    mx = 860; s = 1.08
+    def P(dx, dy): return f"{mx - dx*s:.0f},{base + dy*s:.0f}"
+    g.append(figure(mx, base, s, -1, arm=None, hatch="hatch2"))
+    g.append(arm(P(30, -262), P(70, -300), f"{px+10},{base-330*s:.0f}", s)); g.append(hand(px + 12, base - 330*s, 1.1))
+    g.append(arm(P(30, -250), P(66, -220), f"{px+10},{base-238*s:.0f}", s)); g.append(hand(px + 12, base - 238*s, 1.1))
+    # water streaming off him
+    for k in range(5): g.append(stroke(f"M{mx + r.randint(-40,40)},{base - r.randint(20,260)} l0,{r.randint(14,26)}", 2, INK, .55))
+    g.append(f'<ellipse cx="{mx+10}" cy="{base+6}" rx="90" ry="10" fill="none" stroke="{INK}" stroke-width="1.6" opacity=".5"/>')
+    return "".join(g)
+
+def sc_fallen(r):
+    """भाग 2/3 — the rain has stopped. The durrie is empty: three chai glasses left behind, the cloth heaped on the ground.
+    He sits alone on the wet ground beside the RED pole, now lying flat. Stars, no one."""
+    g = []; base = 1700
+    g.append(floor(base))
+    g.append(stroke(f"M150,{base} Q160,1400 140,1090 M182,{base} Q186,1400 196,1100", 5))
+    g.append(stroke("M140,1090 Q110,1040 70,1030 M196,1100 Q230,1050 270,1046 M168,1095 Q170,1040 160,1000", 4))
+    # crescent moon + a few stars, top right
+    g.append(f'<circle cx="900" cy="1060" r="34" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/><circle cx="916" cy="1050" r="30" fill="{PAPER}"/>')
+    for x, y in [(780, 1030), (980, 1150), (700, 1110), (850, 1180)]: g.append(stroke(f"M{x-8},{y} L{x+8},{y} M{x},{y-8} L{x},{y+8}", 2, INK, .6))
+    # the cloth slumped from the tree to the ground
+    heap = f"M176,1180 Q200,1420 260,{base-80} Q380,{base-30} 520,{base-40} Q600,{base-30} 640,{base-10} L230,{base-6} Q190,1500 176,1226 Z"
+    g.append(stroke(heap, 4, INK, 1, PAPER)); g.append(stroke(heap, 0, INK, .45, "url(#hatch2)"))
+    g.append(stroke(f"M300,{base-60} q40,-30 90,-6 M420,{base-44} q50,-26 100,4", 2, INK, .6))
+    # empty durrie edge peeking out + three glasses left behind + slippers prints
+    g.append(glass(420, base - 4, 1.0, .9)); g.append(glass(470, base - 2, .95, .9)); g.append(glass(560, base - 6, 1.0, .9))
+    for k in range(4): g.append(f'<ellipse cx="{620 + k*60}" cy="{base+12 + (k%2)*10}" rx="12" ry="5" fill="url(#hatch)" opacity=".5"/>')
+    # ONE red object: the pole lying on the ground
+    g.append(red_fill(f"M600,{base-18} L1000,{base-30} L1002,{base-16} L602,{base-4} Z"))
+    # puddles
+    g.append(f'<ellipse cx="880" cy="{base+16}" rx="120" ry="12" fill="none" stroke="{INK}" stroke-width="1.6" opacity=".5"/>')
+    # him: sitting on the ground, knees up, head down, facing left, beside the pole
+    # an upturned crate he sits on
+    g.append(stroke(f"M690,{base} L690,{base-140} L840,{base-140} L840,{base} Z", 4, INK, 1, PAPER))
+    for k in (1, 2): g.append(stroke(f"M690,{base-140+k*46} L840,{base-140+k*46}", 2, INK, .6))
+    g.append(stroke(f"M700,{base-136} L830,{base-4}", 2, INK, .5))
+    g.append(seated_back(780, base + 10, 1.0, -1))
+    return "".join(g)
+
+def brackets(x0, y0, x1, y1, L=60, w=6):
+    return stroke(f"M{x0},{y0+L} L{x0},{y0} L{x0+L},{y0} M{x1-L},{y0} L{x1},{y0} L{x1},{y0+L} M{x1},{y1-L} L{x1},{y1} L{x1-L},{y1} M{x0+L},{y1} L{x0},{y1} L{x0},{y1-L}", w)
+
+def sc_frame(r):
+    """भाग 3/3 — four friends pose inside the camera frame (viewfinder brackets), arms over shoulders, one waving.
+    Outside the frame, alone at the right, the one who planned it all holds the RED camera to his face."""
+    g = []; base = 1700
+    g.append(floor(base))
+    # a sea-side railing behind them (the trip he planned)
+    g.append(stroke("M60,1420 L1020,1420 M60,1450 L1020,1450", 3, INK, .55))
+    for x in range(80, 1020, 70): g.append(stroke(f"M{x},1420 L{x},{base-150}", 2.5, INK, .45))
+    g.append(stroke("M60,1300 Q200,1290 340,1302 T620,1300 T900,1296 T1020,1300", 2, INK, .4))
+    g.append(f'<circle cx="230" cy="1210" r="44" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    for k in range(6): a = k*30 - 150; g.append(stroke(f"M{230+60*math.cos(math.radians(a)):.0f},{1210+60*math.sin(math.radians(a)):.0f} l{18*math.cos(math.radians(a)):.0f},{18*math.sin(math.radians(a)):.0f}", 2.5, INK, .5))
+    # the group inside the viewfinder
+    xs = [190, 300, 410, 520]
+    for k, x in enumerate(xs):
+        g.append(f'<ellipse cx="{x}" cy="{base+4}" rx="46" ry="7" fill="url(#hatch)" opacity=".45"/>')
+        g.append(figure(x, base, .9, 1 if k < 2 else -1, arm=("up" if k == 0 else None), hatch=("hatch" if k % 2 else "hatch2")))
+    for a, b in zip(xs, xs[1:]):   # arms over each other's shoulders
+        g.append(arm(f"{a+28},{base-236}", f"{(a+b)/2:.0f},{base-262}", f"{b-26},{base-236}", .9))
+    g.append(brackets(110, 1080, 620, base + 30))
+    g.append(f'<circle cx="590" cy="1110" r="9" fill="{INK}"/>')
+    # him, OUTSIDE the frame, facing left, camera to his face
+    mx = 850; s = 1.06
+    g.append(f'<ellipse cx="{mx}" cy="{base+4}" rx="56" ry="8" fill="url(#hatch)" opacity=".5"/>')
+    g.append(figure(mx, base, s, -1, arm=None, hatch="hatch2"))
+    cx, cy = mx - 70*s, base - 318*s
+    g.append(arm(f"{mx - 30*s:.0f},{base-262*s:.0f}", f"{mx-70*s:.0f},{base-240*s:.0f}", f"{cx+18:.0f},{cy+30:.0f}", s))
+    g.append(red_fill(f"M{cx-46:.0f},{cy-28:.0f} L{cx+30:.0f},{cy-28:.0f} L{cx+30:.0f},{cy+30:.0f} L{cx-46:.0f},{cy+30:.0f} Z"))
+    g.append(stroke(f"M{cx-30:.0f},{cy-28:.0f} l6,-12 h20 l6,12", 3))
+    g.append(f'<circle cx="{cx-14:.0f}" cy="{cy+1:.0f}" r="17" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/><circle cx="{cx-14:.0f}" cy="{cy+1:.0f}" r="8" fill="{INK}"/>')
+    g.append(hand(cx + 22, cy + 32, 1.1))
+    return "".join(g)
+
+def sc_typing(r):
+    """'एक बात बोलूँ?' — 2 AM, he sits up on the edge of his bed, phone in both hands; over his head, hanging from the
+    ceiling by a thin thread like a weight, a huge RED speech bubble with three 'typing…' dots."""
+    g = []; base = 1700
+    g.append(floor(base))
+    # window with moon (left), wall clock at 2
+    g.append(stroke("M110,1060 h200 v230 h-200 Z M210,1060 v230 M110,1175 h200", 5))
+    g.append(f'<circle cx="160" cy="1105" r="22" fill="{PAPER}" stroke="{INK}" stroke-width="3"/><circle cx="170" cy="1099" r="19" fill="url(#hatch)"/>')
+    g.append(f'<circle cx="900" cy="1110" r="46" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>' + stroke("M900,1110 L900,1080 M900,1110 L926,1096", 4))
+    for k in range(12): a = math.radians(k*30); g.append(stroke(f"M{900+38*math.cos(a):.0f},{1110+38*math.sin(a):.0f} l{4*math.cos(a):.0f},{4*math.sin(a):.0f}", 2))
+    # bed: frame, mattress, crumpled sheet, pillow
+    T = base - 150
+    g.append(stroke(f"M300,{base} L300,{T-110} L330,{T-110} L330,{T} M330,{T} L940,{T} L940,{base} M300,{base-60} L940,{base-60}", 5))
+    g.append(stroke(f"M330,{T} Q630,{T-40} 940,{T-4} L940,{T}", 4, INK, 1, PAPER))
+    g.append(stroke(f"M340,{T-30} Q380,{T-70} 450,{T-44} Q430,{T-10} 345,{T-6} Z", 3.5, INK, 1, PAPER))
+    g.append(stroke(f"M760,{T-16} Q830,{T-50} 920,{T-12}", 2.5, INK, .6))
+    # him: sitting on the bed edge, back three-quarter, head bent over the phone
+    hx = 600
+    g.append(seated_back(hx, base, 1.0, 1))
+    g.append(f'<rect x="{hx+50}" y="{base-210}" width="24" height="38" rx="5" fill="{INK}" transform="rotate(24 {hx+62} {base-191})"/>')
+    # ONE red object: the 'typing…' bubble hanging over his head on a thread from the ceiling
+    bx, by = hx + 20, 1150
+    g.append(stroke(f"M{bx},1000 L{bx},{by-96}", 2, INK, .8))
+    bub = f"M{bx-150},{by-40} Q{bx-150},{by-96} {bx-90},{by-96} L{bx+90},{by-96} Q{bx+150},{by-96} {bx+150},{by-40} L{bx+150},{by+20} Q{bx+150},{by+76} {bx+90},{by+76} L{bx-30},{by+76} L{bx-70},{by+118} L{bx-64},{by+76} L{bx-90},{by+76} Q{bx-150},{by+76} {bx-150},{by+20} Z"
+    g.append(red_fill(bub))
+    for k in (-60, 0, 60): g.append(f'<circle cx="{bx+k}" cy="{by-10}" r="17" fill="{PAPER}"/>')
+    return "".join(g)
+
+def sc_almirah(r):
+    """'बाद में' — papa's steel almirah stands open: his shirts still on hangers, folded dhoti, an unopened gift box.
+    Taped inside the door, a RED list with empty boxes — not one line struck off. The son stands before it, back to us."""
+    g = []; base = 1700
+    g.append(floor(base))
+    x0, x1, y0 = 360, 720, 1100
+    # body of the almirah
+    g.append(stroke(f"M{x0},{y0} L{x1},{y0} L{x1},{base} L{x0},{base} Z", 5, INK, 1, PAPER))
+    g.append(stroke(f"M{x0+14},{y0+14} L{x1-14},{y0+14} L{x1-14},{base-14} L{x0+14},{base-14} Z", 2, INK, .6))
+    # rod + 3 shirts on hangers
+    g.append(stroke(f"M{x0+20},{y0+60} L{x1-20},{y0+60}", 4))
+    for k, sx in enumerate([440, 540, 640]):
+        g.append(stroke(f"M{sx},{y0+60} q-4,-14 8,-14 M{sx},{y0+60} L{sx-46},{y0+86} M{sx},{y0+60} L{sx+46},{y0+86}", 3))
+        shirt = f"M{sx-46},{y0+86} L{sx-58},{y0+130} L{sx-40},{y0+136} L{sx-40},{y0+330} L{sx+40},{y0+330} L{sx+40},{y0+136} L{sx+58},{y0+130} L{sx+46},{y0+86} Q{sx},{y0+100} {sx-46},{y0+86} Z"
+        g.append(stroke(shirt, 3.5, INK, 1, "url(#hatch2)" if k == 1 else PAPER))
+        g.append(stroke(f"M{sx},{y0+94} L{sx},{y0+330}", 1.6, INK, .7))
+        for b in range(4): g.append(f'<circle cx="{sx+5}" cy="{y0+130+b*48}" r="3" fill="{INK}"/>')
+    # shelf with folded clothes + gift box still wrapped
+    sy = y0 + 420
+    g.append(stroke(f"M{x0+14},{sy} L{x1-14},{sy}", 4))
+    for k in range(3): g.append(stroke(f"M{x0+40},{sy-16-k*22} h140 v20 h-140 Z", 2.5, INK, 1, PAPER))
+    g.append(stroke(f"M{x0+220},{sy} v-70 h110 v70 Z M{x0+275},{sy} v-70 M{x0+220},{sy-36} h110", 3, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M{x0+262},{sy-70} q13,-20 13,0 q0,-20 13,0", 2.5))
+    sy2 = sy + 150; g.append(stroke(f"M{x0+14},{sy2} L{x1-14},{sy2}", 4))
+    g.append(stroke(f"M{x0+60},{sy2-14} q30,-40 70,0 Z M{x0+180},{sy2} v-40 h70 v40", 3))   # old shoes box + cap
+    # left door swung open (perspective), right door swung open with the list
+    g.append(stroke(f"M{x0},{y0} L{x0-150},{y0+40} L{x0-150},{base-30} L{x0},{base} Z", 5, INK, 1, PAPER))
+    g.append(stroke(f"M{x0-20},{y0+380} L{x0-20},{y0+470}", 6))
+    g.append(stroke(f"M{x1},{y0} L{x1+170},{y0+40} L{x1+170},{base-30} L{x1},{base} Z", 5, INK, 1, PAPER))
+    # ONE red object: the 'बाद में' list taped inside the right door — boxes all empty
+    lx, ly = x1 + 30, y0 + 110
+    g.append(red_fill(f"M{lx},{ly} L{lx+116},{ly+22} L{lx+116},{ly+300} L{lx},{ly+284} Z"))
+    for k in range(6):
+        yy = ly + 46 + k*40
+        g.append(f'<rect x="{lx+12}" y="{yy + k*3}" width="16" height="16" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
+        g.append(stroke(f"M{lx+38},{yy+10+k*3} q30,-4 64,4", 2.5, PAPER, .9))
+    g.append(stroke(f"M{lx+30},{ly-6} l40,10 M{lx+80},{ly+296} l30,6", 6, INK, .35))   # tape
+    # the son, back to us, at the left, one hand on the open door
+    sx = 200
+    g.append(f'<ellipse cx="{sx}" cy="{base+4}" rx="60" ry="8" fill="url(#hatch)" opacity=".5"/>')
+    sv, rh, lh = back_walker(sx, base, 1.12, 1, stride=0.0)
+    g.append(sv); g.append(hand(*rh, 1.1))
+    return "".join(g)
+
+SCENES.update({"canopy": sc_canopy, "fallen": sc_fallen, "frame": sc_frame, "typing": sc_typing, "almirah": sc_almirah})
+SHIFT.update({"canopy": -40, "fallen": -40, "frame": -40, "typing": -40, "almirah": -40})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature

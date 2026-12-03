@@ -97,3 +97,23 @@ Followers 3,706 (3,688 on 28 Nov → +18 in 5 days, ~2–3/day net). Views 26 No
 Problem: ~1 follow per 1,000 reached (early Nov ~4); shares per 1,000 reach ~6 (early Nov ~48). 8 s reels watched ~4.8 s. Follower reach only ~140/day (~4% of followers).
 Pace: current trend ends ~3,800–3,850 on 31 Dec; 10k needs ~225/day.
 Experiment (owner: "ok lets try this for 2 days"): (1) mains gated/ranked on shares (FAIL if shares < 2 or share_rate < 0.15%; rank weights shares 3x); (2) new reels = v7 story reels 15–25 s (hook → 3–5 beats → red turn → "2 AM डायरी · पन्ना N / अगला पन्ना कल रात"), trialled before old 8 s reels; (3) owner side: bio promise, 3 pinned reels, own face/voice reel at 8 PM. Verdict in the 5 Dec writer run.
+
+## 2026-12-04 00:10 IST (writer run — v7 build day, experiment starts today)
+Followers: 3,704 (+1 vs 3,703 last night; −2 vs 3,706 at 18:35). Pace: 10k by 31 Dec needs (10,000 − 3,704) / 28 days ≈ **225/day**; trend is ~+3/day. follower_count_1d (last 7 d): 5, 3, 4, 5, 11, 6 (3 Dec not out yet). reach_1d 2 Dec 12,216.
+Score = shares per 1,000 reach first (then saves, comments, watch), last 14 days, fresh Windsor pull.
+Best 3: pg008 T ('ना'/शर्त) 1,351 reach · 10.4 sh/1k (14 shares, 6 saves) · pg012 T (sorry-by-care) 1,376 · 7.3 sh/1k · pg005 M (candle) 1,493 · 6.7 sh/1k (10 shares, 5 comments). All three = how ONE specific person treats you.
+Worst 3: pg024 T (owner's English giraffe/swan reference) 114 reach · 0 · 66% skip · 2.8 s watch — English text dies with our Hindi audience · pg018 M 3,249 reach but 0 shares · pg009 T/M ~0.
+Reach is no longer the problem: pg017 T 3,900, pg019 T 3,356 (best watch 6.1 s, skip 33%), pg018 M 3,249, pg020 T 2,021 in ~1.5 h. But every high-reach reel is 0–1.5 shares per 1k: tender memory lines (station, 'पहुँचकर बता देना', udhaar) get watched and saved (pg019 12 saves, pg020 11 saves in 1.5 h) but not SENT.
+Old 8 s reels, last 7 days: avg ~3.0 shares/1k, ~4.8 s watch, skip ~43%. v7: no data yet (first trial pg029 at 8:13 today) — this is the baseline for the 5 Dec verdict.
+Trial vs main: no new promotions under the share gate yet (pg019/pg020 trials pending; pg023 T 675 reach · 4.4 sh/1k, pg024 T dead → pg024 should get main_skipped).
+Slots: changed only on 3 Dec → <3 days of data, no slot change today; promotion thresholds unchanged.
+Fill: pg023 trial_media_id = 17913333675668483 (02:46 UTC 3 Dec; pg015 main is the other 08:15 post).
+Research: "build a show, not a feed" (creatorflow series guide) — numbered episodes with a recurring format and a named next episode turn one-off viewers into followers; Dekh Pagli-style desi pages grow by being the friend who says the thing everyone feels (relatable micro-moments, specific people). Adapt: end card names the NEXT page's question (a concrete cliffhanger), and a 3-part story about one recurring character so a viewer who lands on part 2 visits the profile for part 1.
+Changes applied today:
+1. still.py v7.1: beats now 2.7 s each (was 2.2 — too fast for 6–8 Hindi words), hook alone 1.4 s, turn held 5.2 s → ~20 s reels; end card is a real card (red-bordered box: next page's question + "हर रात एक पन्ना · 2 AM डायरी") and on the end card the beats clear so only hook + turn + card stay; text is fitted without the card, so beats are ~60 px instead of ~46 px; `\n` in a beat/turn = deliberate line break (no orphan words); optional `part` ("भाग 1/3") in the series label, `next`/`next_sub` per item.
+2. pg029 (पन्ना 1, maa's call) released from hold and rebuilt — owner gave full ownership + approved v7; it opens the series.
+3. First 3-part mini-story "वो एक दोस्त" (pg030–pg032): the friend who holds the group up (canopy in the rain, he holds the RED pole) → why he stopped (canopy fallen, red pole on the ground, 'देखते हैं यार') → he is in no photo (he holds the RED camera, outside the viewfinder). Each part works alone; end cards tease the next part's question. Send targets: the planner friend; the friend who always texts first; whoever took every trip photo.
+4. pg033 मन का सच (typing… bubble hanging over his bed like a weight → 'सो गया था यार' / अपनी ही अदालत) — send to the overthinker. pg034 ख़ुद से ('बाद में' life → papa's almirah, RED list with not one line struck) — closest to the owner's 'scam' life provocation.
+5. New sketch helpers: mat(), glass(), brackets(); scenes canopy, fallen, frame, typing, almirah.
+Hooks (≤8 words) this batch: accusing question (pg030, pg034), story question (pg031), instruction (pg032), quoted spoken line (pg033).
+Tomorrow (5 Dec = VERDICT run): compare pg029–pg034 trials vs old 8 s trials on shares/1k, saves, watch, skip, reach + follower_count_1d 4–5 Dec vs 26 Nov–3 Dec avg; push the verdict.
