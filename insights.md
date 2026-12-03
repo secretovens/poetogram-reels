@@ -81,3 +81,13 @@ Tomorrow: read pg019–pg022 trials (all hooked) against pg017's 3,340; collect 
 - Owner approved: pg023 (sweets: bows with a red laddoo plate, hides a rolled file behind his back) and pg024 (wings: friend hidden behind him spreads red-sleeved arms → in the mirror they are red wings). What he liked: the drawing itself carries the twist, so the image explains the line in one glance.
 - Apply going forward: every new reel's drawing should show a visual twist (what's hidden vs shown, reality vs reflection, front vs behind the back) rather than just illustrate the line. Owner: "keep improving in every reel."
 - YouTube: posting task now uploads up to 2 Shorts per run (owner OK, 3 Dec) to clear the backlog.
+
+## 2026-12-03 15:05 IST (owner gives full ownership — strategy reset)
+Owner order: "You are the owner. Analyse every trial, post the best on main, 4 a day, change timing if needed, 10k by 31 Dec, stay in niche."
+Data (last 14 d, cached): reach/day 571 (24 Nov) → 12,216 (2 Dec), but new followers only 0–11/day (avg ~4) = 0.03% of reach. Bottleneck = conversion, not views.
+Every trial auto-became a main before; weak trials died again on main (pg009 T 0.29% → M 0.13%, pg006 T 109 reach → M 0.00%, pg001 T 0.18% → M 0.41%). Mains average lower engagement than their trials.
+Slots (avg, before today): MAIN 8:15 reach 1,438 / 0.66% · 13:15 1,439 / 0.54% · 17:15 1,371 / 0.77% · 22:15 880 / 0.29% (weakest). TRIAL 22:15 had the best score (1.10%) — late-night non-followers engage, but followers don't.
+Decisions applied:
+1. Promotion gate: a trial goes to main only if score ≥ 0.40% or reach ≥ 1,500 (and reach ≥ 300); best rank = score × √(reach/1000) wins each main slot; fails after 24 h get "main_skipped". (Back-test: pg001, pg006, pg009 would have been blocked; pg017 passes on reach 3,726.)
+2. Slots: posting runs now 8:13 / 13:13 / 16:13 / 18:13 / 22:13 IST. Mains at 8, 13, 16, 18 (moved off weak 22:15). Trials at 8, 13, 16, 22 (+ 5th trial). 5 trials/day so 4 mains/day survive the gate.
+3. Writer task: 5 new reels/day, queue buffer 10, daily follower-conversion experiment (numbered series identity, reason-to-follow caption lines, conversation prompts), may move slots itself on 3+ days of evidence. YouTube reads removed from writer to save Windsor quota (owner handles YouTube).
