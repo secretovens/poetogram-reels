@@ -65,11 +65,74 @@ def build(it, b, tmp):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", os.path.join(ROOT, "covers", it["id"] + ".jpg")], check=True)
     print("ok", it["id"], flush=True)
 
+# ---------- v7 (3 Dec 2026): story reels — hook → beats revealed one by one → red turn → "अगला पन्ना" ----------
+# item: {id, hook, beats:[...], turn, art, series_no, times?:[start of beat1.., turn, end-tag], dur?, mood?, seed?, size?}
+def story_page(it):
+    art = "file://" + os.path.abspath(os.path.join(ROOT, it["art"])); ff = "file://" + FONTS
+    beats = "".join(f'<div class="b" id="b{k}">{e(t)}</div>' for k, t in enumerate(it["beats"]))
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{{font-family:NSD;src:url('{ff}/NotoSerifDevanagari%5Bwdth,wght%5D.ttf');font-weight:100 900}}
+@font-face{{font-family:Cav;src:url('{ff}/Caveat%5Bwght%5D.ttf');font-weight:400 700}}
+html,body{{margin:0}} .p{{width:{W}px;height:{H}px;position:relative;overflow:hidden;background:#efe6d3}}
+.art{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}
+.ser{{position:absolute;left:0;right:0;top:150px;text-align:center;font:600 34px NSD;color:{RED};letter-spacing:1px;opacity:.85}}
+.hook{{position:absolute;left:80px;right:80px;top:215px;text-align:center;font:700 54px NSD;color:{INK};line-height:1.35;text-wrap:balance}}
+.hook:after{{content:'';display:block;width:120px;height:4px;margin:20px auto 0;background:{RED};border-radius:2px;opacity:.85}}
+.txt{{position:absolute;left:100px;right:100px;top:390px;height:570px;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;font-family:NSD}}
+.b{{color:{INK};font-weight:500;line-height:1.38;text-wrap:balance}} .b.old{{opacity:.5}}
+.t{{color:{RED};font-weight:700;line-height:1.38;margin-top:.45em;text-wrap:balance}}
+.nx{{color:{INK};font:italic 500 34px NSD;margin-top:1em;opacity:.75}}
+.sig{{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:600 50px Cav;color:{INK};opacity:.85;transform:rotate(-3deg)}} .sig b{{color:{RED};font-weight:600}}
+.h{{visibility:hidden}}
+</style></head><body><div class="p"><img class="art" src="{art}">
+<div class="ser">2 AM डायरी · पन्ना {it.get('series_no', 1)}</div>
+<div class="hook">{e(it['hook'])}</div>
+<div class="txt" id="t" style="font-size:{it.get('size',64)}px">{beats}<div class="t" id="turn">{e(it['turn'])}</div><div class="nx" id="nx">{e(it.get('next','अगला पन्ना — कल रात।'))}</div></div>
+<div class="sig">its<b>_</b>poetogram</div></div>
+<script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=parseInt(t.style.fontSize);
+while(t.scrollHeight>t.clientHeight+1&&s>34){{s-=2;t.style.fontSize=s+'px';}}
+document.body.dataset.ready=1;}});</script></body></html>"""
+
+def build_story(it, b, tmp):
+    n = len(it["beats"]); fh = f"{tmp}/{it['id']}.html"; open(fh, "w").write(story_page(it))
+    pg = b.new_page(viewport={"width": W, "height": H}); pg.goto("file://" + fh)
+    pg.wait_for_selector("body[data-ready]", timeout=15000); pg.wait_for_timeout(150)
+    # stages: 0 = hook only, 1..n = beats, n+1 = turn, n+2 = next-page tag
+    pngs = []
+    for st in range(n + 3):
+        pg.evaluate("""([st,n])=>{for(let k=0;k<n;k++){const el=document.getElementById('b'+k);
+            el.classList.toggle('h',k>=st); el.classList.toggle('old',k<st-1 && st<=n);}
+            document.getElementById('turn').classList.toggle('h',st<n+1);
+            document.getElementById('nx').classList.toggle('h',st<n+2);}""", [st, n])
+        pg.wait_for_timeout(40); p = f"{tmp}/{it['id']}_s{st}.png"; pg.screenshot(path=p); pngs.append(p)
+    pg.close()
+    T = it.get("times") or [1.2 + 2.2*k for k in range(n)] + [1.2 + 2.2*n + 0.4, 1.2 + 2.2*n + 6.4]
+    starts = [0.0] + T; DUR = float(it.get("dur", starts[-1] + 2.6)); F = 0.35
+    wav = f"{tmp}/{it['id']}.wav"
+    subprocess.run(["python3", os.path.join(HERE, "music3.py"), wav, str(it.get("seed", 7)), f"{DUR}", "", it.get("mood", "dark"), "soft"], check=True, capture_output=True)
+    ins = []
+    for k, p in enumerate(pngs):
+        L = (starts[k+1] - starts[k] + F) if k + 1 < len(starts) else DUR - starts[k]
+        ins += ["-loop", "1", "-framerate", "30", "-t", f"{L:.2f}", "-i", p]
+    ins += ["-i", wav]
+    N = int(DUR * 30); chain = []; last = "[0:v]"
+    for k in range(1, len(pngs)):
+        o = f"[x{k}]"; chain.append(f"{last}[{k}:v]xfade=transition=fade:duration={F}:offset={starts[k]:.2f}{o}"); last = o
+    chain.append(f"{last}scale=2160:3840,zoompan=z='1+0.04*on/{N}':d=1:x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':s=1080x1920:fps=30,format=yuv420p[v]")
+    out = os.path.join(ROOT, "reels", it["id"] + ".mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(chain), "-map", "[v]", "-map", f"{len(pngs)}:a",
+                    "-t", f"{DUR}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
+                    "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.3,afade=t=out:st={DUR-1.4}:d=1.4", "-ar", "48000",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True, capture_output=True)
+    # cover = hook + full story + turn (what a profile visitor should read)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", pngs[n+1], "-q:v", "2", os.path.join(ROOT, "covers", it["id"] + ".jpg")], check=True)
+    print("ok", it["id"], f"{DUR:.1f}s", flush=True)
+
 if __name__ == "__main__":
     items = json.load(open(sys.argv[1]))["items"]; want = set(sys.argv[2:])
     tmp = "/tmp/still"; os.makedirs(tmp, exist_ok=True)
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for it in items:
-            if it["id"] in want or "all" in want: build(it, b, tmp)
+            if it["id"] in want or "all" in want: (build_story if it.get("beats") else build)(it, b, tmp)
         b.close()

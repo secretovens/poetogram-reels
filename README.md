@@ -46,3 +46,7 @@ Reels sit at 1,000–1,800 views; the job now is outliers that get sent, saved a
 - **Score before keeping** (1–10): stop (hook), send (one specific person comes to mind), save, replay (the twist makes them read again). Keep only reels scoring 8+ on stop and on send or save.
 - Log the hook type and send/save line in insights.md, and compare reels with a hook (pg017+) against those without.
 - Build 2–3 ids per still.py command (about 40 s per reel) so a call doesn't time out. Keep schedule.json at indent=2.
+
+## v7 (3 Dec 2026) — "2 AM डायरी" story reels (share-first experiment, 4–5 Dec)
+- lines.json items with `beats` build via `tools/still.py` → build_story: series label (`series_no`) + hook at top → beats revealed one by one (older beats fade to 50%) → red `turn` → small "अगला पन्ना — कल रात।" tag (`next` overrides). Default timing 1.2 s hook, 2.2 s per beat, turn held ~6 s, tag ~2.6 s (`times`, `dur`, `size` override). Cover = full story + turn.
+- Sample pg029 (scene `twocalls`) is in the queue with `trial_posted: "hold"` until the owner approves it.

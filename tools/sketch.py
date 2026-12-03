@@ -1365,6 +1365,68 @@ def sc_boat(r):
 SCENES.update({"tiffin": sc_tiffin, "landline": sc_landline, "scent": sc_scent, "boat": sc_boat})
 SHIFT.update({"tiffin": -40, "landline": -40, "scent": -40, "boat": -40})
 
+# ---------- v7 (3 Dec): "2 AM डायरी" story reels ----------
+def ear_call(x, base, s=1.0, f=1):
+    """front arm bent up so the hand holds a phone against the ear (call pose)."""
+    def P(dx, dy): return f"{x+dx*s*f:.0f},{base+dy*s:.0f}"
+    a = f"M{P(32,-262)} Q{P(62,-220)} {P(46,-300)}"
+    return (stroke(a, 9*s, INK) + stroke(a, 4*s, PAPER)
+            + f'<rect x="{x+(26 if f>0 else -46)*s:.0f}" y="{base-346*s:.0f}" width="{20*s:.0f}" height="{44*s:.0f}" rx="5" fill="{INK}"/>'
+            + f'<circle cx="{x+44*s*f:.0f}" cy="{base-306*s:.0f}" r="{9*s:.0f}" fill="{PAPER}" stroke="{INK}" stroke-width="{3*s:.1f}"/>')
+
+def sc_twocalls(r):
+    """'खाना खाया? हाँ।' — split frame: left, him in a small rented room (city window, EMPTY plate on the table);
+    right, maa at home (village window, moon, pill strip on the stool). Both phones at the ear, joined by ONE red call-thread."""
+    g = []; base = 1700
+    g.append(floor(base))
+    # centre divider: a torn-paper seam = the distance between two homes
+    seam = "M540,1000 " + " ".join(f"L{540 + (9 if k % 2 else -9) + r.randint(-4,4)},{1000 + k*28}" for k in range(1, 26))
+    g.append(stroke(seam, 3, INK, .55)); g.append(stroke(seam.replace("M540", "M548"), 1.5, INK, .3))
+    # LEFT room: city window with building silhouettes + a bare bulb
+    g.append(f'<rect x="110" y="1010" width="210" height="200" fill="{PAPER}"/>')
+    for bx, bh in [(118, 120), (160, 160), (205, 95), (245, 140), (282, 110)]:
+        g.append(f'<rect x="{bx}" y="{1210-bh}" width="{36}" height="{bh}" fill="url(#hatch)" opacity=".8"/>')
+    g.append(stroke("M110,1010 h210 v200 h-210 Z M215,1010 v200", 5))
+    g.append(stroke("M420,1000 L420,1040", 2, INK, .7)); g.append(f'<circle cx="420" cy="1056" r="16" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    # small table with an EMPTY plate and an upturned glass
+    tx = 405
+    g.append(stroke(f"M{tx-80},{base-170} L{tx+80},{base-170} M{tx-70},{base-170} L{tx-74},{base} M{tx+70},{base-170} L{tx+74},{base}", 5))
+    g.append(f'<ellipse cx="{tx-15}" cy="{base-182}" rx="52" ry="11" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>')
+    g.append(f'<ellipse cx="{tx-15}" cy="{base-183}" rx="30" ry="5" fill="none" stroke="{INK}" stroke-width="1.5" opacity=".6"/>')
+    g.append(stroke(f"M{tx+45},{base-172} l6,-36 h22 l6,36 Z", 3, INK, 1, PAPER))
+    # him, phone pressed to his ear (arm bent up to the head)
+    hx = 220
+    g.append(figure(hx, base, 1.0, 1, arm=None, hatch="hatch"))
+    g.append(ear_call(hx, base, 1.0, 1))
+    # RIGHT home: village window, moon, curtain
+    g.append(f'<rect x="760" y="1010" width="200" height="200" fill="{PAPER}"/>')
+    g.append(f'<circle cx="905" cy="1060" r="26" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/><circle cx="918" cy="1052" r="23" fill="url(#hatch)"/>')
+    g.append(stroke("M760,1010 h200 v200 h-200 Z M760,1110 h200 M860,1010 v200", 5))
+    g.append(stroke("M748,1000 Q780,1100 752,1230 M972,1000 Q940,1100 968,1230", 3, INK, .7))
+    # stool with a pill strip and a steel tumbler
+    sx = 640
+    g.append(stroke(f"M{sx-55},{base-120} L{sx+55},{base-120} M{sx-45},{base-120} L{sx-55},{base} M{sx+45},{base-120} L{sx+55},{base}", 5))
+    g.append(stroke(f"M{sx-40},{base-128} h44 v-12 h-44 Z", 2.5, INK, 1, PAPER))
+    for k in range(4): g.append(f'<circle cx="{sx-34+k*11}" cy="{base-134}" r="3.2" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+    g.append(stroke(f"M{sx+18},{base-122} l4,-34 h22 l4,34 Z", 3, INK, 1, "url(#hatch2)"))
+    # maa: facing left, saree to the feet, pallu over the head
+    mx = 830; s = .93
+    hcx, hcy = mx - 2*s, base - 312*s
+    g.append(f'<ellipse cx="{hcx:.0f}" cy="{hcy-4:.0f}" rx="{34*s:.0f}" ry="{40*s:.0f}" fill="url(#hatch)" stroke="{INK}" stroke-width="3.5"/>')
+    g.append(figure(mx, base, s, -1, arm=None, hatch="hatch2"))
+    g.append(stroke(f"M{mx-46*s:.0f},{base-150*s:.0f} L{mx-58*s:.0f},{base-4} L{mx+58*s:.0f},{base-4} L{mx+46*s:.0f},{base-150*s:.0f} Z", 4, INK, 1, PAPER))
+    g.append(stroke(f"M{mx-46*s:.0f},{base-150*s:.0f} L{mx-58*s:.0f},{base-4} L{mx+58*s:.0f},{base-4} L{mx+46*s:.0f},{base-150*s:.0f} Z", 0, INK, .9, "url(#hatch)"))
+    g.append(stroke(f"M{mx-40*s:.0f},{base-60*s:.0f} Q{mx:.0f},{base-50*s:.0f} {mx+52*s:.0f},{base-62*s:.0f}", 2.5, INK, .8))
+    g.append(stroke(f"M{mx+30*s:.0f},{hcy+10:.0f} Q{mx+44*s:.0f},{base-210*s:.0f} {mx-36*s:.0f},{base-150*s:.0f}", 9, INK, 1) + stroke(f"M{mx+30*s:.0f},{hcy+10:.0f} Q{mx+44*s:.0f},{base-210*s:.0f} {mx-36*s:.0f},{base-150*s:.0f}", 4, PAPER, 1))
+    g.append(ear_call(mx, base, s, -1))
+    # ONE red object: the call-thread from his phone to hers, arcing over the seam
+    p0 = (hx + 40, base - 330); p1 = (mx - 40*s, base - 330*s)
+    d = f"M{p0[0]},{p0[1]} C{p0[0]+120},{p0[1]-200} {p1[0]-120},{p1[1]-200} {p1[0]:.0f},{p1[1]:.0f}"
+    g.append(f'<g filter="url(#wash)">' + stroke(d, 6, RED, .95) + '</g>')
+    return "".join(g)
+
+SCENES.update({"twocalls": sc_twocalls}); SHIFT.update({"twocalls": -40})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
