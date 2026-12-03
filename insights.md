@@ -91,3 +91,9 @@ Decisions applied:
 1. Promotion gate: a trial goes to main only if score ≥ 0.40% or reach ≥ 1,500 (and reach ≥ 300); best rank = score × √(reach/1000) wins each main slot; fails after 24 h get "main_skipped". (Back-test: pg001, pg006, pg009 would have been blocked; pg017 passes on reach 3,726.)
 2. Slots: posting runs now 8:13 / 13:13 / 16:13 / 18:13 / 22:13 IST. Mains at 8, 13, 16, 18 (moved off weak 22:15). Trials at 8, 13, 16, 22 (+ 5th trial). 5 trials/day so 4 mains/day survive the gate.
 3. Writer task: 5 new reels/day, queue buffer 10, daily follower-conversion experiment (numbered series identity, reason-to-follow caption lines, conversation prompts), may move slots itself on 3+ days of evidence. YouTube reads removed from writer to save Windsor quota (owner handles YouTube).
+
+## 2026-12-03 18:35 IST — week review + v7 SHARE-FIRST EXPERIMENT (owner approved, 4–5 Dec)
+Followers 3,706 (3,688 on 28 Nov → +18 in 5 days, ~2–3/day net). Views 26 Nov–2 Dec 58,279 vs 14,159 prior week (4.1x); reach 615/day → 12,216/day, ~99% non-followers.
+Problem: ~1 follow per 1,000 reached (early Nov ~4); shares per 1,000 reach ~6 (early Nov ~48). 8 s reels watched ~4.8 s. Follower reach only ~140/day (~4% of followers).
+Pace: current trend ends ~3,800–3,850 on 31 Dec; 10k needs ~225/day.
+Experiment (owner: "ok lets try this for 2 days"): (1) mains gated/ranked on shares (FAIL if shares < 2 or share_rate < 0.15%; rank weights shares 3x); (2) new reels = v7 story reels 15–25 s (hook → 3–5 beats → red turn → "2 AM डायरी · पन्ना N / अगला पन्ना कल रात"), trialled before old 8 s reels; (3) owner side: bio promise, 3 pinned reels, own face/voice reel at 8 PM. Verdict in the 5 Dec writer run.
