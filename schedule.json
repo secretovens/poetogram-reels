@@ -854,10 +854,11 @@
       "trial_posted": true,
       "trial_media_id": "17913333675668483",
       "trial_posted_at": "2026-12-03T08:15:00+05:30",
-      "posted": false,
-      "media_id": null,
-      "posted_at": null,
-      "trial_note": "Instagram confirmed publish but returned no media id"
+      "posted": true,
+      "media_id": "18156024811547255",
+      "posted_at": "2026-12-04T08:15:00+05:30",
+      "trial_note": "Instagram confirmed publish but returned no media id",
+      "main_rank_note": "0.70% · 710 reach · 3 sh · 0.42% sr"
     },
     {
       "id": "pg024",
@@ -985,9 +986,9 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg029.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg029.jpg",
       "caption": "घर से फ़ोन आए, तो तुम क्या कहते हो?\n\n“खाना खाया?” — “हाँ।”\n“तबियत?” — “एकदम ठीक।”\n\nहम झूठ इसलिए बोलते हैं कि उन्हें फ़िक्र न हो।\nऔर वो भी… बिल्कुल इसी वजह से।\nदो लोग, एक ही झूठ, एक-दूसरे को बचाने के लिए।\n\nआज माँ को फ़ोन करना, और इस बार एक सच बोलना। फिर उनसे भी एक सच पूछ लेना।\nजो घर से दूर रहता है, उसे ये भेज दो।\n\nहर रात एक पन्ना — 2 AM डायरी। पन्ना 2 कल रात, @its_poetogram पर।\n\nmaa | ghar se door | hostel life | unkahi baatein\n\n#its_poetogram #maa #hindipoetry #ghar #unkahi",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "18026795144719054",
+      "trial_posted_at": "2026-12-04T08:15:00+05:30",
       "posted": false,
       "media_id": null,
       "posted_at": null,
@@ -1206,5 +1207,5 @@
       "posted": "retired"
     }
   ],
-  "last_stock_alert": "2026-12-03"
+  "last_stock_alert": "2026-12-04"
 }
