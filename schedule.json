@@ -871,7 +871,8 @@
       "trial_posted_at": "2026-12-03T13:15:00+05:30",
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "main_skipped": "0.00% / 114 reach / 0 shares (16:14 IST)"
     },
     {
       "id": "pg019",
@@ -896,9 +897,10 @@
       "trial_posted": true,
       "trial_media_id": "18163551586519102",
       "trial_posted_at": "2026-12-03T22:15:00+05:30",
-      "posted": false,
-      "media_id": null,
-      "posted_at": null
+      "posted": true,
+      "media_id": "17889415497626000",
+      "posted_at": "2026-12-04T16:15:30+05:30",
+      "main_rank_note": "0.92% · 2382 reach · 8 sh · 0.34% sr"
     },
     {
       "id": "pg021",
@@ -1022,9 +1024,9 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg031.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg031.jpg",
       "caption": "उसने प्लान बनाना क्यों छोड़ा?\n\nकोई झगड़ा नहीं। कोई ड्रामा नहीं।\nबस एक ‘देखते हैं यार’, और उसके बाद चुप्पी।\n\nसमाजशास्त्री Micaela di Leonardo (1987) ने रिश्तों को जोड़े रखने की इस मेहनत को ‘kin work’ कहा था — वो काम जो किसी को दिखता नहीं, बस रुक जाने पर उसकी कमी दिखती है।\n\nजो हमेशा पहला मैसेज करता है, उसे ये भेजो। इस बार प्लान तुम बना देना।\n\nहर रात एक पन्ना — 2 AM डायरी। भाग 3 अगले पन्ने पर।\n\nseen zone | dosti | group chat | ankahi baatein\n\n#its_poetogram #dosti #hindipoetry #unkahi #friendship",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "17915878551578426",
+      "trial_posted_at": "2026-12-04T16:15:30+05:30",
       "posted": false,
       "media_id": null,
       "posted_at": null
