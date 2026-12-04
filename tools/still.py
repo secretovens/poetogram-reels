@@ -110,8 +110,10 @@ def build_story(it, b, tmp):
         pg.wait_for_timeout(40); p = f"{tmp}/{it['id']}_s{st}.png"; pg.screenshot(path=p); pngs.append(p)
     pg.close()
     # 4 Dec: beats 2.7 s (readable at ≤8 words), turn held 5.2 s, end card 2.6 s → 4 beats ≈ 20 s
-    bt = float(it.get("beat", 2.7))
-    T = it.get("times") or [1.4 + bt*k for k in range(n)] + [1.4 + bt*n + 0.3, 1.4 + bt*n + 5.5]
+    # 5 Dec (v7.2): avg watch on v7 was ~8.6 s, so the turn must land before ~9 s → new items use 3 beats,
+    # hook_t 1.2, beat 2.4, hold 4.8 (≈ 16 s). Old items keep the defaults.
+    bt = float(it.get("beat", 2.7)); h0 = float(it.get("hook_t", 1.4)); hold = float(it.get("hold", 5.2))
+    T = it.get("times") or [h0 + bt*k for k in range(n)] + [h0 + bt*n + 0.3, h0 + bt*n + 0.3 + hold]
     starts = [0.0] + T; DUR = float(it.get("dur", starts[-1] + 2.6)); F = 0.35
     wav = f"{tmp}/{it['id']}.wav"
     subprocess.run(["python3", os.path.join(HERE, "music3.py"), wav, str(it.get("seed", 7)), f"{DUR}", "", it.get("mood", "dark"), "soft"], check=True, capture_output=True)
