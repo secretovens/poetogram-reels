@@ -882,9 +882,10 @@
       "trial_posted": true,
       "trial_media_id": "17973769998231873",
       "trial_posted_at": "2026-12-03T16:15:00+05:30",
-      "posted": false,
-      "media_id": null,
-      "posted_at": null
+      "posted": true,
+      "media_id": "17914901649575798",
+      "posted_at": "2026-12-04T13:15:36+05:30",
+      "main_rank_note": "0.57% · 3710 reach · 6 sh · 0.16% sr"
     },
     {
       "id": "pg020",
@@ -1004,9 +1005,9 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg030.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg030.jpg",
       "caption": "तुम्हारा ग्रुप किसके दम पर चल रहा है?\n\nहर ग्रुप में एक होता है जो बारिश में खड़ा रहता है, ताकि बाक़ी सब सूखे बैठे रहें।\nप्लान, बिल, birthdays… सब उसके हिस्से।\nहमें लगता है ग्रुप अपने-आप चल रहा है।\nफिर एक दिन वो रुकता है, और पता चलता है कि अपने-आप कुछ नहीं चलता था।\n\nउस दोस्त को भेजो जिसके बिना तुम्हारा ग्रुप बस एक नाम है।\n\nहर रात एक पन्ना — 2 AM डायरी। भाग 2 अगले पन्ने पर, @its_poetogram पर।\n\ndost | friend group | yaari | wo ek dost\n\n#its_poetogram #dosti #friendship #hindipoetry #yaari",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "17883676449555838",
+      "trial_posted_at": "2026-12-04T13:15:36+05:30",
       "posted": false,
       "media_id": null,
       "posted_at": null
