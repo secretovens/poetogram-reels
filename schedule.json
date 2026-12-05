@@ -1001,7 +1001,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "release_note": "released 4 Dec by writer (owner gave full ownership; v7 experiment approved) — rebuilt with 2.7 s beats + end card"
+      "release_note": "released 4 Dec by writer (owner gave full ownership; v7 experiment approved) — rebuilt with 2.7 s beats + end card",
+      "main_skipped": "0.24% / 1253 reach / 1 shares (13:16 IST)"
     },
     {
       "id": "pg030",
@@ -1033,9 +1034,10 @@
       "trial_posted": true,
       "trial_media_id": "17915878551578426",
       "trial_posted_at": "2026-12-04T16:15:30+05:30",
-      "posted": false,
-      "media_id": null,
-      "posted_at": null
+      "posted": true,
+      "media_id": "18032563424864223",
+      "posted_at": "2026-12-05T13:16:49+05:30",
+      "main_rank_note": "1.79% · 1562 reach · 23 sh · 1.47% sr"
     },
     {
       "id": "pg032",
@@ -1182,9 +1184,9 @@
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/v8a.jpg",
       "caption": "किसी और का दिया जलाते-जलाते, मेरा अँधेरा भी कम हो गया।\n\nकभी-कभी किसी का दिन बना देना, अपना दिन बचा लेना होता है।\n\nउसे भेजो जिसने तुम्हारे अँधेरे में दिया जलाया था।\n\n#its_poetogram #hindiquotes #hindipoetry #lifequotes #deeplines",
       "trial_priority": 1,
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "18106986731368795",
+      "trial_posted_at": "2026-12-05T13:16:49+05:30",
       "posted": false,
       "media_id": null,
       "posted_at": null
