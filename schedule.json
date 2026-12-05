@@ -913,7 +913,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 5 Dec: only the best old reels get trialed"
     },
     {
       "id": "pg022",
@@ -926,7 +927,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 5 Dec: only the best old reels get trialed"
     },
     {
       "id": "pg025",
@@ -939,7 +941,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 5 Dec: only the best old reels get trialed"
     },
     {
       "id": "pg026",
@@ -952,7 +955,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "trial_priority": 7
     },
     {
       "id": "pg027",
@@ -965,7 +969,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 5 Dec: only the best old reels get trialed"
     },
     {
       "id": "pg028",
@@ -978,7 +983,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 5 Dec: only the best old reels get trialed"
     },
     {
       "id": "pg029",
@@ -1078,7 +1084,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 5 Dec: only the best old reels get trialed"
     },
     {
       "id": "pg035",
@@ -1094,7 +1101,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "trial_priority": 5
     },
     {
       "id": "pg036",
@@ -1110,7 +1118,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "trial_priority": 1
     },
     {
       "id": "pg037",
@@ -1126,7 +1135,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 5 Dec: only the best old reels get trialed"
     },
     {
       "id": "pg038",
@@ -1142,7 +1152,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "trial_priority": 3
     },
     {
       "id": "pg039",
@@ -1153,6 +1164,58 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg039.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg039.jpg",
       "caption": "घर में बैठे-बैठे ‘घर जाना है’ लगा कभी?\n\nछुट्टियों में लौटे। वही कमरा, वही पलंग, दरवाज़े पर पेंसिल से लिखी लंबाई।\nसब अपनी जगह पर है।\nबस हम उस जगह पर नहीं रहे।\n\nउस दोस्त को भेजो जो दूसरे शहर में रहता है और घर आकर भी घर ढूँढता है।\n\nहर रात एक पन्ना — 2 AM डायरी, @its_poetogram पर।\n\nghar | nostalgia | hostel life | bachpan\n\n#its_poetogram #ghar #nostalgia #hindipoetry #bachpan",
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null,
+      "hold": "owner 5 Dec: only the best old reels get trialed"
+    },
+    {
+      "id": "v8a",
+      "series": "sketchbook",
+      "v8": true,
+      "format": "premium",
+      "style": "dark-cinematic",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/v8a.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/v8a.jpg",
+      "caption": "किसी और का दिया जलाते-जलाते, मेरा अँधेरा भी कम हो गया।\n\nकभी-कभी किसी का दिन बना देना, अपना दिन बचा लेना होता है।\n\nउसे भेजो जिसने तुम्हारे अँधेरे में दिया जलाया था।\n\n#its_poetogram #hindiquotes #hindipoetry #lifequotes #deeplines",
+      "trial_priority": 2,
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "v8b",
+      "series": "sketchbook",
+      "v8": true,
+      "format": "premium",
+      "style": "dark-cinematic",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/v8b.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/v8b.jpg",
+      "caption": "मुश्किल इतनी बड़ी कभी थी ही नहीं, जितनी मेरी सोच में थी।\n\nडर अक्सर रास्ते से नहीं, रात भर के सोचने से बड़ा होता है।\n\nउस overthinker दोस्त को भेजो जिसे आज ये सुनना ज़रूरी है।\n\n#its_poetogram #overthinking #hindiquotes #motivation #deeplines",
+      "trial_priority": 4,
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "v8c",
+      "series": "sketchbook",
+      "v8": true,
+      "format": "premium",
+      "style": "dark-cinematic",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/v8c.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/v8c.jpg",
+      "caption": "जो अपने दुख पर हँसना सीख गया, उसे दुनिया रुला नहीं सकती।\n\nबारिश सबके हिस्से आती है, अपनी धूप साथ रखने का हुनर कुछ ही लोगों के पास होता है।\n\nउसे tag करो जो हर ग़म को मज़ाक़ बना देता है।\n\n#its_poetogram #hindiquotes #hindipoetry #strongwords #lifequotes",
+      "trial_priority": 6,
       "trial_posted": false,
       "trial_media_id": null,
       "trial_posted_at": null,
