@@ -1,5 +1,13 @@
 # its_poetogram — insights log
 
+## ⚑ 2026-12-05 OWNER DIRECTION — overrides sketchbook / v7 "2 AM डायरी" rules for every NEW reel
+Owner (5 Dec, live chat): "I saw some of the trial reels, I did not find them good. I want value add, not amateur reels. Decent, best, professional, creative. Not too many lines. Try image illustration, different perspective. Do research, take inspiration from other high-performing reels and from the best quotes of life, and create our own without naming them. Make every reel great — I want to look great." · "Keep mix and match of every kind." · "Do research and make best quotes converted in our own style." · Comments: never reply/delete/hide — the owner handles comments.
+What this means for the writer:
+- WRITING: research timeless life quotes + what Hindi quote pages get shared now; take the IDEA and write an ORIGINAL Hindi (sometimes Hinglish/English) line in our voice. Never copy wording, never credit/name a source, no real people's photos. Web-search the final line to make sure it is not already online. 2 lines, ideally ≤16 words, line 2 = the turn / highlighted phrase. No long stories, no beats, no series numbers. Must make someone feel seen or be sendable to a specific person.
+- STYLES (mix and match, never the same style twice in a row, weight to what wins on shares): (1) cinematic — tools/premium.py: code-drawn painterly SVG scene in lower half, gold quote mark, white serif lines, gold key phrase (samples v8a/b/c in premium.json, art/v8/*.svg); (2) photo-mood — dark desaturated atmospheric backdrop, line 1 white, line 2 yellow, one small emoji; (3) paper — plain grey/cream paper, simple dark casual line; (4) cloth — maroon fabric texture, white text, key words in quotes; (5) sketchbook only occasionally. Extend premium.py with a "style" field. 7–10 s, key phrase fades in ~2 s. AI images can't be downloaded in the cloud workspace (no network) — draw art in code.
+- QUEUE: items get "v8": true, "format": "premium", "style", and "trial_priority" (posting task trials lowest first; it skips items with "hold"). Old untrialed reels were reviewed: only pg036, pg038, pg035, pg026 kept (priorities 1,3,5,7, interleaved with v8a/b/c at 2,4,6); the rest have "hold". New reels take priorities above the current max.
+- The v7 experiment verdict is still useful for tonight's push (numbers), but the owner has already chosen this new direction.
+
 ## 2026-11-28 (scheduled Nazariya writer run)
 Followers: 3,688. Score = (saves+shares+comments)/reach, last 14 days.
 Best 3: "20 years of study…scam" (owner reel) reach 1,657, 2.72%, 34 shares, 19.4 s avg watch · naz01 trial Kierkegaard reach 618, 2.59% (10 saves, 6 shares) but only 5.4 s watch · "Choose your hard" reach 662, 1.96%, 5 comments.
