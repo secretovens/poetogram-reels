@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.09 0"/></filter>
+<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter><filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter><filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05090c"/><stop offset=".55" stop-color="#0d1a20"/><stop offset="1" stop-color="#05080a"/></linearGradient>
+<radialGradient id="pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffc36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffc36b" stop-opacity="0"/></radialGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd38a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#26302c"/><stop offset=".45" stop-color="#3b3a30"/><stop offset="1" stop-color="#0d1417"/></linearGradient>
+<symbol id="man" viewBox="-60 -230 120 230"><circle cx="0" cy="-205" r="22"/><path d="M-30,-178 Q0,-186 30,-178 L38,-90 L26,-88 L22,0 L6,0 L0,-80 L-6,0 L-22,0 L-26,-88 L-38,-90Z"/><path d="M-30,-176 L-44,-110 L-34,-106 L-22,-160Z"/><path d="M30,-176 L44,-110 L34,-106 L22,-160Z"/></symbol></defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<!-- wall lit by lamp -->
+<linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset=".3" stop-color="#000" stop-opacity="0"/></linearGradient><rect x="0" y="820" width="1080" height="700" fill="url(#wall)" opacity=".9"/><rect x="0" y="820" width="1080" height="700" fill="url(#wf)"/>
+<ellipse cx="300" cy="1150" rx="520" ry="380" fill="url(#pool)" opacity=".7"/>
+<!-- giant shadow on the wall (horned, monstrous) -->
+<g opacity=".88" filter="url(#blur3)" fill="#04070a">
+<use href="#man" x="430" y="840" width="520" height="1000"/>
+<path d="M650,905 Q600,820 620,760 Q640,840 680,895Z M730,905 Q780,820 760,760 Q740,840 700,895Z"/>
+<path d="M565,1230 L470,1360 L500,1372 L585,1270Z M815,1230 L910,1360 L880,1372 L795,1270Z"/>
+</g>
+<!-- ground -->
+<rect x="0" y="1520" width="1080" height="400" fill="#07090a"/>
+<ellipse cx="320" cy="1560" rx="420" ry="70" fill="url(#pool)"/>
+<!-- lamp post -->
+<rect x="150" y="760" width="16" height="800" fill="#020304"/><path d="M158,770 Q220,730 290,770" stroke="#020304" stroke-width="12" fill="none"/>
+<path d="M262,770 L318,770 L306,800 L274,800Z" fill="#020304"/><circle cx="290" cy="806" r="10" fill="#fff1c8"/>
+<path d="M276,806 L120,1540 L560,1540 L304,806Z" fill="url(#cone)"/>
+<!-- the small real man -->
+<use href="#man" x="370" y="1385" width="90" height="175" fill="#020304"/>
+<ellipse cx="415" cy="1562" rx="70" ry="9" fill="#000" opacity=".7"/>
+<rect width="1080" height="1920" filter="url(#grain)"/></svg>

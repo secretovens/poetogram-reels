@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.09 0"/></filter>
+<filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter><filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter><filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+<radialGradient id="bg" cx="0.5" cy="0.72" r="0.75"><stop offset="0" stop-color="#5a2c0c"/><stop offset="0.35" stop-color="#2a1306"/><stop offset="1" stop-color="#070403"/></radialGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".85"/><stop offset=".4" stop-color="#ff8a1e" stop-opacity=".35"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient>
+<linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6d8"/><stop offset=".45" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff7a12"/></linearGradient>
+<linearGradient id="clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8612a"/><stop offset="1" stop-color="#4a200b"/></linearGradient>
+<linearGradient id="clay2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e3415"/><stop offset="1" stop-color="#26100a"/></linearGradient></defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<ellipse cx="560" cy="1330" rx="520" ry="420" fill="url(#glow)" opacity=".7"/>
+<!-- surface -->
+<ellipse cx="540" cy="1600" rx="700" ry="120" fill="#120804" opacity=".8"/>
+<!-- lit diya, tilted toward the other -->
+<g transform="translate(320 1470) rotate(4)">
+<ellipse cx="0" cy="40" rx="210" ry="40" fill="#000" opacity=".45" filter="url(#blur8)"/>
+<path d="M-190,-10 Q-150,90 0,95 Q150,90 230,-40 Q120,10 0,8 Q-110,6 -190,-10Z" fill="url(#clay)"/>
+<path d="M-190,-10 Q-110,-34 0,-30 Q120,-28 230,-40 Q120,10 0,8 Q-110,6 -190,-10Z" fill="#2b1206"/>
+<path d="M150,-34 Q200,-50 236,-42" stroke="#e8a35a" stroke-width="5" fill="none" opacity=".7"/>
+</g>
+<!-- unlit diya, its wick being touched -->
+<g transform="translate(830 1490) rotate(-4)">
+<ellipse cx="0" cy="40" rx="200" ry="38" fill="#000" opacity=".45" filter="url(#blur8)"/>
+<path d="M-220,-38 Q-120,10 0,8 Q110,6 190,-10 Q150,90 0,95 Q-150,90 -220,-38Z" fill="url(#clay2)"/>
+<path d="M-220,-38 Q-120,-28 0,-30 Q110,-34 190,-10 Q110,6 0,8 Q-120,10 -220,-38Z" fill="#160904"/>
+<path d="M-222,-40 l-14,-16" stroke="#3a2a20" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- the shared flame where both wicks meet -->
+<g transform="translate(572 1350) scale(.85)">
+<circle r="190" fill="url(#glow)"/>
+<path d="M0,-150 C40,-90 62,-40 52,8 C44,48 18,62 0,62 C-18,62 -44,48 -52,8 C-62,-40 -40,-90 0,-150Z" fill="url(#fl)" filter="url(#blur3)"/>
+<path d="M0,-70 C16,-40 22,-12 18,12 C14,30 6,36 0,36 C-6,36 -14,30 -18,12 C-22,-12 -16,-40 0,-70Z" fill="#fffaf0" opacity=".9"/>
+</g>
+<g fill="#ffd27a" opacity=".8"><circle cx="610" cy="1150" r="3"/><circle cx="520" cy="1100" r="2"/><circle cx="650" cy="1060" r="2.5"/><circle cx="470" cy="1180" r="2"/></g>
+<rect width="1080" height="1920" filter="url(#grain)"/></svg>
