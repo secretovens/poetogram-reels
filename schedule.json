@@ -1019,7 +1019,8 @@
       "trial_posted_at": "2026-12-04T13:15:36+05:30",
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "main_skipped": "0.00% / 671 reach / 0 shares (16:15 IST)"
     },
     {
       "id": "pg031",
@@ -1115,9 +1116,9 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg036.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg036.jpg",
       "caption": "अब उससे बस reels की बात होती है?\n\nजनवरी में रात भर फ़ोन चलता था।\nअब हफ़्ते में दो reels जाती हैं, बदले में एक ‘haha’ आता है।\nकोई लड़ाई नहीं हुई, कोई गिला नहीं। बस बात करने की जगह ‘भेजना’ आ गया।\n\nये reel भी उसे ही भेजो — पर इस बार नीचे लिख देना, ‘कैसा है तू? call करूँ?’\n\nहर रात एक पन्ना — 2 AM डायरी, @its_poetogram पर।\n\ndosti | old friends | reels | yaari\n\n#its_poetogram #dosti #friendship #hindipoetry #yaari",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "17921263140263740",
+      "trial_posted_at": "2026-12-05T16:15:18+05:30",
       "posted": false,
       "media_id": null,
       "posted_at": null,
