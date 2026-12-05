@@ -65,6 +65,15 @@ def build(it, b, tmp):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-q:v", "2", os.path.join(ROOT, "covers", it["id"] + ".jpg")], check=True)
     print("ok", it["id"], flush=True)
 
+# 5 Dec night (v7.3 "stop" mode, item field stop: true) — skip rate was 40–55%: the hook was 54 px grey-ish text with a
+# 4% push-in over 16 s, so frame 0 looked static. Now: hook 84 px bold ink at the top, red underline that draws itself
+# and a pop-in scale in the first 0.4 s (frame 0 already shows the full hook), plus a fast push-in on the drawing in
+# the first second (z 1 → ~1.055) before the slow drift. Beats sit right under the hook.
+STOP_CSS = """.stop .ser{top:118px;font-size:30px}
+.stop .hook{top:170px;left:72px;right:72px;font:800 84px NSD;line-height:1.24;transform-origin:50% 0;transform:scale(var(--k,1))}
+.stop .hook:after{width:var(--u,190px);height:7px;margin:22px auto 0;opacity:1}
+.stop .b{font-weight:600}"""
+
 # ---------- v7 (3 Dec 2026): story reels — hook → beats revealed one by one → red turn → "अगला पन्ना" ----------
 # item: {id, hook, beats:[...], turn, art, series_no, part? ('भाग 1/3'), next? (end-card line), next_sub?, beat? (s/beat, default 2.7), times?:[start of beat1.., turn, end-tag], dur?, mood?, seed?, size?}
 def story_page(it):
@@ -86,12 +95,16 @@ html,body{{margin:0}} .p{{width:{W}px;height:{H}px;position:relative;overflow:hi
 .nx small{{display:block;font:500 30px NSD;color:{RED};margin-top:4px}}
 .sig{{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:600 50px Cav;color:{INK};opacity:.85;transform:rotate(-3deg)}} .sig b{{color:{RED};font-weight:600}}
 .h{{visibility:hidden}} .gone{{display:none}} #nx{{display:none}} #nx.on{{display:block}}
-</style></head><body><div class="p"><img class="art" src="{art}">
+{STOP_CSS if it.get('stop') else ''}
+</style></head><body class="{'stop' if it.get('stop') else ''}"><div class="p"><img class="art" src="{art}">
 <div class="ser">2 AM डायरी · पन्ना {it.get('series_no', 1)}{(' · ' + e(it['part'])) if it.get('part') else ''}</div>
 <div class="hook">{e(it['hook'])}</div>
-<div class="txt" id="t" style="font-size:{it.get('size',64)}px">{beats}<div class="t" id="turn">{br(it['turn'])}</div><div class="nx" id="nx">{e(it.get('next','अगला पन्ना — कल रात।'))}<small>{e(it.get('next_sub','हर रात एक पन्ना · 2 AM डायरी'))}</small></div></div>
+<div class="txt" id="t" style="font-size:{it.get('size', 72 if it.get('stop') else 64)}px">{beats}<div class="t" id="turn">{br(it['turn'])}</div><div class="nx" id="nx">{e(it.get('next','अगला पन्ना — कल रात।'))}<small>{e(it.get('next_sub','हर रात एक पन्ना · 2 AM डायरी'))}</small></div></div>
 <div class="sig">its<b>_</b>poetogram</div></div>
 <script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=parseInt(t.style.fontSize);
+if(document.body.classList.contains('stop')){{const hk=document.querySelector('.hook');let hs=parseInt(getComputedStyle(hk).fontSize);
+while(hk.getBoundingClientRect().height>300&&hs>60){{hs-=4;hk.style.fontSize=hs+'px';}}
+const top=hk.getBoundingClientRect().bottom+44;t.style.top=top+'px';t.style.height=(985-top)+'px';}}
 while(t.scrollHeight>t.clientHeight+1&&s>34){{s-=2;t.style.fontSize=s+'px';}}
 document.body.dataset.ready=1;}});</script></body></html>"""
 
@@ -108,6 +121,14 @@ def build_story(it, b, tmp):
             for(let k=0;k<n;k++) document.getElementById('b'+k).classList.toggle('gone',st==n+2);
             document.getElementById('nx').classList.toggle('on',st==n+2);}""", [st, n])
         pg.wait_for_timeout(40); p = f"{tmp}/{it['id']}_s{st}.png"; pg.screenshot(path=p); pngs.append(p)
+    intro = []
+    if it.get("stop"):   # hook pop-in + underline draw, 12 frames @30 fps on stage 0
+        pg.evaluate("""([n])=>{for(let k=0;k<n;k++){const el=document.getElementById('b'+k);el.classList.add('h');el.classList.remove('gone','old');}
+            document.getElementById('turn').classList.add('h');document.getElementById('nx').classList.remove('on');}""", [n])
+        for f in range(12):
+            u = 1 - (1 - f/11) ** 3
+            pg.evaluate("([k,u])=>{const h=document.querySelector('.hook');h.style.setProperty('--k',k);h.style.setProperty('--u',u+'px');}", [0.88 + 0.12*u, 190*u])
+            pg.wait_for_timeout(15); q = f"{tmp}/{it['id']}_i{f:02d}.png"; pg.screenshot(path=q); intro.append(q)
     pg.close()
     # 4 Dec: beats 2.7 s (readable at ≤8 words), turn held 5.2 s, end card 2.6 s → 4 beats ≈ 20 s
     # 5 Dec (v7.2): avg watch on v7 was ~8.6 s, so the turn must land before ~9 s → new items use 3 beats,
@@ -117,17 +138,22 @@ def build_story(it, b, tmp):
     starts = [0.0] + T; DUR = float(it.get("dur", starts[-1] + 2.6)); F = 0.35
     wav = f"{tmp}/{it['id']}.wav"
     subprocess.run(["python3", os.path.join(HERE, "music3.py"), wav, str(it.get("seed", 7)), f"{DUR}", "", it.get("mood", "dark"), "soft"], check=True, capture_output=True)
-    ins = []
+    ins = []; off = 0; chain = []
+    if intro:
+        ins += ["-framerate", "30", "-i", f"{tmp}/{it['id']}_i%02d.png"]; off = 1
     for k, p in enumerate(pngs):
         L = (starts[k+1] - starts[k] + F) if k + 1 < len(starts) else DUR - starts[k]
+        if k == 0 and intro: L -= 0.4
         ins += ["-loop", "1", "-framerate", "30", "-t", f"{L:.2f}", "-i", p]
     ins += ["-i", wav]
-    N = int(DUR * 30); chain = []; last = "[0:v]"
+    N = int(DUR * 30); last = f"[{off}:v]"
+    if intro: chain.append(f"[0:v][1:v]concat=n=2:v=1:a=0,settb=AVTB,fps=30[s0]"); last = "[s0]"
     for k in range(1, len(pngs)):
-        o = f"[x{k}]"; chain.append(f"{last}[{k}:v]xfade=transition=fade:duration={F}:offset={starts[k]:.2f}{o}"); last = o
-    chain.append(f"{last}scale=2160:3840,zoompan=z='1+0.04*on/{N}':d=1:x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':s=1080x1920:fps=30,format=yuv420p[v]")
+        o = f"[x{k}]"; chain.append(f"{last}[{k+off}:v]xfade=transition=fade:duration={F}:offset={starts[k]:.2f}{o}"); last = o
+    zexpr = f"1+0.055*(1-exp(-on/11))+0.03*on/{N}" if it.get("stop") else f"1+0.04*on/{N}"
+    chain.append(f"{last}scale=2160:3840,zoompan=z='{zexpr}':d=1:x='iw/2-(iw/zoom/2)':y='ih*0.42-(ih/zoom*0.42)':s=1080x1920:fps=30,format=yuv420p[v]")
     out = os.path.join(ROOT, "reels", it["id"] + ".mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(chain), "-map", "[v]", "-map", f"{len(pngs)}:a",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(chain), "-map", "[v]", "-map", f"{len(pngs)+off}:a",
                     "-t", f"{DUR}", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "6M", "-bufsize", "12M",
                     "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.3,afade=t=out:st={DUR-1.4}:d=1.4", "-ar", "48000",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True, capture_output=True)

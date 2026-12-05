@@ -956,7 +956,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 11
+      "trial_priority": 11,
+      "hold": "5 Dec night reset: old 8 s still format, no story/turn — fails hook rules"
     },
     {
       "id": "pg027",
@@ -1105,7 +1106,7 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 10
+      "trial_priority": 16
     },
     {
       "id": "pg036",
@@ -1156,7 +1157,7 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 9
+      "trial_priority": 14
     },
     {
       "id": "pg039",
@@ -1207,7 +1208,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "5 Dec night reset: premium quote style fails hook rules (v8a trial 118 reach, 69% skip) — no hook question, abstract line"
     },
     {
       "id": "v8c",
@@ -1224,7 +1226,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "5 Dec night reset: premium quote style fails hook rules (v8a trial 118 reach, 69% skip) — no hook question, abstract line"
     },
     {
       "id": "pg040",
@@ -1241,7 +1244,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 7
+      "trial_priority": 7,
+      "hold": "5 Dec night reset: premium quote style fails hook rules (v8a trial 118 reach, 69% skip) — no hook question, abstract line"
     },
     {
       "id": "pg041",
@@ -1258,7 +1262,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 4
+      "trial_priority": 4,
+      "hold": "5 Dec night reset: premium quote style fails hook rules (v8a trial 118 reach, 69% skip) — no hook question, abstract line"
     },
     {
       "id": "pg042",
@@ -1275,7 +1280,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 5
+      "trial_priority": 5,
+      "hold": "5 Dec night reset: premium quote style fails hook rules (v8a trial 118 reach, 69% skip) — no hook question, abstract line"
     },
     {
       "id": "pg043",
@@ -1292,7 +1298,59 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 3
+      "trial_priority": 3,
+      "hold": "5 Dec night reset: premium quote style fails hook rules (v8a trial 118 reach, 69% skip) — no hook question, abstract line"
+    },
+    {
+      "id": "pg044",
+      "series": "sketchbook",
+      "v7": true,
+      "format": "story",
+      "series_no": 12,
+      "trial_priority": 12,
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg044.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg044.jpg",
+      "caption": "ग्रुप में हर बार पहला मैसेज किसका?\n\n‘कब मिल रहे हो सब?’ — हर बार वही।\nजगह भी वही ढूँढता है, टाइम भी वही याद दिलाता है।\nजिस हफ़्ते उसने कुछ नहीं लिखा, ग्रुप में सिर्फ़ birthday wishes बचीं।\n\nग्रुप में डाल दो ये। और जो वो दोस्त है, उसे इस बार तुम पहले लिखो — ‘इस Sunday, मेरी तरफ़ से।’\n\nहर रात एक पन्ना — 2 AM डायरी, @its_poetogram पर।\n\ndosti | group chat | yaari | plans\n\n#its_poetogram #dosti #friendship #hindipoetry #yaari",
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "pg045",
+      "series": "sketchbook",
+      "v7": true,
+      "format": "story",
+      "series_no": 13,
+      "trial_priority": 13,
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg045.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg045.jpg",
+      "caption": "लौटते वक़्त बैग इतना भारी क्यों होता है?\n\n‘इतना कौन खाएगा, माँ?’\n‘रख ले, वहाँ कौन बनाएगा।’\nबहस वहीं ख़त्म, बैग की चेन फिर भी बंद नहीं होती।\n\nहॉस्टल या दूसरे शहर वाले उस दोस्त को भेजो जो हर बार दो डिब्बे ज़्यादा लेकर लौटता है। और माँ को बस इतना लिख देना — ‘पहुँच गया, अचार बहुत अच्छा है।’\n\nहर रात एक पन्ना — 2 AM डायरी। अगला पन्ना कल रात।\n\nmaa | ghar | hostel life | unkahi baatein\n\n#its_poetogram #maa #ghar #hindipoetry #unkahi",
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "pg046",
+      "series": "sketchbook",
+      "v7": true,
+      "format": "story",
+      "series_no": 14,
+      "trial_priority": 15,
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg046.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg046.jpg",
+      "caption": "घर से फ़ोन आए, तो आवाज़ क्यों बदल जाती है?\n\nदिन ख़राब था, खाना बना नहीं, warning letter जेब में मुड़ा पड़ा है।\nपर ‘माँ’ लिखा दिखते ही आवाज़ अपने-आप ऊँची, ख़ुश, बेफ़िक्र।\nताकि वहाँ कोई रात भर जागे नहीं।\n\nउस दोस्त को भेजो जो घर से दूर अकेला रहता है, और आज उससे पूछ लेना — ‘सच में ठीक है?’\n\nहर रात एक पन्ना — 2 AM डायरी, @its_poetogram पर।\n\nghar se door | PG life | maa ka phone | sach\n\n#its_poetogram #gharsedoor #maa #hindipoetry #pglife",
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
     }
   ],
   "carousels": [

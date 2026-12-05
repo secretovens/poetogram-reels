@@ -1,5 +1,21 @@
 # its_poetogram — insights log
 
+## 2026-12-05 23:55 IST (writer run — RESET day 0, baseline + hook upgrade)
+Followers: 3,704 (+1 vs 3,703 last night). follower_count_1d: 2 Dec 6, 3 Dec 6, **4 Dec 2**. Pace: (10,000 − 3,704) / 26 days ≈ **242/day** needed vs ~+4/day actual.
+Score = shares per 1,000 reach first (then skip, watch, saves). Windsor fresh pull ~23:45 IST, last 7 days.
+Best 3: **pg031 T** ('उसने प्लान बनाना क्यों छोड़ा?') 1,579 reach · **14.6 sh/1k (23 shares)** · 8.5 s watch · 40% skip · pg008 T ('ना'/शर्त) 1,351 · 10.4/1k · pg012 T (sorry-by-care) 1,376 · 7.3/1k.
+Worst 3: **v8a T (premium cinematic diya quote)** 118 reach · 0 shares · **69% skip** · 3.2 s · pg024 T (English) 114 · 66% skip · pg033 T (typing bubble, today 8:15) 590 reach · 0 shares · 50% skip. Also today: pg036 T (reels friendship) 489 reach · 2 shares (4.1/1k) · 49% skip. pg031 MAIN (13:16) and pg032 T not in Windsor rows yet.
+Reset baseline (2–4 Dec, all reels): reach ≈ 1,900/reel (trials pg017 4,157 · pg019 4,045 · pg020 2,421 · pg018 M 3,510), skip ≈ 42% avg (best pg029 30%, pg019 32%). 5 Dec reels: 118–590 reach, skip 49–69% → the crash is real. Recovery check starts with 6 Dec posts (3/day, Trial Reels only).
+Verdicts: (1) premium quote style (v8a) = worst skip rate we have ever had — no hook, abstract line, dark static frame. All queued premium items (v8b, v8c, pg040–pg043) put on hold; pg026 (old 8 s still) on hold. (2) v7 story still owns shares (pg031) and watch time (8–9 s), but the hook frame was weak: 54 px hook, near-static frame → 40–50% skip.
+Research: 2026 skip-rate guides (metricool reel analytics, truefuturemedia skip-rate, opus hook formulas) all say the first frame must already show movement + a big text promise, and open a loop that only the ending closes; Indian relatable creators (@hamzasyedofficial, @anubhaviiiiiii on Instagram creator stories) win on one recognisable life moment, not a quote. Adapting: (a) hook = an open question whose answer is the red turn; (b) motion and full hook in frame 0.
+Changes applied today:
+1. **still.py v7.3 "stop" mode** (item `stop: true`): hook 84 px extra-bold at the top, pop-in scale 0.88→1 + red underline drawing itself in the first 0.4 s (frame 0 already shows the full hook), fast push-in on the whole frame in the first second (zoom 1 → ~1.055, then slow drift), beats placed right under the hook and set larger/bolder. pg035 and pg038 rebuilt in stop mode.
+2. 3 new reels, all open-question hooks + one obvious send target: **pg044** 'ग्रुप में हर बार पहला मैसेज किसका?' (planner friend — the pg031 winner theme; merry-go-round: four friends ride laughing, one runs outside pushing it alone, RED scarf) · **pg045** 'लौटते वक़्त बैग इतना भारी क्यों होता है?' (maa packing the RED bag, her dupatta tucked into it; send to the hostel/other-city friend) · **pg046** 'घर से फ़ोन आए, तो आवाज़ क्यों बदलती है?' (back view: cheerful on the phone, crumpled RED warning letter behind his back; send to the friend living alone). New helper `sitter` inside sc_gorounder.
+3. Trial order (lowest first): pg044 12 → pg045 13 → pg038 14 → pg046 15 → pg035 16 (pillars कड़वा सच → अनकहा → ख़ुद से → मन का सच → अनकहा). Stock = 5 unposted, non-hold.
+Voiceover test: not done — the workspace shell has no network, so an ElevenLabs file can't be downloaded into the build. Owner-side voice/face reels remain the voice test.
+Slots: no change (reset began today; <3 days of data).
+Tomorrow: read skip rate of the first stop-mode reels (target <35%); if still >45%, try hook-only first 1.2 s with the drawing hidden, or a hand-drawn line animating on the drawing.
+
 ## ⚑ 2026-12-05 OWNER DIRECTION — overrides sketchbook / v7 "2 AM डायरी" rules for every NEW reel
 Owner (5 Dec, live chat): "I saw some of the trial reels, I did not find them good. I want value add, not amateur reels. Decent, best, professional, creative. Not too many lines. Try image illustration, different perspective. Do research, take inspiration from other high-performing reels and from the best quotes of life, and create our own without naming them. Make every reel great — I want to look great." · "Keep mix and match of every kind." · "Do research and make best quotes converted in our own style." · Comments: never reply/delete/hide — the owner handles comments.
 What this means for the writer:

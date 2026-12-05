@@ -1818,6 +1818,167 @@ def sc_smallbed(r):
 SCENES.update({"boast": sc_boast, "reelplane": sc_reelplane, "rehearse": sc_rehearse, "eldest": sc_eldest, "smallbed": sc_smallbed})
 SHIFT.update({"boast": -40, "reelplane": -40, "rehearse": -40, "eldest": -40, "smallbed": -40})
 
+# ---------- v9 (5 Dec night): reset — share-first scenes with a twist ----------
+def sc_gorounder(r):
+    """ग्रुप में पहला मैसेज किसका — park merry-go-round: four friends ride it laughing, phones up; ONE friend runs
+    outside it, bent forward, pushing it alone, his RED scarf streaming behind. He is the only one not on the ride."""
+    g = []; base = 1700
+    g.append(floor(base))
+    # a few park trees / lamp far behind
+    for tx in (110, 960):
+        g.append(stroke(f"M{tx},{base} L{tx},{base-330}", 6))
+        g.append(f'<ellipse cx="{tx}" cy="{base-400}" rx="80" ry="90" fill="url(#hatch2)" opacity=".5" stroke="{INK}" stroke-width="3"/>')
+    # merry-go-round: disc in perspective + centre pole + handle bars
+    cx, cy, rx, ry = 560, base - 110, 300, 70
+    g.append(f'<ellipse cx="{cx}" cy="{cy+22}" rx="{rx}" ry="{ry}" fill="url(#hatch)" opacity=".55"/>')
+    g.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{PAPER}" stroke="{INK}" stroke-width="5"/>')
+    g.append(stroke(f"M{cx-rx},{cy} L{cx-rx},{cy+22} M{cx+rx},{cy} L{cx+rx},{cy+22}", 4))
+    g.append(stroke(f"M{cx-rx},{cy+22} Q{cx},{cy+22+ry*1.25} {cx+rx},{cy+22}", 4))
+    for k in range(8):
+        a = math.pi * k / 4
+        g.append(stroke(f"M{cx},{cy} L{cx+rx*math.cos(a):.0f},{cy+ry*math.sin(a):.0f}", 1.6, INK, .45))
+    g.append(stroke(f"M{cx},{cy} L{cx},{cy-260}", 7))
+    for a in (0.35, 1.2, 2.3, 2.95):
+        x = cx + rx*.82*math.cos(a+math.pi); y = cy + ry*.82*math.sin(a+math.pi)
+        g.append(stroke(f"M{x:.0f},{y:.0f} L{x:.0f},{y-150:.0f} L{cx},{cy-250}", 3.5, INK, .8))
+    # four friends sitting on the disc, facing in, two with phones up (selfie) — little laugh marks
+    def sitter(x, y, sc, f, phone=False):
+        # cross-legged on the disc: knees blob, torso, head tilted back laughing, one arm up with a phone or on a bar
+        q = []
+        q.append(f'<ellipse cx="{x}" cy="{y-10*sc:.0f}" rx="{58*sc:.0f}" ry="{20*sc:.0f}" fill="{PAPER}" stroke="{INK}" stroke-width="{4*sc:.1f}"/>')
+        q.append(stroke(f"M{x-30*sc:.0f},{y-14*sc:.0f} Q{x-44*sc:.0f},{y-110*sc:.0f} {x-10*sc:.0f},{y-150*sc:.0f} Q{x+20*sc:.0f},{y-160*sc:.0f} {x+34*sc:.0f},{y-130*sc:.0f} Q{x+42*sc:.0f},{y-60*sc:.0f} {x+30*sc:.0f},{y-14*sc:.0f} Z", 4*sc, INK, 1, "url(#hatch2)"))
+        q.append(head(x + 6*sc*f, y - 186*sc, sc, -22*f, f))
+        if phone:
+            ax, ay = x + 50*sc*f, y - 250*sc
+            q.append(arm(f"{x+18*sc*f:.0f},{y-140*sc:.0f}", f"{x+56*sc*f:.0f},{y-170*sc:.0f}", f"{ax:.0f},{ay:.0f}", sc))
+            q.append(f'<rect x="{ax-9:.0f}" y="{ay-34:.0f}" width="18" height="30" rx="4" fill="{INK}"/>'); q.append(hand(ax, ay, sc))
+        else:
+            q.append(arm(f"{x-18*sc*f:.0f},{y-140*sc:.0f}", f"{x-60*sc*f:.0f},{y-120*sc:.0f}", f"{x-70*sc*f:.0f},{y-70*sc:.0f}", sc))
+        q.append(stroke(f"M{x-34*sc:.0f},{y-230*sc:.0f} l-10,-14 M{x-14*sc:.0f},{y-244*sc:.0f} l0,-18 M{x+8*sc:.0f},{y-238*sc:.0f} l10,-14", 2.5, INK, .7))
+        return "".join(q)
+    for (x, y, f, ph) in [(430, cy-14, 1, True), (690, cy-14, -1, False), (360, cy+34, 1, False), (600, cy+44, -1, True)]:
+        g.append(sitter(x, y, .9, f, ph))
+    # motion arcs on the disc rim
+    g.append(stroke(f"M{cx-rx+30},{cy+ry+38} Q{cx},{cy+ry+80} {cx+rx-30},{cy+ry+38}", 2.5, INK, .5))
+    g.append(stroke(f"M{cx+rx-60},{cy+ry+30} l30,10 l-26,16", 2.5, INK, .5))
+    # the pusher: outside the ride at the right, body leaning hard forward (leftward), arms out to the bar, back leg far behind
+    px, s = 905, 1.05
+    def P(dx, dy): return f"{px+dx*s:.0f},{base+dy*s:.0f}"
+    g.append(f'<ellipse cx="{px}" cy="{base+6}" rx="90" ry="10" fill="url(#hatch)" opacity=".5"/>')
+    g.append(stroke(f"M{P(-10,-150)} L{P(-60,-10)} L{P(-36,-8)} L{P(10,-120)} L{P(30,-120)} L{P(80,-12)} L{P(104,-10)} L{P(44,-150)} Z", 4*s, INK, 1, PAPER))
+    g.append(stroke(f"M{P(-68,-10)} l34,0 M{P(78,-10)} l34,0", 7*s))
+    torso = f"M{P(-6,-152)} L{P(48,-150)} L{P(-20,-270)} Q{P(-60,-290)} {P(-86,-262)} Z"
+    g.append(stroke(torso, 4*s, INK, 1, "url(#hatch2)"))
+    g.append(head(px - 104*s, base - 300*s, s, -38, -1))
+    hx, hy = cx + rx*.82*math.cos(0.35) + 18, cy - 120
+    g.append(arm(P(-60, -262), P(-120, -240), f"{hx:.0f},{hy:.0f}", s))
+    g.append(arm(P(-40, -250), P(-110, -210), f"{hx+6:.0f},{hy+24:.0f}", s))
+    g.append(hand(hx, hy, s)); g.append(hand(hx + 6, hy + 24, s))
+    for k in range(3): g.append(stroke(f"M{px+70+k*10},{base-300+k*40} l40,0", 2.5, INK, .55))   # effort marks
+    # the RED scarf, wrapped at his neck and streaming behind him
+    nx, ny = px - 80*s, base - 276*s
+    d = (f"M{nx-14:.0f},{ny-10:.0f} Q{nx+60:.0f},{ny-40:.0f} {nx+130:.0f},{ny-20:.0f} Q{nx+200:.0f},{ny:.0f} {nx+240:.0f},{ny-30:.0f} "
+         f"L{nx+236:.0f},{ny+4:.0f} Q{nx+190:.0f},{ny+30:.0f} {nx+128:.0f},{ny+12:.0f} Q{nx+60:.0f},{ny-4:.0f} {nx-4:.0f},{ny+18:.0f} Z")
+    g.append(red_fill(d))
+    return "".join(g)
+
+def sc_packbag(r):
+    """लौटते वक़्त बैग भारी — morning of leaving: maa kneels on the floor pressing one more steel box into his overflowing
+    RED bag; her dupatta's end runs from her shoulder INTO the bag, tucked in with the boxes. He stands at the door, shoes on,
+    looking at his watch."""
+    g = []; base = 1700
+    g.append(floor(base))
+    # door frame on the right, open, light beyond
+    g.append(stroke(f"M820,1010 L820,{base} M1000,1010 L1000,{base} M820,1010 L1000,1010", 5))
+    for k in range(6): g.append(stroke(f"M{850+k*25},1040 l-20,40", 1.5, INK, .3))
+    # a wall calendar with a ringed date and a hanging photo frame
+    g.append(stroke("M120,1030 h120 v140 h-120 Z M120,1062 h120", 3, INK, 1, PAPER))
+    for k in range(12): g.append(f'<rect x="{130+(k%4)*27}" y="{1074+(k//4)*30}" width="16" height="16" fill="none" stroke="{INK}" stroke-width="1.3" opacity=".6"/>')
+    g.append(f'<ellipse cx="{130+3*27+8}" cy="{1074+2*30+8}" rx="16" ry="14" fill="none" stroke="{INK}" stroke-width="2.5"/>')
+    # the RED bag, open, overflowing: boxes, a pickle jar, a folded sweater
+    bx, by, bw, bh = 380, base - 170, 300, 170
+    bag = f"M{bx},{by} L{bx+bw},{by} L{bx+bw-14},{by+bh} L{bx+14},{by+bh} Z"
+    # contents first (behind the bag front)
+    g.append(stroke(f"M{bx+30},{by+10} l0,-60 l70,0 l0,60", 3.5, INK, 1, "url(#hatch2)"))           # steel box
+    g.append(f'<ellipse cx="{bx+65}" cy="{by-50}" rx="35" ry="8" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>')
+    g.append(stroke(f"M{bx+120},{by+10} l0,-90 q30,-14 60,0 l0,90", 3.5, INK, 1, PAPER))               # pickle jar
+    g.append(stroke(f"M{bx+118},{by-80} h64 v-18 h-64 Z", 3, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M{bx+200},{by+10} q10,-50 90,-40 q10,20 0,44", 3.5, INK, 1, "url(#hatch)"))      # sweater
+    g.append(red_fill(bag, stroke(f"M{bx+10},{by+40} L{bx+bw-10},{by+40}", 2, PAPER, .8)))
+    # maa: kneeling at the left of the bag, leaning in, both hands pressing a box down
+    mx, s = 250, 1.0
+    def P(dx, dy): return f"{mx+dx*s:.0f},{base+dy*s:.0f}"
+    g.append(stroke(f"M{P(-60,0)} Q{P(-70,-60)} {P(-30,-90)} L{P(70,-80)} Q{P(90,-40)} {P(60,0)} Z", 4, INK, 1, "url(#hatch)"))   # folded legs / saree
+    g.append(stroke(f"M{P(-40,-80)} Q{P(-50,-190)} {P(0,-250)} Q{P(60,-262)} {P(80,-200)} L{P(70,-90)} Z", 4, INK, 1, "url(#hatch2)"))  # torso leaning
+    g.append(f'<ellipse cx="{mx+50*s:.0f}" cy="{base-300*s:.0f}" rx="{36*s:.0f}" ry="{42*s:.0f}" fill="url(#hatch)" stroke="{INK}" stroke-width="3.5"/>')  # pallu over head
+    g.append(head(mx + 56*s, base - 290*s, s*.95, 30, 1))
+    g.append(stroke(f"M{mx+20*s:.0f},{base-330*s:.0f} Q{mx+96*s:.0f},{base-330*s:.0f} {mx+92*s:.0f},{base-260*s:.0f}", 4, INK, 1))
+    hx, hy = bx + 66, by - 64
+    g.append(arm(P(40, -230), P(110, -200), f"{hx-10:.0f},{hy:.0f}", s)); g.append(arm(P(20, -210), P(100, -150), f"{hx+12:.0f},{hy+6:.0f}", s))
+    g.append(hand(hx - 10, hy, s)); g.append(hand(hx + 12, hy + 6, s))
+    # the twist: the end of her dupatta runs from her shoulder down INTO the bag, tucked in among the boxes
+    # a hatched cloth ribbon (same hatch as her pallu) from her shoulder, sagging, disappearing under the bag's lip
+    x0, y0 = mx + 70*s, base - 240*s
+    rib = (f"M{x0:.0f},{y0:.0f} Q{bx+60},{by-210} {bx+204},{by-14} L{bx+212},{by+6} L{bx+186},{by+6} "
+           f"Q{bx+50},{by-180} {x0+2:.0f},{y0+20:.0f} Z")
+    g.append(stroke(rib, 3.5, INK, 1, PAPER)); g.append(stroke(rib, 0, INK, 1, "url(#hatch)"))
+    for k in range(3): g.append(stroke(f"M{bx+190+k*8},{by+2} l3,12", 1.8, INK, .8))   # fringe slipping inside
+    g.append(stroke(f"M{bx+178},{by} L{bx+222},{by}", 5, RED, 1))   # bag lip over the cloth
+    # him at the door: standing, shoes on, wrist raised to look at his watch, backpack strap
+    fx, t = 900, 1.06
+    g.append(f'<ellipse cx="{fx}" cy="{base+6}" rx="70" ry="9" fill="url(#hatch)" opacity=".5"/>')
+    g.append(figure(fx, base, t, -1, None, "hatch"))
+    g.append(head(fx - 6*t, base - 310*t, t, -18, -1))
+    wx, wy = fx - 40*t, base - 250*t
+    g.append(arm(f"{fx-30*t:.0f},{base-262*t:.0f}", f"{fx-70*t:.0f},{base-200*t:.0f}", f"{wx:.0f},{wy:.0f}", t))
+    g.append(f'<circle cx="{wx+4:.0f}" cy="{wy+12:.0f}" r="9" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>'); g.append(hand(wx, wy, t))
+    g.append(stroke(f"M{fx-20*t:.0f},{base-276*t:.0f} L{fx+30*t:.0f},{base-150*t:.0f}", 6, INK, .9))
+    return "".join(g)
+
+def sc_homecall(r):
+    """घर के फ़ोन पर acting — night, a small rented room. He stands at the window, phone at his ear, chest up, free hand
+    waving like everything is great. Behind his back that hand's twin clutches a crumpled RED paper (the bad news).
+    On the bed: an open laptop, files, an empty instant-noodle cup."""
+    g = []; base = 1700
+    g.append(floor(base))
+    # window with city night (moon, building windows)
+    g.append(f'<rect x="560" y="1000" width="380" height="300" fill="url(#hatch2)" opacity=".35"/>')
+    for bx, bh in [(570, 140), (630, 200), (700, 120), (760, 230), (830, 160), (890, 190)]:
+        g.append(f'<rect x="{bx}" y="{1300-bh}" width="52" height="{bh}" fill="url(#hatch)" opacity=".9"/>')
+        for k in range(bh // 40): g.append(f'<rect x="{bx+10}" y="{1300-bh+12+k*40}" width="10" height="12" fill="{PAPER}"/><rect x="{bx+30}" y="{1300-bh+12+k*40}" width="10" height="12" fill="{PAPER}"/>')
+    g.append(f'<circle cx="610" cy="1050" r="28" fill="{PAPER}" stroke="{INK}" stroke-width="3.5"/>')
+    g.append(stroke("M560,1000 h380 v300 h-380 Z M750,1000 v300", 6))
+    # bed at the left with laptop, files, noodle cup
+    g.append(stroke(f"M70,{base-150} L430,{base-150} L430,{base} M70,{base-150} L70,{base} M70,{base-60} L430,{base-60}", 5))
+    g.append(stroke(f"M70,{base-150} L70,{base-260} L96,{base-260} L96,{base-150}", 5))
+    g.append(stroke(f"M100,{base-150} Q250,{base-178} 430,{base-152}", 4, INK, 1, PAPER))
+    g.append(stroke(f"M190,{base-168} l70,0 l14,-60 l-70,0 Z", 3.5, INK, 1, "url(#hatch)")); g.append(stroke(f"M180,{base-166} l100,0", 5))   # laptop
+    for k in range(3): g.append(stroke(f"M{300+k*14},{base-162-k*6} l60,-8 l6,24 l-60,8 Z", 2.5, INK, 1, PAPER))                              # files
+    g.append(stroke(f"M130,{base-160} l6,-40 h30 l6,40 Z", 3, INK, 1, PAPER)); g.append(stroke(f"M140,{base-200} l20,-24", 2.5))                 # noodle cup + fork
+    # him: standing at the window, his BACK to us (so we see what the person on the phone can't), phone at ear
+    fx, s = 700, 1.12
+    g.append(f'<ellipse cx="{fx}" cy="{base+6}" rx="80" ry="10" fill="url(#hatch)" opacity=".5"/>')
+    sv = back_walker(fx, base, s, 1, "hatch2", 1, 0.2)
+    g.append(sv[0] if isinstance(sv, tuple) else sv)
+    def P(dx, dy): return f"{fx+dx*s:.0f},{base+dy*s:.0f}"
+    # phone arm up to the ear (right side)
+    g.append(arm(P(30, -262), P(70, -230), P(44, -304), s))
+    g.append(f'<rect x="{fx+34*s:.0f}" y="{base-350*s:.0f}" width="{18*s:.0f}" height="{40*s:.0f}" rx="4" fill="{INK}"/>')
+    g.append(hand(fx + 44*s, base - 304*s, s))
+    # sound marks of a cheerful voice toward the window
+    for k in range(3): g.append(stroke(f"M{fx+80+k*18},{base-380*s+k*6:.0f} q14,14 0,28", 3, INK, .6))
+    # left arm bent behind his back, fist clenched around the RED crumpled paper at the small of his back
+    hx, hy = fx - 6*s, base - 170*s
+    g.append(arm(P(-34, -262), P(-64, -200), f"{hx:.0f},{hy:.0f}", s))
+    cr = (f"M{hx-34:.0f},{hy-20:.0f} L{hx-10:.0f},{hy-34:.0f} L{hx+8:.0f},{hy-24:.0f} L{hx+30:.0f},{hy-36:.0f} L{hx+38:.0f},{hy-8:.0f} "
+          f"L{hx+30:.0f},{hy+14:.0f} L{hx+40:.0f},{hy+30:.0f} L{hx+6:.0f},{hy+38:.0f} L{hx-14:.0f},{hy+26:.0f} L{hx-36:.0f},{hy+30:.0f} L{hx-30:.0f},{hy+4:.0f} Z")
+    g.append(red_fill(cr, stroke(f"M{hx-20:.0f},{hy-10:.0f} L{hx+6:.0f},{hy+4:.0f} L{hx+20:.0f},{hy-14:.0f} M{hx-10:.0f},{hy+20:.0f} L{hx+14:.0f},{hy+12:.0f}", 2, PAPER, .85)))
+    g.append(hand(hx + 4, hy + 2, s))
+    return "".join(g)
+
+SCENES.update({"gorounder": sc_gorounder, "packbag": sc_packbag, "homecall": sc_homecall})
+SHIFT.update({"gorounder": -40, "packbag": -40, "homecall": -40})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
