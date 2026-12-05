@@ -40,8 +40,43 @@ html,body{{margin:0;background:#000}} .p{{width:{W}px;height:{H}px;position:rela
 <script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=parseInt(t.style.fontSize);
 while(t.scrollHeight>520&&s>40){{s-=2;t.style.fontSize=s+'px';}}document.body.dataset.ready=1;}});</script></body></html>"""
 
+BG = {  # code-made backgrounds for the simple styles (owner references, 5 Dec)
+ "paper": "background:#c9c9c7",
+ "cloth": "background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),radial-gradient(ellipse at 50% 40%,#7a2424,#4a1212 75%)",
+ "photo": "background:#0b0d10",
+}
+def bokeh(seed):
+    import random; r = random.Random(seed); cols = ["#ffb347", "#ffd27a", "#9fc3ff", "#ff8a65", "#fff1c1"]
+    c = "".join(f'<circle cx="{r.randint(0,1080)}" cy="{r.randint(900,1900)}" r="{r.randint(30,120)}" fill="{r.choice(cols)}" opacity="{r.uniform(.12,.4):.2f}"/>' for _ in range(34))
+    return f'<svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><defs><filter id="b"><feGaussianBlur stdDeviation="22"/></filter><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080b"/><stop offset="1" stop-color="#1a1714"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#g)"/><g filter="url(#b)">{c}</g></svg>'
+GRAIN = '<svg class="art" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .13 0"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>'
+
+def simple_page(it):
+    st = it["style"]; ff = "file://" + FONTS
+    ink = {"paper": "#1e1e1e", "cloth": "#fbf3ea", "photo": "#ffffff"}[st]
+    key = {"paper": "#1e1e1e", "cloth": "#ffd9a8", "photo": "#ffd23f"}[st]
+    w1, w2 = (500, 600) if st == "paper" else (600, 700)
+    lines = "".join(f'<div class="l">{e(t)}</div>' for t in it["lines"])
+    back = bokeh(it.get("seed", 3)) if st == "photo" else ""
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{{font-family:NSD;src:url('{ff}/NotoSerifDevanagari%5Bwdth,wght%5D.ttf');font-weight:100 900}}
+@font-face{{font-family:Cor;src:url('{ff}/CormorantGaramond%5Bwght%5D.ttf');font-weight:300 700}}
+html,body{{margin:0}} .p{{width:{W}px;height:{H}px;position:relative;overflow:hidden;{BG[st]}}}
+.art{{position:absolute;inset:0;width:100%;height:100%}} .sh{{position:absolute;inset:0;background:rgba(0,0,0,{'.35' if st=='photo' else '0'})}}
+.box{{position:absolute;left:90px;right:90px;top:560px;height:620px;display:flex;flex-direction:column;justify-content:center;text-align:center}}
+.txt{{font-family:NSD;color:{ink};{'text-shadow:0 2px 14px rgba(0,0,0,.55);' if st!='paper' else ''}}}
+.l{{font-weight:{w1};line-height:1.45;text-wrap:balance}} .g{{font-weight:{w2};line-height:1.45;color:{key};margin-top:.25em;text-wrap:balance}}
+.em{{font-size:64px;margin-top:30px}}
+.brand{{position:absolute;left:0;right:0;bottom:150px;text-align:center;font:600 32px Cor;letter-spacing:6px;color:{ink};opacity:.7}}
+.h{{visibility:hidden}}
+</style></head><body><div class="p">{back}<div class="sh"></div>{GRAIN}
+<div class="box"><div class="txt" id="t" style="font-size:{it.get('size',68)}px">{lines}<div class="g" id="g">{e(it['gold'])}{('<div class="em">'+it['emoji']+'</div>') if it.get('emoji') else ''}</div></div></div>
+<div class="brand">its_poetogram</div></div>
+<script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=parseInt(t.style.fontSize);
+while(t.scrollHeight>600&&s>40){{s-=2;t.style.fontSize=s+'px';}}document.body.dataset.ready=1;}});</script></body></html>"""
+
 def build(it, b, tmp):
-    fh = f"{tmp}/{it['id']}.html"; open(fh, "w").write(page(it))
+    fh = f"{tmp}/{it['id']}.html"; open(fh, "w").write(simple_page(it) if it.get("style") in BG else page(it))
     pg = b.new_page(viewport={"width": W, "height": H}); pg.goto("file://" + fh)
     pg.wait_for_selector("body[data-ready]", timeout=15000); pg.wait_for_timeout(150)
     full = f"{tmp}/{it['id']}.png"; pg.screenshot(path=full)

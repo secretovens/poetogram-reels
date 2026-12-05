@@ -956,7 +956,7 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 7
+      "trial_priority": 11
     },
     {
       "id": "pg027",
@@ -1102,7 +1102,7 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 5
+      "trial_priority": 10
     },
     {
       "id": "pg036",
@@ -1119,7 +1119,7 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 1
+      "trial_priority": 2
     },
     {
       "id": "pg037",
@@ -1153,7 +1153,7 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 3
+      "trial_priority": 9
     },
     {
       "id": "pg039",
@@ -1177,11 +1177,11 @@
       "series": "sketchbook",
       "v8": true,
       "format": "premium",
-      "style": "dark-cinematic",
+      "style": "cinematic",
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/v8a.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/v8a.jpg",
       "caption": "किसी और का दिया जलाते-जलाते, मेरा अँधेरा भी कम हो गया।\n\nकभी-कभी किसी का दिन बना देना, अपना दिन बचा लेना होता है।\n\nउसे भेजो जिसने तुम्हारे अँधेरे में दिया जलाया था।\n\n#its_poetogram #hindiquotes #hindipoetry #lifequotes #deeplines",
-      "trial_priority": 2,
+      "trial_priority": 1,
       "trial_posted": false,
       "trial_media_id": null,
       "trial_posted_at": null,
@@ -1194,11 +1194,11 @@
       "series": "sketchbook",
       "v8": true,
       "format": "premium",
-      "style": "dark-cinematic",
+      "style": "cinematic",
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/v8b.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/v8b.jpg",
       "caption": "मुश्किल इतनी बड़ी कभी थी ही नहीं, जितनी मेरी सोच में थी।\n\nडर अक्सर रास्ते से नहीं, रात भर के सोचने से बड़ा होता है।\n\nउस overthinker दोस्त को भेजो जिसे आज ये सुनना ज़रूरी है।\n\n#its_poetogram #overthinking #hindiquotes #motivation #deeplines",
-      "trial_priority": 4,
+      "trial_priority": 6,
       "trial_posted": false,
       "trial_media_id": null,
       "trial_posted_at": null,
@@ -1211,17 +1211,85 @@
       "series": "sketchbook",
       "v8": true,
       "format": "premium",
-      "style": "dark-cinematic",
+      "style": "cinematic",
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/v8c.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/v8c.jpg",
       "caption": "जो अपने दुख पर हँसना सीख गया, उसे दुनिया रुला नहीं सकती।\n\nबारिश सबके हिस्से आती है, अपनी धूप साथ रखने का हुनर कुछ ही लोगों के पास होता है।\n\nउसे tag करो जो हर ग़म को मज़ाक़ बना देता है।\n\n#its_poetogram #hindiquotes #hindipoetry #strongwords #lifequotes",
-      "trial_priority": 6,
+      "trial_priority": 8,
       "trial_posted": false,
       "trial_media_id": null,
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
       "posted_at": null
+    },
+    {
+      "id": "pg040",
+      "series": "sketchbook",
+      "v8": true,
+      "format": "premium",
+      "style": "paper",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg040.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg040.jpg",
+      "caption": "वो मेरी सारी कमियाँ जानता है, फिर भी सबसे पहले मेरे लिए खड़ा होता है।\n\nदोस्त वो नहीं जो तुम्हें अच्छा समझे, वो है जो तुम्हें पूरा जानकर भी साथ रहे।\n\nउस एक दोस्त को भेजो, उसे पता होना चाहिए।\n\nदोस्ती | सच्चा दोस्त | best friend\n\n#its_poetogram #dosti #bestfriend #hindiquotes #friendshipquotes",
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null,
+      "trial_priority": 7
+    },
+    {
+      "id": "pg041",
+      "series": "sketchbook",
+      "v8": true,
+      "format": "premium",
+      "style": "cinematic",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg041.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg041.jpg",
+      "caption": "जिस दरार से मैं टूटा था, उसी से पहली बार रौशनी अंदर आई।\n\nजो चीज़ तोड़ती है, वही अक्सर रास्ता भी खोलती है।\n\nउसे भेजो जो अभी टूटे हुए दौर से गुज़र रहा है।\n\nheal | उम्मीद | life lessons\n\n#its_poetogram #hindiquotes #healing #lifequotes #deeplines",
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null,
+      "trial_priority": 4
+    },
+    {
+      "id": "pg042",
+      "series": "sketchbook",
+      "v8": true,
+      "format": "premium",
+      "style": "cloth",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg042.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg042.jpg",
+      "caption": "मैंने अब 'बहस' करना छोड़ दिया है, जिसे 'समझना' हो, वो बिना कहे समझ जाता है।\n\nहर बात साबित करने की ज़रूरत नहीं होती, कुछ लोग बस सुनना नहीं चाहते।\n\nउसे tag करो जो हर बहस में चुप रहकर जीत जाता है।\n\nself respect | ख़ामोशी | mature thoughts\n\n#its_poetogram #selfrespect #hindiquotes #silence #deeplines",
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null,
+      "trial_priority": 5
+    },
+    {
+      "id": "pg043",
+      "series": "sketchbook",
+      "v8": true,
+      "format": "premium",
+      "style": "photo-mood",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg043.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg043.jpg",
+      "caption": "माँ-बाप के पास थोड़ा बैठा करो, एक दिन यही 'वक़्त' सबसे महँगा लगेगा।\n\nफ़ोन बाद में भी चल जाएगा, वो पल बाद में नहीं मिलेंगे।\n\nघर के group में भेज दो, या सीधे उनके पास जाकर बैठ जाओ।\n\nमाँ-बाप | parents | family\n\n#its_poetogram #maabaap #parents #hindiquotes #family",
+      "trial_posted": false,
+      "trial_media_id": null,
+      "trial_posted_at": null,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null,
+      "trial_priority": 3
     }
   ],
   "carousels": [
