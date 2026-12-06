@@ -1367,12 +1367,13 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg047.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg047.jpg",
       "caption": "तुम थके हुए नहीं हो।\n\nनींद पूरी है, छुट्टी भी ले ली — फिर भी कुछ भारी है।\nशायद थकान शरीर की नहीं, उस रास्ते की है जो किसी और ने चुना था और चलना तुम्हें पड़ा।\n\nउस एक इंसान को भेजो जो हर Monday यही कहता है — ‘बस, अब और नहीं।’\n\nऐसी ही बातें जो तुम ख़ुद से भी नहीं कहते — @its_poetogram\n\n#its_poetogram #hindipoetry #zindagi #lifetruths #hindiquotes",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "17895285816454290",
+      "trial_posted_at": "2026-12-06T13:15:44+05:30",
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "graduation": "SS_PERFORMANCE"
     },
     {
       "id": "pg048",
@@ -1538,5 +1539,5 @@
       "posted": "retired"
     }
   ],
-  "last_stock_alert": "2026-12-05"
+  "last_stock_alert": "2026-12-06"
 }
