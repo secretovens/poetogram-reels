@@ -7,6 +7,19 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-06 23:55 IST (writer run — Cine day 1 · Sunday weekly)
+Followers: **3,708** (+4 vs 3,704 last night). follower_count_1d: 1 Dec 11 · 2 Dec 6 · 3 Dec 6 · 4 Dec 2 · 5 Dec 6 → ~6/day. Pace to 5,000 by 31 Dec: (5,000 − 3,708) / 25 days ≈ **52/day needed** vs ~6/day actual (~9× short).
+First Cine data — pg047 T 'तुम थके हुए नहीं हो।' (rain, 13:15): **122 reach · 0 shares · 68.5% skip · 3.6 s watch** after ~10 h. That is the same failure signature as v8a premium (118 reach · 69% skip). n=1 and early, but both dark, subject-less quote frames died in the first 3 s.
+Best (14 d, by shares/1k): pg031 T 1,584 reach · 23 shares (14.5/1k) · 8.6 s · 40% skip — still the benchmark. Best skip: pg029 T 29.8% (8.8 s watch, question hook to "तुम"). Reach peaks: 2–3 Dec (4,165 · 4,067 · 3,532).
+Worst: pg047 T (above) · v8a T 118 · 69% · pg033 T 654 · 0 shares · 50%. pg044 T (08:15 today) not in Windsor rows yet.
+Diagnosis of pg047: (1) backdrop was generic bokeh wallpaper — no subject, reads like a stock quote page; (2) hook 92 px sitting in the top third, empty lower half; (3) body only began at 1.6 s, frame almost static for 3 s; (4) overall too dark (vignette .65).
+Changes applied (opt-in `v2: true` in cine.json, used by all new items):
+1. Hook 104 px, body 78 px, lighter text band (.26) and vignette (.50), body starts at 1.1 s so something new appears inside the first 3 s.
+2. Every scene now has ONE clear subject in the lower third: NEW **train** scene (night view through a moving train window: parallax hills, village lights, poles + wires whipping past, sway, moon) and NEW **candle** scene (large flickering candle, halo, smoke that fades before the text). Rain (subject-less) is retired unless it gets a subject. `sigY` lets the signature move off the subject.
+3. Hooks: question or direct "तुम" contradiction (pg029-style), one person-to-send-to in every caption.
+New: **pg050** 'तुम्हारा ग़ुस्सा, ग़ुस्सा नहीं है।' (candle, pri 17) · **pg052** 'तुम्हें माफ़ी नहीं चाहिए थी।' (fog, pri 18) · **pg051** 'हम सब इतनी जल्दी में क्यों हैं?' (train, pri 19). Stock = pg048, pg049, pg050, pg052, pg051 (5).
+Tomorrow: read pg047 at 24 h + pg048 (bulb, has a subject) skip rate. If Cine skip stays >55% even with subjects, test a 0.0–1.0 s "cold open" (scene moving with no text, then hook slams in) vs hook-at-frame-0.
+
 ## 2026-12-05 23:55 IST (writer run — RESET day 0, baseline + hook upgrade)
 Followers: 3,704 (+1 vs 3,703 last night). follower_count_1d: 2 Dec 6, 3 Dec 6, **4 Dec 2**. Pace: (10,000 − 3,704) / 26 days ≈ **242/day** needed vs ~+4/day actual.
 Score = shares per 1,000 reach first (then skip, watch, saves). Windsor fresh pull ~23:45 IST, last 7 days.
