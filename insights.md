@@ -1,5 +1,12 @@
 # its_poetogram — insights log
 
+## ⚑ 2026-12-06 OWNER DIRECTION — "Cine" style replaces sketchbook for every NEW reel
+Owner (6 Dec, live): did not like the sketch/story reels; wants "very professional, meaningful, mature reels, not low-standard or generic — they should create impact". Owner uploads his own reels; automated posting continues (max 3 trials/day). Target reset to 5,000 followers by 31 Dec.
+Research (6 Dec): Instagram deprioritises mostly-static images with music and recycled content; poetry reels that grow use text over atmospheric moving scenes or voice; hook in first 1–2 s; one recognisable truth per reel.
+New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinematic scenes with real motion (rain on glass + bokeh, swinging bulb + dust over two back-to-back chairs, foggy road with streetlights), film grain, vignette, slow push-in; hook visible at frame 0 with an amber rule drawing itself; body lines appear word by word (blur to sharp); the turn phrase in amber; its_poetogram signature at the end; original score (music3 soft) + optional rain ambience. Items live in cine.json. 13–14 s, ~2.3 MB. Render: python3 tools/cine/cine.py <id> (~70 s each).
+Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
+First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
+
 ## 2026-12-05 23:55 IST (writer run — RESET day 0, baseline + hook upgrade)
 Followers: 3,704 (+1 vs 3,703 last night). follower_count_1d: 2 Dec 6, 3 Dec 6, **4 Dec 2**. Pace: (10,000 − 3,704) / 26 days ≈ **242/day** needed vs ~+4/day actual.
 Score = shares per 1,000 reach first (then skip, watch, saves). Windsor fresh pull ~23:45 IST, last 7 days.
