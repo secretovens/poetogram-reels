@@ -7,6 +7,21 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-07 23:55 IST (writer run — Cine day 2)
+Followers: **3,710** (+2 vs 3,708 last night). follower_count_1d: 4 Dec 2 · 5 Dec 6 · 6 Dec 5 → ~4–6/day. Pace to 5,000 by 31 Dec: (5,000 − 3,710) / 24 days ≈ **54/day needed** vs ~5/day actual (~10× short).
+Cine so far (Windsor cache, trials): pg047 T rain 124 reach · 68.3% skip · 3.7 s · 0 sh (≈34 h) · pg048 T bulb 119 · 58.8% · 4.5 s · 0 sh (≈15 h) · pg049 T fog 177 · 54.9% · 4.7 s · 0 sh (≈10 h) · **pg050 T candle (first v2)** 239 · 58.8% · **5.5 s** · 1 save · 1 share (4.2/1k) after only ≈6 h — best Cine so far on every metric.
+Cine avg: reach ~165 · skip ~60% · watch 4.6 s · 0.9 shares/1k. Old story/sketch trials 1–4 Dec: reach ~1,500 · skip ~42% · watch ~5 s · ~3–4 shares/1k (best pg031 14.5/1k). Since 5 Dec EVERY reel (incl. story pg036 624, v8a 118) gets low reach, so part of the drop is account-level, but the skip gap (60% vs 42%) is the format's own problem: the first 3 s still read as a dark quote page.
+Trend inside Cine is upward (skip 68→55–59%, watch 3.7→5.5 s) — v2 (subject + bigger type) helped; keep going, don't abandon.
+Best ever by skip remains question/"तुम" hooks about a concrete behaviour (pg029 29.8%, pg019 32%). Abstract aphorism hooks ("असल डर हार का नहीं होता") lose people.
+Owner reel 18129968992686693 posted 23:37 IST — no data yet.
+Changes applied today (opt-in `v3: true`):
+1. Exposure lift (brightness 1.15–1.3, contrast 1.06, saturate 1.1) + lighter vignette .40 — the scene must read as a lit place, not black.
+2. `kicker`: small amber call-out above the hook naming WHO this is for ("जो कभी ‘ना’ नहीं कह पाते —"), visible at frame 0. A/B: pg054, pg055 with kicker vs pg053 without (question hook).
+3. Hooks now name a concrete, recognisable behaviour of the viewer (mood-reading, people-pleasing, resignation called peace) instead of abstract statements; body starts at 1.0 s; dur 13–14.
+4. NEW scene **sea**: moonlit sea, shimmering moon path, rolling swells, lone figure on rocks (lower left), brighter blue palette.
+New: **pg053** 'तुम सबका मूड पढ़ लेते हो?' (bulb, pri 20) · **pg055** 'तुम अच्छे नहीं, बस डरे हुए हो।' (fog, pri 21) · **pg054** 'हर ख़ामोशी सुकून नहीं होती।' (sea, pri 22). Stock = pg052, pg051, pg053, pg055, pg054 (5).
+Tomorrow: 24 h read of pg048/049/050. If pg050 holds >4 sh/1k, candle/v2 is the base. From 9 Dec compare v3 (pg053–55) skip vs v2. If skip still >55% with v3, try a 0.6 s cold open with the subject moving before the hook lands.
+
 ## 2026-12-06 23:55 IST (writer run — Cine day 1 · Sunday weekly)
 Followers: **3,708** (+4 vs 3,704 last night). follower_count_1d: 1 Dec 11 · 2 Dec 6 · 3 Dec 6 · 4 Dec 2 · 5 Dec 6 → ~6/day. Pace to 5,000 by 31 Dec: (5,000 − 3,708) / 25 days ≈ **52/day needed** vs ~6/day actual (~9× short).
 First Cine data — pg047 T 'तुम थके हुए नहीं हो।' (rain, 13:15): **122 reach · 0 shares · 68.5% skip · 3.6 s watch** after ~10 h. That is the same failure signature as v8a premium (118 reach · 69% skip). n=1 and early, but both dark, subject-less quote frames died in the first 3 s.

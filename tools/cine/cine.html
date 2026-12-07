@@ -279,7 +279,63 @@ function bgCandle(t){
   ctx.restore(); ctx.restore();
 }
 
-const BG={rain:bgRain,bulb:bgBulb,fog:bgFog,train:bgTrain,candle:bgCandle};
+function bgSea(t){
+  // moonlit sea at night, a lone figure sitting on the rocks
+  const hz=1360;
+  const g=ctx.createLinearGradient(0,0,0,hz);
+  g.addColorStop(0,'#070b18'); g.addColorStop(.45,'#142038'); g.addColorStop(.85,'#2c3a58'); g.addColorStop(1,'#46506c');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,hz);
+  for(const s of PRE.stars){ctx.fillStyle=`rgba(255,255,255,${.12+.25*Math.sin(t*1.7+s.ph)**2})`; ctx.fillRect(s.x,s.y*.55,s.s,s.s)}
+  // moon, high and small, with a wide halo
+  const mx=W*.5, my=250;
+  const mg=ctx.createRadialGradient(mx,my,0,mx,my,420); mg.addColorStop(0,'rgba(250,244,226,1)'); mg.addColorStop(.11,'rgba(245,238,218,.95)'); mg.addColorStop(.13,'rgba(190,200,230,.28)'); mg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=mg; ctx.beginPath(); ctx.arc(mx,my,420,0,7); ctx.fill();
+  // drifting thin clouds over the moon
+  for(let k=0;k<4;k++){const cx=((k*420+t*14)%(W+700))-350, cy=220+k*70;
+    const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,260); cg.addColorStop(0,'rgba(170,175,200,.10)'); cg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.save(); ctx.translate(cx,cy); ctx.scale(1,.18); ctx.translate(-cx,-cy); ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(cx,cy,260,0,7); ctx.fill(); ctx.restore();}
+  // sea
+  const sg=ctx.createLinearGradient(0,hz,0,H); sg.addColorStop(0,'#2a3550'); sg.addColorStop(.25,'#141c30'); sg.addColorStop(1,'#05070d');
+  ctx.fillStyle=sg; ctx.fillRect(0,hz,W,H-hz);
+  // horizon glow line
+  const hg=ctx.createLinearGradient(0,hz-30,0,hz+30); hg.addColorStop(0,'rgba(180,190,220,0)'); hg.addColorStop(.5,'rgba(180,190,220,.35)'); hg.addColorStop(1,'rgba(180,190,220,0)');
+  ctx.fillStyle=hg; ctx.fillRect(0,hz-30,W,60);
+  // moonlight path: shimmering glints that widen towards the viewer
+  for(let row=0;row<46;row++){
+    const p=row/46, y=hz+6+Math.pow(p,1.6)*(H-hz-40), spread=30+p*360;
+    const n=3+Math.floor(p*8);
+    for(let j=0;j<n;j++){
+      const u=(j+.5)/n-.5, x=mx+u*spread*2+Math.sin(t*1.3+row*1.7+j*2.3)*(6+p*30);
+      const a=(.35+.45*Math.sin(t*(2.2+p*1.5)+row*3.1+j*5.7)**2)*(1-Math.abs(u)*1.6)*(1-.55*p);
+      if(a<=0) continue;
+      ctx.fillStyle=`rgba(240,236,220,${a})`; ctx.fillRect(x-(6+p*40)/2,y,6+p*40,1.5+p*4);
+    }
+  }
+  // rolling swells
+  for(let k=0;k<7;k++){
+    const p=((k/7)+t*.035)%1, y=hz+20+Math.pow(p,1.8)*(H-hz-60);
+    ctx.strokeStyle=`rgba(150,165,200,${.05+.16*p})`; ctx.lineWidth=1+3*p; ctx.beginPath();
+    for(let x=0;x<=W;x+=20){const yy=y+Math.sin(x*.012+t*.9+k)*(2+10*p); x?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}
+    ctx.stroke();
+  }
+  // foreground rocks + seated figure (lower left, away from the moon path)
+  ctx.fillStyle='#030409';
+  ctx.beginPath(); ctx.moveTo(0,1640); ctx.quadraticCurveTo(140,1600,250,1630); ctx.quadraticCurveTo(330,1650,380,1700);
+  ctx.quadraticCurveTo(440,1760,470,H); ctx.lineTo(0,H); ctx.closePath(); ctx.fill();
+  const fx=210, fy=1622;
+  ctx.beginPath(); ctx.ellipse(fx,fy-66,15,17,0,0,7); ctx.fill();                 // head
+  ctx.beginPath(); ctx.moveTo(fx-22,fy-48); ctx.quadraticCurveTo(fx-30,fy-10,fx-26,fy+4); ctx.lineTo(fx+30,fy+4);
+  ctx.quadraticCurveTo(fx+26,fy-30,fx+16,fy-48); ctx.closePath(); ctx.fill();    // torso, slightly hunched
+  ctx.beginPath(); ctx.moveTo(fx+10,fy-6); ctx.quadraticCurveTo(fx+60,fy-26,fx+70,fy-4); ctx.lineTo(fx+66,fy+10); ctx.lineTo(fx+14,fy+8); ctx.closePath(); ctx.fill(); // knees up
+  // rim light from the moon on the figure
+  ctx.strokeStyle='rgba(200,205,230,.22)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(fx,fy-66,16,-2.4,-0.4); ctx.stroke();
+  // foam lapping the rocks
+  const fa=.18+.14*Math.sin(t*1.6);
+  ctx.strokeStyle=`rgba(210,220,240,${fa})`; ctx.lineWidth=3; ctx.beginPath();
+  for(let x=380;x<=560;x+=10){const yy=1720+ (x-380)*.9 + Math.sin(x*.05+t*2)*4; x===380?ctx.moveTo(x,yy):ctx.lineTo(x,yy)} ctx.stroke();
+}
+
+const BG={rain:bgRain,bulb:bgBulb,fog:bgFog,train:bgTrain,candle:bgCandle,sea:bgSea};
 
 // ---------- typography ----------
 function words(lines){ // lines: [[{t,hl}]]
@@ -302,6 +358,11 @@ function drawText(t){
   ctx.fillStyle='rgba(255,250,240,1)';
   const hl=it.hook.split('\n');
   hl.forEach((l,i)=>ctx.fillText(l,0,(i-(hl.length-1))*hs*1.25));
+  // v3 kicker: a small call-out above the hook naming who this is for (visible at frame 0)
+  if(it.kicker){
+    ctx.font='500 50px NotoSerifDev'; ctx.fillStyle='#F2B84B'; ctx.shadowBlur=20;
+    ctx.fillText(it.kicker,0,(-(hl.length-1))*hs*1.25-hs*1.05);
+  }
   ctx.restore();
   // amber rule draws itself under the hook
   const rp=ease((t-.15)/.7);
@@ -352,6 +413,12 @@ function frame(t){
   ctx.translate(W/2,H/2); ctx.scale(z,z); ctx.translate(-W/2,-H/2);
   BG[it.scene](t);
   ctx.restore();
+  // v3: lift exposure of the scene (Cine trials read as dark "quote pages" in the first 3 s)
+  if(it.v3){
+    if(!PRE.buf){PRE.buf=document.createElement('canvas'); PRE.buf.width=W; PRE.buf.height=H;}
+    const bx=PRE.buf.getContext('2d'); bx.clearRect(0,0,W,H); bx.drawImage(cv,0,0);
+    ctx.save(); ctx.filter=`brightness(${it.lift||1.28}) contrast(1.06) saturate(1.1)`; ctx.drawImage(PRE.buf,0,0); ctx.restore();
+  }
   // darken behind text for legibility
   const sh=ctx.createLinearGradient(0,300,0,1500);
   sh.addColorStop(0,'rgba(0,0,0,0)'); const bd=it.v2?.26:.35; sh.addColorStop(.2,`rgba(0,0,0,${bd})`); sh.addColorStop(.8,`rgba(0,0,0,${bd})`); sh.addColorStop(1,'rgba(0,0,0,0)');
@@ -359,7 +426,7 @@ function frame(t){
   drawText(t);
   // vignette
   const v=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);
-  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,`rgba(0,0,0,${it.v2?.5:.65})`);
+  v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,`rgba(0,0,0,${it.v3?.4:(it.v2?.5:.65)})`);
   ctx.fillStyle=v; ctx.fillRect(0,0,W,H);
   // grain
   ctx.save(); ctx.globalAlpha=.07; ctx.globalCompositeOperation='overlay';
