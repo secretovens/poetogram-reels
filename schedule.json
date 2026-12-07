@@ -1421,12 +1421,13 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg050.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg050.jpg",
       "caption": "तुम्हारा ग़ुस्सा, ग़ुस्सा नहीं है।\n\nजो आदमी बात-बात पर भड़क जाता है, अक्सर वो बहुत पहले कहीं चुपचाप टूटा होता है।\nउसे सिखाया गया था कि रोना कमज़ोरी है — तो दुख ने आवाज़ बदल ली।\n\nजिसका ग़ुस्सा तुम सबसे ज़्यादा समझते हो, उसे ये भेज देना।\n\nऐसी ही बातें जो तुम ख़ुद से भी नहीं कहते — @its_poetogram\n\n#its_poetogram #hindiquotes #mensmentalhealth #unsaidwords #hindipoetry",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "17968903656248113",
+      "trial_posted_at": "2026-12-07T17:15:34+05:30",
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "graduation": "SS_PERFORMANCE"
     },
     {
       "id": "pg052",
@@ -1592,5 +1593,5 @@
       "posted": "retired"
     }
   ],
-  "last_stock_alert": "2026-12-06"
+  "last_stock_alert": "2026-12-07"
 }
