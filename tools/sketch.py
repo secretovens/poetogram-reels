@@ -1979,6 +1979,156 @@ def sc_homecall(r):
 SCENES.update({"gorounder": sc_gorounder, "packbag": sc_packbag, "homecall": sc_homecall})
 SHIFT.update({"gorounder": -40, "packbag": -40, "homecall": -40})
 
+# ---------- v9 (8 Dec 2026): "दीवार पे लिखा" — the turn is PAINTED on a wall inside the drawing ----------
+# Inspired by street-wall quote pages (owner, 8 Dec), redrawn in our sketchbook theme: a plaster wall fills the lower
+# half; a recurring painter (always on the right, faceless, one RED paint bucket = the only red object) has just
+# written the line. still.py (item field `wall`: [x, y, w, h]) paints the turn into the empty plaster box
+# WALL_BOX = (120, 1075, 660, 350) in Kalam, line by line. Props sit bottom-left, below the box.
+WALL_BOX = (120, 1075, 660, 350)
+
+def wall_base(r, top=1030, base=1690, x0=60, x1=1020):
+    g = []
+    # plaster panel with a coping line on top, faint wash, chipped corners showing bricks, a few cracks
+    g.append(f'<rect x="{x0}" y="{top}" width="{x1-x0}" height="{base-top}" fill="{INK}" opacity=".035"/>')
+    g.append(stroke(f"M{x0-10},{top} L{x1+10},{top} M{x0-10},{top-16} L{x1+10},{top-16} M{x0-10},{top-16} L{x0-10},{top} M{x1+10},{top-16} L{x1+10},{top}", 4))
+    g.append(stroke(f"M{x0},{top} L{x0},{base} M{x1},{top} L{x1},{base}", 3, INK, .6))
+    def bricks(bx, by, cols, rows):
+        out = []
+        for j in range(rows):
+            for i in range(cols):
+                xx = bx + i*56 + (28 if j % 2 else 0); yy = by + j*26
+                out.append(f'<rect x="{xx}" y="{yy}" width="50" height="20" fill="url(#hatch2)" stroke="{INK}" stroke-width="1.8" opacity=".75"/>')
+        return "".join(out)
+    g.append(bricks(x0 + 12, top + 14, 2, 3))
+    g.append(stroke(f"M{x0+4},{top+6} Q{x0+150},{top+10} {x0+140},{top+60} Q{x0+120},{top+96} {x0+4},{top+100}", 2.5, INK, .7))
+    g.append(bricks(x1 - 150, base - 120, 2, 3))
+    g.append(stroke(f"M{x1-4},{base-140} Q{x1-170},{base-150} {x1-176},{base-90} Q{x1-170},{base-20} {x1-4},{base-10}", 2.5, INK, .7))
+    for _ in range(3):
+        cx, cy = r.uniform(x0+200, x1-200), r.uniform(top+380, base-60)
+        d = f"M{cx:.0f},{cy:.0f}"
+        for k in range(4): cx += r.uniform(-18, 18); cy += r.uniform(12, 26); d += f" L{cx:.0f},{cy:.0f}"
+        g.append(stroke(d, 1.6, INK, .45))
+    # ground
+    g.append(stroke(f"M30,{base} L1050,{base}", 4)); g.append(stroke(f"M80,{base+16} L760,{base+16}", 1.6, INK, .45))
+    return "".join(g)
+
+def painter(x=905, base=1690, s=1.0):
+    """the recurring wall-painter: faceless, kurta hatch, faces left, brush arm lowered after finishing, RED bucket."""
+    g = [f'<ellipse cx="{x}" cy="{base+6}" rx="66" ry="9" fill="url(#hatch)" opacity=".45"/>']
+    g.append(figure(x, base, s, -1, None, "hatch2"))
+    g.append(head(x - 4*s, base - 310*s, s, -10, -1))
+    # brush hand raised at chest height toward the wall, brush tip RED
+    hx, hy = x - 96*s, base - 262*s
+    g.append(arm(f"{x-30*s:.0f},{base-262*s:.0f}", f"{x-60*s:.0f},{base-210*s:.0f}", f"{hx:.0f},{hy:.0f}", s))
+    g.append(stroke(f"M{hx+6:.0f},{hy+6:.0f} L{hx-40:.0f},{hy-30:.0f}", 6, INK))
+    g.append(stroke(f"M{hx-38:.0f},{hy-28:.0f} L{hx-52:.0f},{hy-40:.0f}", 9, RED))
+    g.append(hand(hx, hy, s))
+    # RED paint bucket by his feet, with a handle and a drip
+    bx, by = x + 58, base
+    bk = f"M{bx-34},{by-70} L{bx+34},{by-70} L{bx+26},{by} L{bx-26},{by} Z"
+    g.append(red_fill(bk, stroke(f"M{bx-36},{by-70} Q{bx},{by-118} {bx+36},{by-70}", 3) + f'<ellipse cx="{bx}" cy="{by-70}" rx="34" ry="7" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>'))
+    return "".join(g)
+
+def sc_wall_calendar(r):
+    """December: by the wall a dusty dumbbell with a cobweb, and a wall calendar whose every page is crossed out."""
+    g = [wall_base(r)]; base = 1690
+    # calendar nailed on the wall, bottom-left, pages curling, all crossed
+    cx, cy = 150, 1470
+    g.append(stroke(f"M{cx},{cy} h150 v170 h-150 Z", 3, INK, 1, PAPER)); g.append(stroke(f"M{cx},{cy+34} h150", 3))
+    g.append(f'<circle cx="{cx+75}" cy="{cy-10}" r="5" fill="{INK}"/>' + stroke(f"M{cx+75},{cy-10} L{cx+20},{cy} M{cx+75},{cy-10} L{cx+130},{cy}", 2))
+    for k in range(20):
+        xx, yy = cx + 14 + (k % 5)*27, cy + 46 + (k // 5)*30
+        g.append(stroke(f"M{xx},{yy} l16,16 M{xx+16},{yy} l-16,16", 1.8, INK, .75))
+    for k in range(3): g.append(stroke(f"M{cx+4+k*6},{cy+2} l-30,-{14+k*10} l40,4", 2, INK, .5))   # torn stubs of old months
+    # dumbbell on the ground with a cobweb
+    dx = 420
+    g.append(stroke(f"M{dx},{base-26} L{dx+120},{base-26}", 9))
+    for ox in (dx-8, dx+112):
+        g.append(f'<rect x="{ox}" y="{base-58}" width="22" height="58" rx="5" fill="url(#hatch)" stroke="{INK}" stroke-width="3"/>')
+    g.append(stroke(f"M{dx+30},{base-26} L{dx+60},{base-90} L{dx+92},{base-26} M{dx+44},{base-56} Q{dx+60},{base-48} {dx+78},{base-56} M{dx+52},{base-74} Q{dx+60},{base-70} {dx+68},{base-74}", 1.4, INK, .55))
+    g.append(painter()); return "".join(g)
+
+def sc_wall_bench(r):
+    """पहले मनाना: a bench against the wall; one person sits turned away, arms crossed; the other end has a cup of tea
+    left for him, and a hand-written note folded beside it."""
+    g = [wall_base(r)]; base = 1690
+    g.append(stroke(f"M120,{base-110} L640,{base-110} M120,{base-96} L640,{base-96} M140,{base-96} L140,{base} M620,{base-96} L620,{base} M160,{base-96} L170,{base-50} M600,{base-96} L590,{base-50}", 5))
+    g.append(seated_back(175, base - 96, .74, -1))
+    # tea glass + folded note at the far end, offered
+    g.append(glass(560, base - 112, 1.0))
+    g.append(stroke(f"M480,{base-112} l44,-6 l4,-24 l-44,6 Z", 2.5, INK, 1, PAPER)); g.append(stroke(f"M482,{base-124} l40,-5", 1.4, INK, .6))
+    g.append(painter()); return "".join(g)
+
+def sc_wall_stones(r):
+    """words hurt: a heap of small stones at the wall's foot (thrown, harmless), a crutch leaning, a healed plaster cast
+    left on the ground — every wound that healed lies here."""
+    g = [wall_base(r)]; base = 1690
+    for _ in range(16):
+        x, y = r.uniform(130, 360), base - r.uniform(6, 60); rx, ry = r.uniform(14, 26), r.uniform(9, 16)
+        g.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{rx:.0f}" ry="{ry:.0f}" fill="url(#hatch2)" stroke="{INK}" stroke-width="2.5"/>')
+    g.append(stroke(f"M470,{base} L560,{base-300} M470,{base} l-14,4 M548,{base-260} l34,8 M556,{base-300} q20,-14 36,4 l-6,10", 6))   # crutch
+    g.append(stroke(f"M600,{base-8} q10,-46 60,-44 l40,6 q8,30 -6,42 Z", 3, INK, 1, PAPER))   # old cast
+    for k in range(4): g.append(stroke(f"M{622+k*14},{base-44} l-6,30", 1.4, INK, .5))
+    g.append(painter()); return "".join(g)
+
+def sc_wall_pump(r):
+    """ज़रूरत पर याद: a street hand-pump by the wall, a queue of empty buckets and lotas lined up in front of it —
+    it is visited only when someone is thirsty."""
+    g = [wall_base(r)]; base = 1690
+    px = 560
+    g.append(stroke(f"M{px-20},{base} L{px-20},{base-200} L{px+20},{base-200} L{px+20},{base}", 4, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M{px-30},{base-200} h60 v-30 h-60 Z", 4, INK, 1, PAPER))
+    g.append(stroke(f"M{px+20},{base-150} q40,0 44,30", 9)); g.append(stroke(f"M{px},{base-230} L{px-110},{base-300}", 8)); g.append(f'<circle cx="{px-112}" cy="{base-301}" r="9" fill="{INK}"/>')
+    g.append(f'<ellipse cx="{px}" cy="{base}" rx="90" ry="12" fill="url(#hatch2)" opacity=".6"/>')
+    for k, (bx, kind) in enumerate([(150, "b"), (240, "l"), (320, "b"), (410, "l")]):
+        if kind == "b":
+            g.append(stroke(f"M{bx-28},{base-62} L{bx+28},{base-62} L{bx+20},{base} L{bx-20},{base} Z", 3, INK, 1, PAPER))
+            g.append(f'<ellipse cx="{bx}" cy="{base-62}" rx="28" ry="6" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>')
+            g.append(stroke(f"M{bx-28},{base-62} Q{bx},{base-96} {bx+28},{base-62}", 2))
+        else:
+            g.append(stroke(f"M{bx-22},{base} Q{bx-34},{base-40} {bx-12},{base-56} L{bx-10},{base-70} L{bx+10},{base-70} L{bx+12},{base-56} Q{bx+34},{base-40} {bx+22},{base} Z", 3, INK, 1, "url(#hatch2)"))
+    g.append(painter()); return "".join(g)
+
+def sc_wall_night(r):
+    """2 AM tension: night street, a small lit window high in the wall (someone still awake), crescent moon, a street
+    lamp pooling light where the painter stands; a cat asleep on the ground — the world is fine."""
+    g = []; base = 1690
+    g.append(f'<rect x="0" y="560" width="1080" height="470" fill="url(#hatch2)" opacity=".10"/>')
+    g.append(wall_base(r))
+    # moon
+    g.append(stroke("M940,1100 a44,44 0 1,0 30,70 a34,34 0 1,1 -30,-70 Z", 3.5, INK, 1, PAPER))
+    # lamp post at the left with light cone
+    g.append(stroke(f"M100,{base} L100,{1110} Q100,1080 140,1080 L170,1080", 6))
+    g.append(stroke("M150,1080 l40,0 l-6,22 l-28,0 Z", 3, INK, 1, PAPER))
+    for k in range(9): g.append(stroke(f"M{170},{1104} L{110+k*36},{base-8}", 1.2, INK, .22))
+    # sleeping cat
+    g.append(stroke(f"M380,{base} q-6,-44 50,-46 q46,0 50,46 Z", 3, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M470,{base-34} l10,-18 l6,16 l10,-14 l2,22", 3, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M380,{base-4} q-40,-4 -30,-30", 3))
+    g.append(stroke(f"M520,{base-80} q10,-8 18,0 M540,{base-104} q12,-10 22,0", 2, INK, .6))   # z z
+    g.append(painter()); return "".join(g)
+
+def sc_wall_road(r):
+    """सफ़र: a hill road — a milestone stone at the foot of the wall, a dusty backpack leaning on it with its tag still on,
+    and far hills drawn above the wall's coping."""
+    g = []; base = 1690
+    g.append(stroke("M60,1010 Q220,900 360,980 Q480,890 640,970 Q800,880 1020,990", 3, INK, .5))
+    g.append(wall_base(r))
+    mx = 200
+    g.append(stroke(f"M{mx-60},{base} L{mx-60},{base-120} Q{mx},{base-190} {mx+60},{base-120} L{mx+60},{base} Z", 4, INK, 1, PAPER))
+    g.append(stroke(f"M{mx-60},{base-120} Q{mx},{base-190} {mx+60},{base-120} L{mx+60},{base-100} Q{mx},{base-170} {mx-60},{base-100} Z", 0, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M{mx-30},{base-70} h60 M{mx-20},{base-46} h40", 3, INK, .6))
+    # backpack leaning, tag dangling, dust lines
+    bx = 400
+    g.append(stroke(f"M{bx-50},{base} Q{bx-62},{base-120} {bx-20},{base-150} L{bx+40},{base-150} Q{bx+70},{base-110} {bx+56},{base} Z", 4, INK, 1, "url(#hatch2)"))
+    g.append(stroke(f"M{bx-30},{base-90} h70 v40 h-70 Z", 3, INK, 1, PAPER)); g.append(stroke(f"M{bx-10},{base-150} q10,-40 30,0", 4))
+    g.append(stroke(f"M{bx+50},{base-120} l26,40 l14,-6 l-12,-12 Z", 2, INK, 1, PAPER))
+    for k in range(4): g.append(stroke(f"M{bx-40+k*28},{base-160-k%2*6} l14,-6", 1.4, INK, .5))
+    g.append(painter()); return "".join(g)
+
+SCENES.update({"wall_calendar": sc_wall_calendar, "wall_bench": sc_wall_bench, "wall_stones": sc_wall_stones,
+               "wall_pump": sc_wall_pump, "wall_night": sc_wall_night, "wall_road": sc_wall_road})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature

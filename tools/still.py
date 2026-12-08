@@ -74,6 +74,24 @@ STOP_CSS = """.stop .ser{top:118px;font-size:30px}
 .stop .hook:after{width:var(--u,190px);height:7px;margin:22px auto 0;opacity:1}
 .stop .b{font-weight:600}"""
 
+
+# 8 Dec 2026 (v9 "दीवार पे लिखा"): item field wall: [x, y, w, h] — the turn is painted inside the drawing's plaster
+# box in Kalam Bold red (multiply blend so the wall texture shows through), revealed line by line like fresh paint,
+# with a small "— its_poetogram" wall credit. The story text block keeps hook + beats; the end card shows the send ask.
+WALL_CSS = f"""@font-face{{font-family:Kal;src:url('file://{FONTS}/Kalam-Bold.ttf')}}
+.wl{{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:Kal;color:{RED};
+line-height:1.18;mix-blend-mode:multiply;transform:rotate(-1.2deg);filter:url(#rough)}}
+.wl #turn{{width:100%}} .wl .ln{{display:block;text-wrap:balance}} .wl .cr{{display:block;text-align:right;padding-right:30px;font:700 32px Kal;color:{INK};opacity:.8;margin-top:.4em}}"""
+
+def wall_html(it):
+    if not it.get("wall"): return ""
+    x, y, w, h = it["wall"]
+    lines = "".join(f'<span class="ln" id="tl{k}">{e(t)}</span>' for k, t in enumerate(it["turn"].split("\n")))
+    svg = ('<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>'
+           '<feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>')
+    return (f'{svg}<div class="wl" id="wl" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;font-size:{it.get("wall_size", 80)}px">'
+            f'<div id="turn">{lines}<span class="cr" id="tcr">— its_poetogram</span></div></div>')
+
 # ---------- v7 (3 Dec 2026): story reels — hook → beats revealed one by one → red turn → "अगला पन्ना" ----------
 # item: {id, hook, beats:[...], turn, art, series_no, part? ('भाग 1/3'), next? (end-card line), next_sub?, beat? (s/beat, default 2.7), times?:[start of beat1.., turn, end-tag], dur?, mood?, seed?, size?}
 def story_page(it):
@@ -96,12 +114,15 @@ html,body{{margin:0}} .p{{width:{W}px;height:{H}px;position:relative;overflow:hi
 .sig{{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:600 50px Cav;color:{INK};opacity:.85;transform:rotate(-3deg)}} .sig b{{color:{RED};font-weight:600}}
 .h{{visibility:hidden}} .gone{{display:none}} #nx{{display:none}} #nx.on{{display:block}}
 {STOP_CSS if it.get('stop') else ''}
+{WALL_CSS if it.get('wall') else ''}
+{'.nx{font-size:60px;font-weight:700;padding:26px 44px;line-height:1.35;margin-top:1.4em;text-wrap:balance} .nx small{font-size:34px;margin-top:14px}' if it.get('wall') else ''}
 </style></head><body class="{'stop' if it.get('stop') else ''}"><div class="p"><img class="art" src="{art}">
-<div class="ser">2 AM डायरी · पन्ना {it.get('series_no', 1)}{(' · ' + e(it['part'])) if it.get('part') else ''}</div>
+<div class="ser">{e(it['series_label']) if it.get('series_label') else '2 AM डायरी · पन्ना ' + str(it.get('series_no', 1))}{(' · ' + e(it['part'])) if it.get('part') else ''}</div>
 <div class="hook">{e(it['hook'])}</div>
-<div class="txt" id="t" style="font-size:{it.get('size', 72 if it.get('stop') else 64)}px">{beats}<div class="t" id="turn">{br(it['turn'])}</div><div class="nx" id="nx">{e(it.get('next','अगला पन्ना — कल रात।'))}<small>{e(it.get('next_sub','हर रात एक पन्ना · 2 AM डायरी'))}</small></div></div>
-<div class="sig">its<b>_</b>poetogram</div></div>
+<div class="txt" id="t" style="font-size:{it.get('size', 72 if it.get('stop') else 64)}px">{beats}{'' if it.get('wall') else '<div class="t" id="turn">' + br(it['turn']) + '</div>'}<div class="nx" id="nx">{br(it.get('next','अगला पन्ना — कल रात।'))}<small>{e(it.get('next_sub','हर रात एक पन्ना · 2 AM डायरी'))}</small></div></div>
+<div class="sig">its<b>_</b>poetogram</div>{wall_html(it)}</div>
 <script>document.fonts.ready.then(()=>{{const t=document.getElementById('t');let s=parseInt(t.style.fontSize);
+const wl=document.getElementById('wl');if(wl){{let ws=parseInt(wl.style.fontSize);while((wl.scrollHeight>wl.clientHeight+1||wl.scrollWidth>wl.clientWidth+1)&&ws>34){{ws-=2;wl.style.fontSize=ws+'px';}}}}
 if(document.body.classList.contains('stop')){{const hk=document.querySelector('.hook');let hs=parseInt(getComputedStyle(hk).fontSize);
 while(hk.getBoundingClientRect().height>300&&hs>60){{hs-=4;hk.style.fontSize=hs+'px';}}
 const top=hk.getBoundingClientRect().bottom+44;t.style.top=top+'px';t.style.height=(985-top)+'px';}}
@@ -109,17 +130,19 @@ while(t.scrollHeight>t.clientHeight+1&&s>34){{s-=2;t.style.fontSize=s+'px';}}
 document.body.dataset.ready=1;}});</script></body></html>"""
 
 def build_story(it, b, tmp):
-    n = len(it["beats"]); fh = f"{tmp}/{it['id']}.html"; open(fh, "w").write(story_page(it))
+    n = len(it["beats"]); m = len(it["turn"].split("\n")) if it.get("wall") else 1; fh = f"{tmp}/{it['id']}.html"; open(fh, "w").write(story_page(it))
     pg = b.new_page(viewport={"width": W, "height": H}); pg.goto("file://" + fh)
     pg.wait_for_selector("body[data-ready]", timeout=15000); pg.wait_for_timeout(150)
     # stages: 0 = hook only, 1..n = beats, n+1 = turn, n+2 = next-page tag
     pngs = []
-    for st in range(n + 3):
-        pg.evaluate("""([st,n])=>{for(let k=0;k<n;k++){const el=document.getElementById('b'+k);
+    for st in range(n + m + 2):
+        pg.evaluate("""([st,n,m])=>{for(let k=0;k<n;k++){const el=document.getElementById('b'+k);
             el.classList.toggle('h',k>=st); el.classList.toggle('old',k<st-1 && st<=n);}
             document.getElementById('turn').classList.toggle('h',st<n+1);
-            for(let k=0;k<n;k++) document.getElementById('b'+k).classList.toggle('gone',st==n+2);
-            document.getElementById('nx').classList.toggle('on',st==n+2);}""", [st, n])
+            for(let k=0;k<m;k++){const l=document.getElementById('tl'+k); if(l) l.classList.toggle('h',st<n+1+k);}
+            const cr=document.getElementById('tcr'); if(cr) cr.classList.toggle('h',st<n+m);
+            for(let k=0;k<n;k++) document.getElementById('b'+k).classList.toggle('gone',st==n+m+1);
+            document.getElementById('nx').classList.toggle('on',st==n+m+1);}""", [st, n, m])
         pg.wait_for_timeout(40); p = f"{tmp}/{it['id']}_s{st}.png"; pg.screenshot(path=p); pngs.append(p)
     intro = []
     if it.get("stop"):   # hook pop-in + underline draw, 12 frames @30 fps on stage 0
@@ -134,7 +157,8 @@ def build_story(it, b, tmp):
     # 5 Dec (v7.2): avg watch on v7 was ~8.6 s, so the turn must land before ~9 s → new items use 3 beats,
     # hook_t 1.2, beat 2.4, hold 4.8 (≈ 16 s). Old items keep the defaults.
     bt = float(it.get("beat", 2.7)); h0 = float(it.get("hook_t", 1.4)); hold = float(it.get("hold", 5.2))
-    T = it.get("times") or [h0 + bt*k for k in range(n)] + [h0 + bt*n + 0.3, h0 + bt*n + 0.3 + hold]
+    tt = h0 + bt*n + 0.3; lg = float(it.get("line_gap", 0.55))
+    T = it.get("times") or [h0 + bt*k for k in range(n)] + [tt + lg*k for k in range(m)] + [tt + hold]
     starts = [0.0] + T; DUR = float(it.get("dur", starts[-1] + 2.6)); F = 0.35
     wav = f"{tmp}/{it['id']}.wav"
     subprocess.run(["python3", os.path.join(HERE, "music3.py"), wav, str(it.get("seed", 7)), f"{DUR}", "", it.get("mood", "dark"), "soft"], check=True, capture_output=True)
@@ -158,7 +182,7 @@ def build_story(it, b, tmp):
                     "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.3,afade=t=out:st={DUR-1.4}:d=1.4", "-ar", "48000",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True, capture_output=True)
     # cover = hook + full story + turn (what a profile visitor should read)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", pngs[n+1], "-q:v", "2", os.path.join(ROOT, "covers", it["id"] + ".jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", pngs[n+m], "-q:v", "2", os.path.join(ROOT, "covers", it["id"] + ".jpg")], check=True)
     print("ok", it["id"], f"{DUR:.1f}s", flush=True)
 
 if __name__ == "__main__":
