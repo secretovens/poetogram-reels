@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Kalam;src:url(Kalam-Regular.ttf)}
+@font-face{font-family:KalamB;src:url(Kalam-Bold.ttf)}
+@font-face{font-family:Tiro;src:url(TiroDevanagariHindi-Regular.ttf)}
+@font-face{font-family:Rozha;src:url(RozhaOne-Regular.ttf)}
+body{margin:0;background:#111}
+.card{width:1080px;height:1920px;position:relative;overflow:hidden;margin-bottom:20px}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35}
+.sig{font-family:Kalam;font-size:30px}
+
+/* 1 station board */
+#c1{background:radial-gradient(ellipse at 30% 20%,#3a4a5c 0%,#16202b 55%,#0b0f14 100%)}
+#c1 .bokeh{position:absolute;border-radius:50%;filter:blur(14px)}
+#c1 .post{position:absolute;width:34px;background:linear-gradient(90deg,#1c1c1c,#555 45%,#1a1a1a);top:1150px;height:800px}
+#c1 .board{position:absolute;left:90px;top:330px;width:900px;height:600px;background:#f1c232;
+ border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 80px rgba(120,70,0,.35)}
+#c1 .board:before{content:"";position:absolute;inset:22px;border:6px solid #141414;border-radius:6px}
+#c1 .t{position:absolute;inset:60px 60px;text-align:center;color:#141414;font-family:Tiro}
+#c1 .small{font-family:Rozha;font-size:34px;letter-spacing:2px}
+#c1 .q{font-family:Rozha;font-size:66px;line-height:1.35;margin-top:34px}
+#c1 .foot{position:absolute;bottom:58px;left:0;right:0;text-align:center;font-family:Tiro;font-size:28px;color:#141414}
+#c1 .rust{position:absolute;border-radius:50%;background:radial-gradient(#7a3b12cc,#7a3b1200 70%)}
+#c1 .lamp{position:absolute;left:-200px;top:-260px;width:900px;height:900px;background:radial-gradient(#ffd99a55,#0000 60%)}
+
+/* 2 inland letter on table */
+#c2{background:#5b3a22}
+#c2 .wood{position:absolute;inset:0;background:repeating-linear-gradient(92deg,#6b4428 0 14px,#5a381f 14px 22px,#704a2c 22px 40px,#563520 40px 47px)}
+#c2 .letter{position:absolute;left:150px;top:190px;width:780px;height:960px;background:#b9d0e6;transform:rotate(-4deg);
+ box-shadow:0 25px 50px rgba(0,0,0,.55);background-image:linear-gradient(#b9d0e6,#a9c3dd)}
+#c2 .letter:before{content:"";position:absolute;left:0;right:0;top:300px;border-top:2px dashed #7d98b3}
+#c2 .letter:after{content:"";position:absolute;left:0;right:0;top:760px;border-top:2px dashed #7d98b3}
+#c2 .stamp{position:absolute;right:40px;top:36px;width:120px;height:140px;background:#f3ead8;border:6px dotted #b9d0e6;outline:2px solid #c46a4a;
+ font-family:Rozha;color:#b3261e;font-size:26px;text-align:center;padding-top:20px;box-sizing:border-box}
+#c2 .hdr{position:absolute;left:46px;top:40px;font-family:Rozha;color:#2f4a68;font-size:30px;letter-spacing:1px}
+#c2 .w{position:absolute;left:60px;top:330px;right:40px;font-family:Kalam;color:#1d2a5c;font-size:50px;line-height:1.55}
+#c2 .w .sig{display:block;text-align:right;margin-top:40px;color:#1d2a5c}
+#c2 .ring{position:absolute;width:300px;height:300px;border-radius:50%;border:10px solid rgba(60,30,10,.25);right:-90px;top:40px;filter:blur(1.5px)}
+
+/* 3 diary page taped */
+#c3{background:radial-gradient(ellipse at 75% 10%,#5a4632 0%,#241a12 55%,#120d09 100%)}
+#c3 .page{position:absolute;left:120px;top:150px;width:840px;height:1060px;background:#f4ecd8;transform:rotate(2.2deg);
+ box-shadow:0 30px 60px rgba(0,0,0,.6);
+ background-image:repeating-linear-gradient(#0000 0 89px,#9fb7cf 89px 91px),linear-gradient(90deg,#0000 110px,#d77 110px 113px,#0000 113px);
+ background-position:0 0,0 0;clip-path:polygon(0 1%,4% 0,9% 1.2%,15% .2%,22% 1%,30% 0,38% 1.1%,47% .3%,55% 1%,63% 0,72% 1%,80% .2%,88% 1%,95% 0,100% .8%,100% 100%,0 100%)}
+#c3 .tape{position:absolute;width:220px;height:70px;background:rgba(235,225,190,.75);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#c3 .date{position:absolute;left:150px;top:200px;font-family:Kalam;font-size:36px;color:#7a6a55}
+#c3 .w{position:absolute;left:140px;top:375px;right:30px;font-family:Kalam;font-size:52px;line-height:91px;color:#2a1d14}
+#c3 .u{background:linear-gradient(#0000 72%,#b3261e88 72% 86%,#0000 86%)}
+#c3 .sig{position:absolute;right:60px;bottom:60px;color:#7a6a55}
+
+/* 4 typewriter grey paper */
+#c4{background:#b9b4ae}
+#c4 .t{position:absolute;left:150px;top:300px;right:120px;font-family:Tiro;font-size:60px;line-height:1.45;color:#1c1b1a;
+ text-shadow:0 0 1px #1c1b1a,1px 0 0 rgba(28,27,26,.35)}
+#c4 .gap{height:60px}
+#c4 .sig{font-family:Tiro;font-size:40px;margin-left:220px;margin-top:70px;display:block}
+#c4 .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 50%,rgba(40,35,30,.35) 100%)}
+</style><style>.h1 .l1,.h2 .l2,.h3 .l3{visibility:hidden}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .9 0"/></filter>
+<filter id="n2"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .6 0"/></filter></svg>
+
+<div class="card" id="c1">
+ <div class="lamp"></div>
+ <div class="bokeh" style="left:820px;top:120px;width:90px;height:90px;background:#ffcf7a88"></div>
+ <div class="bokeh" style="left:960px;top:200px;width:60px;height:60px;background:#ff9e5a66"></div>
+ <div class="bokeh" style="left:60px;top:1500px;width:120px;height:120px;background:#7ab8ff33"></div>
+ <div class="bokeh" style="left:700px;top:1650px;width:80px;height:80px;background:#ffcf7a55"></div>
+ <div class="post" style="left:220px"></div><div class="post" style="left:826px"></div>
+ <div class="board" style="top:600px">
+  <div class="rust" style="left:30px;top:30px;width:90px;height:90px"></div>
+  <div class="rust" style="right:40px;bottom:20px;width:140px;height:110px"></div>
+  <div class="rust" style="right:30px;top:40px;width:60px;height:60px"></div>
+  <div class="t"><div class="small">प्लेटफ़ॉर्म नं. 2 AM</div>
+  <div class="q"><span class="l1">कुछ लोग स्टेशन जैसे होते हैं —</span><br><span class="l2">ज़िंदगी वहाँ रुकती ज़रूर है,</span><br><span class="l3">ठहरती नहीं।</span></div></div>
+  <div class="foot">समुद्र तल से ऊँचाई : दिल जितनी &nbsp;·&nbsp; its_poetogram</div>
+  <svg class="grain" width="900" height="600"><rect width="100%" height="100%" filter="url(#n)"/></svg>
+ </div>
+ <svg class="grain" width="1080" height="1920" style="opacity:.2"><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+
+</body></html>
