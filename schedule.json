@@ -1104,11 +1104,12 @@
       "trial_posted": false,
       "trial_media_id": null,
       "trial_posted_at": null,
-      "posted": false,
-      "media_id": null,
-      "posted_at": null,
+      "posted": true,
+      "media_id": "18124219009982201",
+      "posted_at": "2026-12-08T11:18:02+05:30",
       "trial_priority": 2,
-      "released": "owner 8 Dec: keep the old theme"
+      "released": "owner 8 Dec: keep the old theme",
+      "main_direct": "owner 8 Dec: post a good reel on main (new video, not a re-upload)"
     },
     {
       "id": "pg036",
