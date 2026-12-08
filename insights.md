@@ -1,5 +1,13 @@
 # its_poetogram — insights log
 
+## ⚑ 2026-12-08 (evening) OWNER DIRECTION — crisp, hard-hitting TWO-LINERS (overrides 6 Dec Cine note + 8 Dec morning story reels)
+Owner (live, 8 Dec): "मुझे मैच्योर रील्स चाहिए… टू-लाइनर हो, मीनिंगफुल हो।" Benchmark he loved: **"बोल कब तक मीठे रहेंगे, ये ज़रूरत पर डिपेंड करता है।"** Hard-hitting, meaningful, emotionally connected, relatable; people should stop on the profile, feel "हाँ यार", and share. He may take ideas/quotes from great books.
+Criticism of pg035 (papa / offer letter): too long — must be crisp. Grammar: elders take respect plural — "पापा … घूम रहे थे", never "घूम रहा था".
+FORMAT from 9 Dec: two lines only. Line 1 = setup/hook (≤8 words) big at frame 0; line 2 = the turn (≤10 words) painted in red on the wall ("दीवार पे लिखा" sketch theme, owner's 8 Dec morning choice). No beats, no story, 8–10 s. Cine stays paused.
+WRITING BAR: one sharp observation about people, self, need, ego, love, time or truth — the second line flips or exposes the first. No advice, no "you should", no rhyme for its own sake, no maa-papa/phone/college clichés, no English slang. Test: would a 30-year-old say "हाँ यार" in 2 seconds and send it to someone? If not instantly, rewrite.
+Quotes from books: adapt the IDEA in original Hindi. A direct quote only from works before 1929 (Kabir, Gita, Ghalib, Premchand, Tolstoy, Gibran, Rumi, Seneca, Marcus Aurelius…), credited by name in the caption.
+Stock: long hook+beats stories held; pg057/58/59 kept only as fallbacks (priority 90–92) so new two-liners post first.
+
 ## ⚑ 2026-12-06 OWNER DIRECTION — "Cine" style replaces sketchbook for every NEW reel
 Owner (6 Dec, live): did not like the sketch/story reels; wants "very professional, meaningful, mature reels, not low-standard or generic — they should create impact". Owner uploads his own reels; automated posting continues (max 3 trials/day). Target reset to 5,000 followers by 31 Dec.
 Research (6 Dec): Instagram deprioritises mostly-static images with music and recycled content; poetry reels that grow use text over atmospheric moving scenes or voice; hook in first 1–2 s; one recognisable truth per reel.
