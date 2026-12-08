@@ -15,6 +15,20 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-08 23:55 IST (writer run — first two-liner stock)
+Followers: **3,706** (−4 vs 3,710 last night). follower_count_1d: 5 Dec 6 · 6 Dec 5 · 7 Dec 3 · 8 Dec 0 (partial). Pace to 5,000 by 31 Dec: (5,000 − 3,706) / 23 days ≈ **56/day needed** vs ~4/day actual (~14× short).
+Best today: **pg052 T cine fog 'तुम्हें माफ़ी नहीं चाहिए थी।'** 529 reach · **42.3% skip** · 5.2 s · 2 saves · 2 shares (3.8/1k) — best Cine ever. WHY: it names a hidden feeling of the viewer ("you only wanted your pain admitted") — a line you can send to one person.
+pg035 MAIN (papa / offer-letter story, owner post) 665 reach · 38.6% skip · **7.6 s watch** · 3 saves · **0 shares** — people watched the story but nobody sent it: long story = watch time, not sends (matches owner's "too long").
+pg050 T (24 h+) 300 reach · 57.8% · 5.4 s · 1 sh. pg062 T station-board 135 reach · 55% skip · 3.5 s after only ~1.5 h — read tomorrow.
+Worst: pg048 T bulb 122 · 59% · 0 sh · pg049 T fog 196 · 54.6% · 0 sh — abstract/question hooks with no sendable person behind them.
+Format compare (14 d): Cine (5) avg ~254 reach · ~57% skip · 4.9 s · 0.8 sh/1k. Story/sketch trials 1–4 Dec ~1,500 reach · ~42% skip · ~5 s · 3–4 sh/1k. Two-liner wall: none posted yet (pg038 T, pg044 T and owner reel 18129968992686693 still missing from Windsor rows).
+Changes applied today:
+1. still.py: wall items with `beats: []` now build as TWO-LINERS (was falling back to the old 8 s still). Line 1 is 104 px, centred above the wall from frame 0; line 2 painted at 1.3 s, fully on the wall by ~2.3 s; send-ask end card at 6.0 s under line 1; 9 s total, ~2.2 MB.
+2. NEW scene **wall_scale** (vendor's balance: heavy stone sinks, feather floats) for self-judgment lines.
+3. Writing: every line 1 ends open (comma or dash) so the eye MUST wait for line 2 — the open loop is the anti-skip device; line 2 flips it. Each pair names one person the viewer can send it to (shares > watch time).
+New (priority 23–27, strongest first): **pg063** लोग साथ तब तक चलते हैं, / जब तक रास्ता उनकी तरफ़ जाता है। (road) · **pg067** बुरे वक़्त की एक अच्छी बात है — / भीड़ अपने-आप छँट जाती है। (night) · **pg066** जिसे सच में फ़र्क़ पड़ता है, / वो ‘जैसी तुम्हारी मर्ज़ी’ नहीं कहता। (bench) · **pg064** सच सबको पसंद है — / जब तक वो किसी और के बारे में हो। (stones) · **pg065** हम दूसरों को उनके काम से तौलते हैं, / और ख़ुद को अपनी नीयत से। (scale). Stock = 5 two-liners (+ pg057–59 fallbacks).
+Tomorrow: first two-liner data (pg063 posts first). Target: skip <45% and ≥4 shares/1k. If skip >55%, make line 1 bigger/shorter (≤5 words) and paint line 2 at 1.0 s.
+
 ## 2026-12-07 23:55 IST (writer run — Cine day 2)
 Followers: **3,710** (+2 vs 3,708 last night). follower_count_1d: 4 Dec 2 · 5 Dec 6 · 6 Dec 5 → ~4–6/day. Pace to 5,000 by 31 Dec: (5,000 − 3,710) / 24 days ≈ **54/day needed** vs ~5/day actual (~10× short).
 Cine so far (Windsor cache, trials): pg047 T rain 124 reach · 68.3% skip · 3.7 s · 0 sh (≈34 h) · pg048 T bulb 119 · 58.8% · 4.5 s · 0 sh (≈15 h) · pg049 T fog 177 · 54.9% · 4.7 s · 0 sh (≈10 h) · **pg050 T candle (first v2)** 239 · 58.8% · **5.5 s** · 1 save · 1 share (4.2/1k) after only ≈6 h — best Cine so far on every metric.

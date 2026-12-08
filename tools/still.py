@@ -83,6 +83,11 @@ WALL_CSS = f"""@font-face{{font-family:Kal;src:url('file://{FONTS}/Kalam-Bold.tt
 line-height:1.18;mix-blend-mode:multiply;transform:rotate(-1.2deg);filter:url(#rough)}}
 .wl #turn{{width:100%}} .wl .ln{{display:block;text-wrap:balance}} .wl .cr{{display:block;text-align:right;padding-right:30px;font:700 32px Kal;color:{INK};opacity:.8;margin-top:.4em}}"""
 
+# 9 Dec 2026 (two-liner): a wall item with beats: [] = hook (line 1) bigger and lower, centred in the open space above
+# the wall; the turn (line 2) is painted at ~1.3 s; the send ask arrives as the end card under the hook.
+TWO_CSS = """.stop .ser{top:330px} .stop .hook{top:400px;font-size:104px;line-height:1.22}
+.p .nx{font-size:48px;padding:20px 38px;margin-top:.7em} .p .nx small{font-size:30px;margin-top:10px}"""
+
 def wall_html(it):
     if not it.get("wall"): return ""
     x, y, w, h = it["wall"]
@@ -115,6 +120,7 @@ html,body{{margin:0}} .p{{width:{W}px;height:{H}px;position:relative;overflow:hi
 .h{{visibility:hidden}} .gone{{display:none}} #nx{{display:none}} #nx.on{{display:block}}
 {STOP_CSS if it.get('stop') else ''}
 {WALL_CSS if it.get('wall') else ''}
+{TWO_CSS if it.get('wall') and not it['beats'] else ''}
 {'.nx{font-size:60px;font-weight:700;padding:26px 44px;line-height:1.35;margin-top:1.4em;text-wrap:balance} .nx small{font-size:34px;margin-top:14px}' if it.get('wall') else ''}
 </style></head><body class="{'stop' if it.get('stop') else ''}"><div class="p"><img class="art" src="{art}">
 <div class="ser">{e(it['series_label']) if it.get('series_label') else '2 AM डायरी · पन्ना ' + str(it.get('series_no', 1))}{(' · ' + e(it['part'])) if it.get('part') else ''}</div>
@@ -191,5 +197,5 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for it in items:
-            if it["id"] in want or "all" in want: (build_story if it.get("beats") else build)(it, b, tmp)
+            if it["id"] in want or "all" in want: (build_story if (it.get("beats") or it.get("wall")) else build)(it, b, tmp)
         b.close()

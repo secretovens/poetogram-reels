@@ -59,3 +59,8 @@ Reels sit at 1,000–1,800 views; the job now is outliers that get sent, saved a
 - lines.json fields: `wall: [x, y, w, h]` (paint box, default scene box 95,1070,690,370), `series_label` ("दीवार पे लिखा · NN"), `next` = the send ask on the end card (`\n` allowed), `line_gap` (s between painted lines, default 0.55).
 - Scenes in sketch.py: wall_calendar, wall_bench, wall_stones, wall_pump, wall_night, wall_road (helpers wall_base(), painter()). pg056–pg061 = दीवार पे लिखा 01–06.
 - Lines are original rewrites of IDEAS only — never copy another page's wording or artwork.
+
+## v9.1 (9 Dec 2026) — TWO-LINERS on the wall (owner 8 Dec evening: crisp, mature, hard-hitting)
+- lines.json item: series "wall", format "twoliner", stop: true, `beats: []`, hook = line 1 (≤8 words, ends open with a comma/dash), turn = line 2 with `\n` breaks (painted), `wall` box, `next` = short send ask (2 short lines), hook_t 1.0, line_gap 0.5, hold 4.7, dur 9.
+- still.py: wall items with empty beats use build_story with TWO_CSS (line 1 at 104 px, top 400; smaller end card). Line 2 fully painted by ~2.3 s; end card at 6.0 s.
+- New scene wall_scale (balance: stone vs feather). Keep painted text clear of props: shrink the wall box height (e.g. 290) when props are tall.

@@ -2129,6 +2129,42 @@ def sc_wall_road(r):
 SCENES.update({"wall_calendar": sc_wall_calendar, "wall_bench": sc_wall_bench, "wall_stones": sc_wall_stones,
                "wall_pump": sc_wall_pump, "wall_night": sc_wall_night, "wall_road": sc_wall_road})
 
+def sc_wall_scale(r):
+    """तौलना (9 Dec): a vendor's hand-balance on a wooden crate at the wall's foot — the left pan sinks under a heavy
+    stone, the right pan floats up holding only a feather (others by their deeds, ourselves by our intentions)."""
+    g = [wall_base(r)]; base = 1690
+    # crate
+    cx0, cx1, ctop = 130, 470, base - 100
+    g.append(stroke(f"M{cx0},{base} L{cx0},{ctop} L{cx1},{ctop} L{cx1},{base} Z", 4, INK, 1, PAPER))
+    for k in range(1, 2): g.append(stroke(f"M{cx0},{ctop+k*50} L{cx1},{ctop+k*50}", 2.5, INK, .7))
+    g.append(stroke(f"M{cx0+6},{ctop+6} L{cx1-6},{base-6}", 2, INK, .45))
+    g.append(f'<rect x="{cx0}" y="{ctop}" width="{cx1-cx0}" height="100" fill="url(#hatch2)" opacity=".35"/>')
+    # stand + tilted beam
+    px = (cx0 + cx1) // 2; ptop = ctop - 170
+    g.append(stroke(f"M{px},{ctop} L{px},{ptop} M{px-50},{ctop} L{px+50},{ctop}", 6))
+    g.append(f'<circle cx="{px}" cy="{ptop}" r="8" fill="{INK}"/>')
+    import math
+    a = math.radians(14); L = 150
+    lx, ly = px - L*math.cos(a), ptop + L*math.sin(a); rx_, ry_ = px + L*math.cos(a), ptop - L*math.sin(a)
+    g.append(stroke(f"M{lx:.0f},{ly:.0f} L{rx_:.0f},{ry_:.0f}", 6))
+    g.append(stroke(f"M{px},{ptop-8} L{px},{ptop-40}", 4))   # pointer
+    def pan(x, y, drop):
+        py = y + drop
+        out = [stroke(f"M{x:.0f},{y:.0f} L{x-46:.0f},{py:.0f} M{x:.0f},{y:.0f} L{x+46:.0f},{py:.0f} M{x:.0f},{y:.0f} L{x:.0f},{py:.0f}", 1.8, INK, .8)]
+        out.append(stroke(f"M{x-56:.0f},{py:.0f} Q{x:.0f},{py+34:.0f} {x+56:.0f},{py:.0f} Z", 3.5, INK, 1, PAPER))
+        return "".join(out), py
+    d1, p1 = pan(lx, ly, 95); d2, p2 = pan(rx_, ry_, 95); g += [d1, d2]
+    # heavy stone in the left pan, a lone feather in the right
+    g.append(f'<ellipse cx="{lx:.0f}" cy="{p1-18:.0f}" rx="40" ry="26" fill="url(#hatch)" stroke="{INK}" stroke-width="3.5"/>')
+    fx, fy = rx_, p2 - 10
+    g.append(stroke(f"M{fx-40:.0f},{fy+2:.0f} Q{fx:.0f},{fy-26:.0f} {fx+42:.0f},{fy-14:.0f}", 2.4))
+    for k in range(7):
+        t = k / 6; bx = fx - 34 + 70*t; by = fy - 4 - 14*t
+        g.append(stroke(f"M{bx:.0f},{by:.0f} l{-6+4*t:.0f},-16 M{bx:.0f},{by:.0f} l{8:.0f},10", 1.3, INK, .7))
+    g.append(painter()); return "".join(g)
+
+SCENES.update({"wall_scale": sc_wall_scale})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
