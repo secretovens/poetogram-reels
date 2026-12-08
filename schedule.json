@@ -1089,7 +1089,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "hold": "owner 5 Dec: only the best old reels get trialed"
+      "trial_priority": 7,
+      "released": "owner 8 Dec: keep the old theme"
     },
     {
       "id": "pg035",
@@ -1106,8 +1107,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 16,
-      "hold": "owner 6 Dec: sketch style replaced by cine"
+      "trial_priority": 2,
+      "released": "owner 8 Dec: keep the old theme"
     },
     {
       "id": "pg036",
@@ -1141,7 +1142,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "hold": "owner 5 Dec: only the best old reels get trialed"
+      "trial_priority": 6,
+      "released": "owner 8 Dec: keep the old theme"
     },
     {
       "id": "pg038",
@@ -1152,14 +1154,15 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg038.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg038.jpg",
       "caption": "घर के बड़े बच्चे, ये तुम्हारे लिए।\n\nछोटे की फ़ीस पहले, अपना शौक़ बाद में।\nमाँ-पापा की बहस में बीच-बचाव भी तुम्हारा।\nऔर हर बार इनाम में एक ही शब्द — ‘समझदार’।\n\nPsychology में इसे ‘parentification’ कहते हैं — जब बच्चे को घर में बड़ों की ज़िम्मेदारी जल्दी उठानी पड़ती है। ये शब्द Boszormenyi-Nagy और Spark की किताब ‘Invisible Loyalties’ (1973) से आया।\n\nघर के बड़े भाई या दीदी को भेजो। और आज उनसे एक बार पूछना — ‘तुम्हें क्या चाहिए था?’\n\nहर रात एक पन्ना — 2 AM डायरी। अगला पन्ना कल रात।\n\nbade bhai | elder sibling | ghar | zimmedari\n\n#its_poetogram #eldersibling #hindipoetry #family #unkahi",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "18117013847207800",
+      "trial_posted_at": "2026-12-08T10:18:37+05:30",
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "trial_priority": 14,
-      "hold": "owner 6 Dec: sketch style replaced by cine"
+      "trial_priority": 1,
+      "released": "owner 8 Dec: keep the old theme",
+      "graduation": "SS_PERFORMANCE"
     },
     {
       "id": "pg039",
@@ -1176,7 +1179,8 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "hold": "owner 5 Dec: only the best old reels get trialed"
+      "trial_priority": 3,
+      "released": "owner 8 Dec: keep the old theme"
     },
     {
       "id": "v8a",
@@ -1327,7 +1331,7 @@
       "v7": true,
       "format": "story",
       "series_no": 13,
-      "trial_priority": 13,
+      "trial_priority": 5,
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg045.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg045.jpg",
       "caption": "लौटते वक़्त बैग इतना भारी क्यों होता है?\n\n‘इतना कौन खाएगा, माँ?’\n‘रख ले, वहाँ कौन बनाएगा।’\nबहस वहीं ख़त्म, बैग की चेन फिर भी बंद नहीं होती।\n\nहॉस्टल या दूसरे शहर वाले उस दोस्त को भेजो जो हर बार दो डिब्बे ज़्यादा लेकर लौटता है। और माँ को बस इतना लिख देना — ‘पहुँच गया, अचार बहुत अच्छा है।’\n\nहर रात एक पन्ना — 2 AM डायरी। अगला पन्ना कल रात।\n\nmaa | ghar | hostel life | unkahi baatein\n\n#its_poetogram #maa #ghar #hindipoetry #unkahi",
@@ -1337,7 +1341,7 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "hold": "owner 6 Dec: sketch style replaced by cine"
+      "released": "owner 8 Dec: keep the old theme"
     },
     {
       "id": "pg046",
@@ -1345,7 +1349,7 @@
       "v7": true,
       "format": "story",
       "series_no": 14,
-      "trial_priority": 15,
+      "trial_priority": 4,
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg046.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg046.jpg",
       "caption": "घर से फ़ोन आए, तो आवाज़ क्यों बदल जाती है?\n\nदिन ख़राब था, खाना बना नहीं, warning letter जेब में मुड़ा पड़ा है।\nपर ‘माँ’ लिखा दिखते ही आवाज़ अपने-आप ऊँची, ख़ुश, बेफ़िक्र।\nताकि वहाँ कोई रात भर जागे नहीं।\n\nउस दोस्त को भेजो जो घर से दूर अकेला रहता है, और आज उससे पूछ लेना — ‘सच में ठीक है?’\n\nहर रात एक पन्ना — 2 AM डायरी, @its_poetogram पर।\n\nghar se door | PG life | maa ka phone | sach\n\n#its_poetogram #gharsedoor #maa #hindipoetry #pglife",
@@ -1355,7 +1359,7 @@
       "posted": false,
       "media_id": null,
       "posted_at": null,
-      "hold": "owner 6 Dec: sketch style replaced by cine"
+      "released": "owner 8 Dec: keep the old theme"
     },
     {
       "id": "pg047",
@@ -1462,7 +1466,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 8 Dec: keep the old (sketch) theme — cine paused"
     },
     {
       "id": "pg053",
@@ -1479,7 +1484,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 8 Dec: keep the old (sketch) theme — cine paused"
     },
     {
       "id": "pg055",
@@ -1496,7 +1502,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 8 Dec: keep the old (sketch) theme — cine paused"
     },
     {
       "id": "pg054",
@@ -1513,7 +1520,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 8 Dec: keep the old (sketch) theme — cine paused"
     }
   ],
   "carousels": [
