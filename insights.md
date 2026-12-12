@@ -28,7 +28,7 @@ Changes applied today:
 1. Line 1 must contain either a QUOTED everyday phrase (‘तुम बदल गए हो’, ‘फिर मिलते हैं’) or a direct "तुम/सब कहते हैं" address — the pg066 pattern. No abstract "लोग…" openers.
 2. Paint starts earlier: hook_t 0.7 (line 2 begins at 1.0 s, full by ~2.0 s), line_gap 0.45.
 3. NEW scene **wall_stall** (shut tea stall: two glasses, one still full; one stool tipped over with a cobweb) for "people we drifted from".
-New (priority 28–30): **pg068** ज़्यादातर रिश्ते लड़कर ख़त्म नहीं होते — / ‘फिर मिलते हैं’ कहकर होते हैं। (stall) · **pg069** सब कहते हैं, तुम बहुत समझदार हो — / किसी ने नहीं पूछा, ये समझ कितने में पड़ी। (stones) · **pg070** ‘तुम बदल गए हो’ — / ये तभी सुनने को मिला, जब ‘हाँ’ कहना छोड़ा। (pump). Stock = 5 two-liners (pg064, pg065, pg068–70) + pg057–59 fallbacks.
+New (priority 28–30): **pg068** ज़्यादातर रिश्ते लड़कर ख़त्म नहीं होते — / ‘फिर मिलते हैं’ कहकर होते हैं। (stall) · **pg069** सब कहते हैं, तुम बहुत समझदार हो — / किसी ने नहीं पूछा, ये समझ कितने में पड़ी। (stones) · **pg070** ‘तुम बदल गए हो’ — / ये तभी सुनने को मिला, जब ‘हाँ’ कहना छोड़ा। (pump) · **pg071** ‘कोई बात नहीं’ — / हर बार कहा, और हर बात याद रह गई। (night, pri 31). pg064 went out 12 Dec 06:07 IST (posting resumed). Stock = 5 two-liners (pg065, pg068–71) + pg057–59 fallbacks.
 Next: compare pg068–70 (early paint + quoted phrase) skip vs pg063–67. Target skip <48%, ≥6 shares/1k. If pg064/65 (old timing) skip more than pg068–70, move every item to hook_t 0.7.
 
 ## 2026-12-08 23:55 IST (writer run — first two-liner stock)
