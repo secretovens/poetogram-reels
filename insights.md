@@ -15,6 +15,22 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-12 (writer run — first two-liner data; 10–11 Dec lost)
+Followers: **3,701** (−5 vs 3,706 on 8 Dec). follower_count_1d: 8 Dec 2 · 9 Dec 2 · 10 Dec 2 · 11 Dec 0. Pace to 5,000 by 31 Dec: (5,000 − 3,701) / 20 days ≈ **65/day needed** vs ~2/day actual.
+⚠ 10–11 Dec: NO reels posted and no writer run — the posting task and this task both failed with "usage limit reached" (account-level). Last trial was pg066 on 9 Dec 17:15 IST. A silent feed for 2+ days is part of the follower dip.
+First two-liner wall trials (9 Dec, ~3 days old):
+- **pg066** ‘जैसी तुम्हारी मर्ज़ी’ (bench) **1,076 reach** · 50.3% skip · 4.9 s · **5 saves · 7 shares (6.5/1k)** — best since 4 Dec. WHY: line 2 quotes a phrase everyone has said or heard in a relationship; you know exactly whom to send it to.
+- **pg067** भीड़ छँट जाती है (night) 408 reach · 58.7% skip · 3.9 s · 1 save · 4 shares (**9.8/1k**, highest rate) — the truth is strong and sendable, but line 1 ("बुरे वक़्त की एक अच्छी बात है —") is long and soft at frame 0 → high skip.
+- **pg063** रास्ता उनकी तरफ़ (road, 8 AM slot) 153 reach · 53.5% · 4.0 s · 1 share — generic "लोग" observation, no person, no quoted phrase. Worst.
+Format compare (14 d): two-liner wall (3) 1,637 reach total, avg ~546 · skip ~52% · ~4.5 s of 9 s · **7.3 shares/1k · 4.3 saves/1k**. Cine (5) avg ~254 · 57% · 4.9 s · 0.8 sh/1k. Story/sketch trials 1–4 Dec ~1,500 · ~42% · ~5 s · 3–4 sh/1k. Owner reel 10 Dec 00:02 IST: 261 · 58.3% · 9.8 s · 1 sh. pg035 MAIN final 749 · 38.8% · 7.8 s · 1 sh. pg062 station board final 213 · 54.5% · 0 sh.
+Verdict: two-liners are right on SENDS (2× Cine reach, ~9× Cine share rate, beat the old stories on shares/1k). The weak point is still the first 3 s (skip ~52%).
+Changes applied today:
+1. Line 1 must contain either a QUOTED everyday phrase (‘तुम बदल गए हो’, ‘फिर मिलते हैं’) or a direct "तुम/सब कहते हैं" address — the pg066 pattern. No abstract "लोग…" openers.
+2. Paint starts earlier: hook_t 0.7 (line 2 begins at 1.0 s, full by ~2.0 s), line_gap 0.45.
+3. NEW scene **wall_stall** (shut tea stall: two glasses, one still full; one stool tipped over with a cobweb) for "people we drifted from".
+New (priority 28–30): **pg068** ज़्यादातर रिश्ते लड़कर ख़त्म नहीं होते — / ‘फिर मिलते हैं’ कहकर होते हैं। (stall) · **pg069** सब कहते हैं, तुम बहुत समझदार हो — / किसी ने नहीं पूछा, ये समझ कितने में पड़ी। (stones) · **pg070** ‘तुम बदल गए हो’ — / ये तभी सुनने को मिला, जब ‘हाँ’ कहना छोड़ा। (pump). Stock = 5 two-liners (pg064, pg065, pg068–70) + pg057–59 fallbacks.
+Next: compare pg068–70 (early paint + quoted phrase) skip vs pg063–67. Target skip <48%, ≥6 shares/1k. If pg064/65 (old timing) skip more than pg068–70, move every item to hook_t 0.7.
+
 ## 2026-12-08 23:55 IST (writer run — first two-liner stock)
 Followers: **3,706** (−4 vs 3,710 last night). follower_count_1d: 5 Dec 6 · 6 Dec 5 · 7 Dec 3 · 8 Dec 0 (partial). Pace to 5,000 by 31 Dec: (5,000 − 3,706) / 23 days ≈ **56/day needed** vs ~4/day actual (~14× short).
 Best today: **pg052 T cine fog 'तुम्हें माफ़ी नहीं चाहिए थी।'** 529 reach · **42.3% skip** · 5.2 s · 2 saves · 2 shares (3.8/1k) — best Cine ever. WHY: it names a hidden feeling of the viewer ("you only wanted your pain admitted") — a line you can send to one person.

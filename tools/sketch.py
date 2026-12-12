@@ -2165,6 +2165,33 @@ def sc_wall_scale(r):
 
 SCENES.update({"wall_scale": sc_wall_scale})
 
+def sc_wall_stall(r):
+    """फिर मिलते हैं (12 Dec): a shut tea-stall corner at the wall's foot — a kettle on a cold stove, two tea glasses
+    on a plank (one still full, never picked up), two stools: one standing, one tipped over with a cobweb."""
+    g = [wall_base(r)]; base = 1690
+    # plank shelf on two bricks
+    g.append(stroke(f"M110,{base-150} L390,{base-150} M110,{base-136} L390,{base-136}", 5))
+    for bx in (140, 360):
+        g.append(f'<rect x="{bx-22}" y="{base-136}" width="44" height="136" fill="url(#hatch2)" stroke="{INK}" stroke-width="3"/>')
+    # two glasses on the plank: left empty, right still full (tea line + faint steam gone cold)
+    g.append(glass(200, base - 152, 1.35)); g.append(glass(300, base - 152, 1.35))
+    g.append(stroke(f"M282,{base-182} L318,{base-182}", 2.5, INK, .8))
+    # kettle on a small stove at the plank's end
+    kx = 470
+    g.append(stroke(f"M{kx-40},{base} L{kx-40},{base-60} L{kx+40},{base-60} L{kx+40},{base} Z", 3.5, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M{kx-34},{base-60} Q{kx-38},{base-120} {kx},{base-122} Q{kx+38},{base-120} {kx+34},{base-60} Z", 3.5, INK, 1, PAPER))
+    g.append(stroke(f"M{kx+30},{base-86} q30,-6 40,-34", 5)); g.append(stroke(f"M{kx-22},{base-120} q22,-40 44,0", 3.5))
+    # stool standing (left) and stool tipped over (right of plank) with a cobweb
+    sx = 590
+    g.append(stroke(f"M{sx-44},{base-80} L{sx+44},{base-80} M{sx-36},{base-80} L{sx-46},{base} M{sx+36},{base-80} L{sx+46},{base} M{sx-40},{base-36} L{sx+40},{base-36}", 4.5))
+    tx = 720   # stool lying on its side: seat vertical, legs pointing right, a cobweb from seat to wall
+    g.append(stroke(f"M{tx-40},{base-92} L{tx-40},{base}", 6))
+    g.append(stroke(f"M{tx-40},{base-84} L{tx+42},{base-94} M{tx-40},{base-8} L{tx+42},{base-2} M{tx+4},{base-88} L{tx+4},{base-4}", 4.5))
+    g.append(stroke(f"M{tx-40},{base-92} L{tx-70},{base-150} M{tx-40},{base-60} L{tx-90},{base-120} M{tx-58},{base-118} Q{tx-66},{base-96} {tx-52},{base-80} M{tx-66},{base-136} Q{tx-80},{base-120} {tx-74},{base-102}", 1.3, INK, .55))
+    g.append(painter()); return "".join(g)
+
+SCENES.update({"wall_stall": sc_wall_stall})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
