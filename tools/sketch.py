@@ -2192,6 +2192,39 @@ def sc_wall_stall(r):
 
 SCENES.update({"wall_stall": sc_wall_stall})
 
+def sc_wall_ledger(r):
+    """गिनाना (13 Dec): a shopkeeper's ledger (bahi-khata) left open on a low stool by the wall — every line a tally of
+    favours done; a pen hangs on a string; beside it a gift box, its ribbon still tied, never opened."""
+    g = [wall_base(r)]; base = 1690
+    # low stool
+    sx0, sx1, st = 130, 470, base - 110
+    g.append(stroke(f"M{sx0},{st} L{sx1},{st} M{sx0},{st+14} L{sx1},{st+14} M{sx0+24},{st+14} L{sx0+14},{base} M{sx1-24},{st+14} L{sx1-14},{base} M{sx0+20},{base-40} L{sx1-20},{base-40}", 5))
+    # open ledger, two pages fanned, ruled lines + tally marks
+    lx, ly = 150, st - 6
+    g.append(stroke(f"M{lx},{ly} L{lx+150},{ly-18} L{lx+150},{ly-140} L{lx},{ly-122} Z", 3.5, INK, 1, PAPER))
+    g.append(stroke(f"M{lx+150},{ly-18} L{lx+300},{ly} L{lx+300},{ly-122} L{lx+150},{ly-140} Z", 3.5, INK, 1, PAPER))
+    g.append(stroke(f"M{lx},{ly+4} L{lx+150},{ly-12} L{lx+300},{ly+4}", 3, INK, .8, "none"))
+    for k in range(5):
+        y0 = ly - 104 + k*20
+        g.append(stroke(f"M{lx+14},{y0+k*0} L{lx+136},{y0-15}", 1.3, INK, .5))
+        g.append(stroke(f"M{lx+164},{y0-15} L{lx+286},{y0}", 1.3, INK, .5))
+        for t in range(3 + (k % 3)):
+            xx = lx + 176 + t*14
+            g.append(stroke(f"M{xx},{y0-12+ (xx-lx-164)*0.12:.0f} l2,-14", 1.8, INK, .8))
+        g.append(stroke(f"M{lx+22},{y0-3} l{40+r.randint(0,40)},-5", 1.8, INK, .7))
+    # pen on a string from the stool edge
+    g.append(stroke(f"M{sx1-10},{st+6} Q{sx1+10},{st+70} {sx1-6},{st+92}", 1.4, INK, .7))
+    g.append(stroke(f"M{sx1-20},{st+86} L{sx1+12},{st+130}", 5))
+    # unopened gift box on the ground
+    gx = 620
+    g.append(stroke(f"M{gx-60},{base} L{gx-60},{base-90} L{gx+60},{base-90} L{gx+60},{base} Z", 3.5, INK, 1, PAPER))
+    g.append(stroke(f"M{gx-66},{base-90} L{gx+66},{base-90} L{gx+66},{base-112} L{gx-66},{base-112} Z", 3.5, INK, 1, "url(#hatch2)"))
+    g.append(stroke(f"M{gx},{base} L{gx},{base-112} M{gx},{base-112} q-34,-36 -40,-6 q10,14 40,6 q34,-36 40,-6 q-10,14 -40,6", 3))
+    g.append(stroke(f"M{gx-30},{base-120} l-14,-10 M{gx+52},{base-128} l16,-8", 1.3, INK, .45))   # dust
+    g.append(painter()); return "".join(g)
+
+SCENES.update({"wall_ledger": sc_wall_ledger})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature

@@ -15,6 +15,23 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-12 23:50 IST (writer run — same-day check of 12 Dec trials)
+Followers: **3,703** (+2 since this morning's 3,701; follower_count_1d 10 Dec 2 · 11 Dec 3). Pace: (5,000 − 3,703) / 19 days ≈ **68/day needed** vs ~2–3/day actual. 5k by 31 Dec is out of reach at this rate; the honest goal now is to find the one format that gets shared and double down on it.
+12 Dec trials (all <18 h old — early read):
+- pg064 सच सबको पसंद है (06:07) 252 reach · **46.9% skip** · 4.5 s · 0 saves · 0 shares
+- pg065 काम/नीयत (08:15) 269 reach · 54.0% · 3.9 s · 1 save · 0 shares
+- pg068 ‘फिर मिलते हैं’ (13:17, first early-paint item) 196 reach · 49.2% · 3.9 s · 1 save · 0 shares
+- Owner reel 21:56 IST: 152 reach · 43.4% · 11.5 s watch.
+Still best overall: pg066 ‘जैसी तुम्हारी मर्ज़ी’ 1,078 reach · 7 shares · 5 saves. Reach on 12 Dec is ~¼ of 9 Dec — the feed was silent 10–11 Dec and distribution is rebuilding; don't judge the writing on this yet.
+Early-paint (hook_t 0.7) vs old timing: 49% vs 47–54% — no clear difference yet.
+WHY watch time is weak: avg ~3.9 s on 9 s reels = people read both lines and leave; the end card (≈3 s) adds nothing for them.
+Changes applied today:
+1. New items run **8 s** (hold 4.4 → end card at 5.4 s) so the same ~4 s watch is a higher completion %; loop comes sooner.
+2. Keep the pg066 pattern strictly: line 1 = a quoted phrase one person says to another; line 2 exposes who says it / why.
+3. NEW scene **wall_ledger** (open bahi-khata full of tally marks on a stool, an unopened gift box) for counting favours.
+New: **pg074** ‘सब ठीक हो जाएगा’ — / कहने वाले चले गए, ठीक ख़ुद ही होना पड़ा। (stones, pri 29 — posts first) · **pg072** ‘तुम बहुत सोचते हो’ — / कहा उन्होंने, जिनकी वजह से सोचना पड़ा। (night, pri 32) · **pg073** ‘तुम्हारे लिए इतना किया’ — / जो सच में करते हैं, वो गिनाते नहीं। (ledger, pri 33). Stock = 6 two-liners (pg069–74) + fallbacks.
+Next: tomorrow compare 8 s items vs 9 s on skip/watch; check if pg064–68 shares pick up after 48 h.
+
 ## 2026-12-12 (writer run — first two-liner data; 10–11 Dec lost)
 Followers: **3,701** (−5 vs 3,706 on 8 Dec). follower_count_1d: 8 Dec 2 · 9 Dec 2 · 10 Dec 2 · 11 Dec 0. Pace to 5,000 by 31 Dec: (5,000 − 3,701) / 20 days ≈ **65/day needed** vs ~2/day actual.
 ⚠ 10–11 Dec: NO reels posted and no writer run — the posting task and this task both failed with "usage limit reached" (account-level). Last trial was pg066 on 9 Dec 17:15 IST. A silent feed for 2+ days is part of the follower dip.
