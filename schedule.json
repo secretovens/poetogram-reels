@@ -1798,12 +1798,13 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg070.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg070.jpg",
       "caption": "‘तुम बदल गए हो’ —\nये तभी सुनने को मिला, जब ‘हाँ’ कहना छोड़ा।\n\nजब तक हर बात मान ली, तुम ‘बहुत अच्छे’ थे।\nपहली ‘ना’ पर ही पता चला, लोग तुम्हें नहीं, तुम्हारी ‘हाँ’ को पसंद करते थे।\n\nसेव कर लो, या उसे भेजो जिसने अब ‘ना’ कहना सीख लिया है।\n\nदीवार पे लिखा · its_poetogram (@its_poetogram)\n\n#its_poetogram #hindiquotes #selfrespect #rishte #sach",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "17926196397523619",
+      "trial_posted_at": "2026-12-13T17:15:45+05:30",
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "graduation": "SS_PERFORMANCE"
     },
     {
       "id": "pg071",
@@ -2004,5 +2005,5 @@
       "posted": "retired"
     }
   ],
-  "last_stock_alert": "2026-12-07"
+  "last_stock_alert": "2026-12-13"
 }
