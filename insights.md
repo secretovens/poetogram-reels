@@ -15,6 +15,20 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-13 23:50 IST (writer run — Sunday weekly review)
+Followers: **3,703** (flat vs 12 Dec; week 7–12 Dec +15 new, net −3 vs 3,706 on 8 Dec). Pace: (5,000 − 3,703) / 18 days ≈ **72/day needed** vs ~2–3/day actual — 5k by 31 Dec will not happen at this rate; goal stays: find the line that gets SENT.
+13 Dec trials (<16 h, early): **pg074** ‘सब ठीक हो जाएगा’ (8 s, 13:16) 341 reach · 50.3% skip · 4.2 s · 2 saves · 1 share — best today · pg069 समझदार (08:15) 263 · 53.8% · 3.9 s · 1 save · 0 sh · **pg070** ‘तुम बदल गए हो’ (17:15) 169 · **60.8% skip** · 0/0 — worst.
+12 Dec items at ~40 h: pg064 256 · pg065 277 · pg068 206 — still **0 shares** each.
+Week format compare: two-liner wall (9) 3,151 reach, avg 350 · skip ~53% · ~4.1 s · **4.1 shares/1k · 3.8 saves/1k**. Cine (4, 7–8 Dec) avg ~314 · ~53% · 2.4 sh/1k. Owner reels 236–271 reach, 9–12 s watch. Early-Dec story reels (1–4 Dec) still the reach high-water mark (~1,500 avg, ~42% skip) — that was with higher volume, now ruled out.
+WHY (the clearest pattern this week): **11 of 13 two-liner shares came from the 2 lines about the OTHER person's behaviour** (pg066 ‘जैसी तुम्हारी मर्ज़ी’ 7, pg067 भीड़ छँट जाती है 4). The six "I endured / I healed alone / my maturity cost me" lines (pg064/65/68/69/70/74) got 1 share in 1,512 reach — viewers save or nod, but there is nobody to send them TO. Self-pity reads as relatable, not sendable.
+8 s vs 9 s: pg074 4.2 s of 8 s (~53% completion) vs ~45% on 9 s items, same skip → keep 8 s.
+Changes applied from today:
+1. Every new pair is a phrase SOMEONE ELSE says (non-apology, false independence, "this is just how I am") + line 2 exposes what it really means → the viewer instantly knows whom to send it to. No more self-sacrifice/self-healing lines for now.
+2. Line 1 must be a phrase the viewer has HEARD said to them (pg070 ‘तुम बदल गए हो’ failed: too soft and overused at frame 0).
+3. NEW scene **wall_flowers** (bouquet lying on its side, note tucked in, empty cracked pot) for apologies / late gestures.
+New (pri 34–36): **pg075** ‘अगर बुरा लगा हो, तो माफ़ करना’ — / ‘अगर’ लगाकर माफ़ी नहीं, सफ़ाई दी जाती है। (flowers) · **pg076** ‘मुझे किसी की ज़रूरत नहीं’ — / ये अक्सर वही कहते हैं, जिन्हें सबसे ज़्यादा थी। (night) · **pg077** ‘मैं तो ऐसा ही हूँ’ — / ये परिचय नहीं, बदलने से इनकार है। (stones). Two-liner stock = pg071–73 + pg075–77 (6).
+Next: if pg075–77 beat the self-lines on shares/1k, make "other person's phrase" the only template; test one Kabir/Gita-idea pair this week.
+
 ## 2026-12-12 23:50 IST (writer run — same-day check of 12 Dec trials)
 Followers: **3,703** (+2 since this morning's 3,701; follower_count_1d 10 Dec 2 · 11 Dec 3). Pace: (5,000 − 3,703) / 19 days ≈ **68/day needed** vs ~2–3/day actual. 5k by 31 Dec is out of reach at this rate; the honest goal now is to find the one format that gets shared and double down on it.
 12 Dec trials (all <18 h old — early read):

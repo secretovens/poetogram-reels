@@ -65,3 +65,4 @@ Reels sit at 1,000–1,800 views; the job now is outliers that get sent, saved a
 - still.py: wall items with empty beats use build_story with TWO_CSS (line 1 at 104 px, top 400; smaller end card). Line 2 fully painted by ~2.3 s; end card at 6.0 s.
 - New scene wall_scale (balance: stone vs feather). Keep painted text clear of props: shrink the wall box height (e.g. 290) when props are tall.
 - 13 Dec: new scene wall_ledger (open ledger of tallies + unopened gift). New two-liners run dur 8, hold 4.4.
+- 14 Dec: new scene wall_flowers (wrapped bouquet lying on its side, drooping heads, tucked note, empty cracked pot). Over-the-shoulder lamp in wall_night: keep the wall box at [200,1075,560,300].

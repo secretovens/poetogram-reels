@@ -2225,6 +2225,41 @@ def sc_wall_ledger(r):
 
 SCENES.update({"wall_ledger": sc_wall_ledger})
 
+def sc_wall_flowers(r):
+    """अगर वाली माफ़ी (14 Dec): at the wall's foot a paper-wrapped bunch of flowers lies on its side, heads drooping,
+    a few petals fallen; a folded note tucked in the wrapping; one flower pot beside it, empty, with a cracked rim."""
+    g = [wall_base(r)]; base = 1690
+    # wrapped bouquet lying on the ground, cone of paper pointing left, flower heads to the right
+    cx0, cy = 150, base - 40
+    g.append(stroke(f"M{cx0},{cy+6} L{cx0+230},{cy-56} L{cx0+250},{cy+30} Z", 3.5, INK, 1, PAPER))
+    g.append(stroke(f"M{cx0+40},{cy-2} L{cx0+236},{cy-30} M{cx0+70},{cy+10} L{cx0+240},{cy+4}", 1.4, INK, .5))
+    # stems + drooping heads
+    for k, (dx, dy) in enumerate([(300, -84), (334, -52), (326, -20), (296, 2)]):
+        hx, hy = cx0 + dx, cy + dy
+        g.append(stroke(f"M{cx0+236},{cy-14+k*10} Q{hx-30},{hy-20} {hx},{hy}", 2.5))
+        for a in range(5):
+            import math
+            ang = a * 72 + k * 20
+            px, py = hx + 16*math.cos(math.radians(ang)), hy + 16*math.sin(math.radians(ang)) + 6
+            g.append(f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="11" ry="7" transform="rotate({ang} {px:.0f} {py:.0f})" fill="{PAPER}" stroke="{INK}" stroke-width="2.4"/>')
+        g.append(f'<circle cx="{hx}" cy="{hy+6}" r="6" fill="url(#hatch)" stroke="{INK}" stroke-width="2"/>')
+    # fallen petals on the ground
+    for k in range(6):
+        px, py = cx0 + 360 + r.uniform(0, 140), base - r.uniform(4, 12)
+        g.append(f'<ellipse cx="{px:.0f}" cy="{py:.0f}" rx="9" ry="4" fill="{PAPER}" stroke="{INK}" stroke-width="1.8"/>')
+    # folded note tucked in the wrapping, with an unreadable scribble
+    nx, ny = cx0 + 110, cy - 64
+    g.append(stroke(f"M{nx},{ny} l70,-12 l8,40 l-70,12 Z", 2.5, INK, 1, PAPER))
+    g.append(stroke(f"M{nx+10},{ny+10} q12,-8 22,-2 t24,-6", 1.4, INK, .6))
+    # empty pot with a cracked rim
+    px = 690
+    g.append(stroke(f"M{px-50},{base-110} L{px+50},{base-110} L{px+36},{base} L{px-36},{base} Z", 3.5, INK, 1, "url(#hatch2)"))
+    g.append(stroke(f"M{px-56},{base-110} L{px+56},{base-110} L{px+56},{base-128} L{px-56},{base-128} Z", 3.5, INK, 1, PAPER))
+    g.append(stroke(f"M{px+10},{base-128} l-8,22 l12,16 l-6,20", 1.8, INK, .8))
+    g.append(painter()); return "".join(g)
+
+SCENES.update({"wall_flowers": sc_wall_flowers})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
