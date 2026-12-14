@@ -15,6 +15,16 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-14 23:55 IST (writer run)
+Followers: **3,702** (−1 vs 13 Dec; new follows 12 Dec 3 · 13 Dec 1 · 14 Dec 0 so far). Pace: (5,000 − 3,702) / 17 days ≈ **76/day needed** vs ~2/day actual.
+14 Dec trials (<16 h): **pg071** ‘कोई बात नहीं’ (08:16) **1,179 reach** · 55% skip · 4.1 s · 2 saves · **0 shares** — biggest reach since pg066 · pg073 ‘तुम्हारे लिए इतना किया’ (17:16) 136 · 52% · 5.7 s · 0/0 · **pg072** ‘तुम बहुत सोचते हो’ (13:16) 103 · **74% skip** · 3.0 s · 0/0 — worst of the run.
+Older: pg074 384 reach · 1 sh · 1 save; pg070 261 · 0 sh. Still best two-liner: pg066 1,079 · 7 sh · 5 saves.
+Two-liners (9–14 Dec, 15 posts) total ≈ 5,500 reach · 14 shares (≈2.5/1k) · ~16 saves · skip ~54% · watch ~4.1 s. Owner reels ~250 reach with 9–12 s watch.
+WHY: pg071 shows a phrase the VIEWER says himself every day (‘कोई बात नहीं’) wins frame-0 reach — but its line 2 was about my own hurt, so 0 shares. pg066/67 show that shares come when line 2 is a TEST that exposes someone else. pg072 failed because ‘तुम बहुत सोचते हो’ is mild and the 13:16 slot is weak (pg068 also low there).
+Change from today: line 1 = an everyday phrase almost everyone has heard/said (reach), line 2 = a short verdict/test about the person who says it (share). Line 2 ≤7 words where possible.
+New (pri 37–39): **pg078** ‘मज़ाक था, यार’ — / मज़ाक तब होता है, जब दोनों हँसें। (stall) · **pg079** ‘वक़्त ही नहीं मिला’ — / मिला था, बस किसी और को दे दिया। (calendar) · **pg080** ‘मैंने तो पहले ही कहा था’ — / गिरते को हाथ चाहिए था, फ़ैसला नहीं। (road). Stock = pg075–80 (6). No new scene today (wall_flowers 13 Dec); new scene due 15 Dec.
+Next: compare pg075–77 (other-person phrase) vs 14 Dec self-lines on shares/1k; if pg078–80 lift shares, lock this template.
+
 ## 2026-12-13 23:50 IST (writer run — Sunday weekly review)
 Followers: **3,703** (flat vs 12 Dec; week 7–12 Dec +15 new, net −3 vs 3,706 on 8 Dec). Pace: (5,000 − 3,703) / 18 days ≈ **72/day needed** vs ~2–3/day actual — 5k by 31 Dec will not happen at this rate; goal stays: find the line that gets SENT.
 13 Dec trials (<16 h, early): **pg074** ‘सब ठीक हो जाएगा’ (8 s, 13:16) 341 reach · 50.3% skip · 4.2 s · 2 saves · 1 share — best today · pg069 समझदार (08:15) 263 · 53.8% · 3.9 s · 1 save · 0 sh · **pg070** ‘तुम बदल गए हो’ (17:15) 169 · **60.8% skip** · 0/0 — worst.
