@@ -15,6 +15,17 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-15 23:55 IST (writer run)
+Followers: **3,703** (+1 vs 14 Dec; new follows 14 Dec **9** — best day since 1 Dec, the day pg071 hit 1,189 reach · 13 Dec 1). Pace: (5,000 − 3,703) / 16 days ≈ **81/day needed** vs ~3/day actual.
+**pg075 ‘अगर बुरा लगा हो, तो माफ़ करना’ (08:15) = best two-liner ever at <16 h: 1,512 reach · 2,327 views · 30.3% skip (lowest of any reel this month) · 7.2 s avg watch on an 8 s reel (≈ rewatch) · 12 saves · 5 shares** (7.9 saves/1k, 3.3 shares/1k).
+Others today (young, 6–10 h): pg076 ‘मुझे किसी की ज़रूरत नहीं’ (13:16) 102 · 63% skip · 3.5 s · 0/0 · pg077 ‘मैं तो ऐसा ही हूँ’ (17:15) 103 · 62% · 3.9 s · 1 save · 0 sh.
+Matured: pg071 1,189 · 2 saves · **0 shares** · pg073 152 · pg072 125 · 75% skip (worst). pg066 still best on shares (7).
+Two-liners 9–15 Dec (15 posts): ≈ 6,430 reach · 18 shares (2.8/1k) · 26 saves (4.0/1k). Owner reels 267–284 reach, 9–13 s watch. Cine (7–8 Dec) avg ~314, 53% skip.
+WHY pg075 won: (1) line 1 is a sentence almost everyone has RECEIVED (fake apology) → stop at frame 0; (2) line 2 dissects ONE WORD of line 1 (‘अगर’) — the viewer re-reads line 1 with new eyes, which is why watch ≈ full length and skip fell to 30%; (3) it names a behaviour of someone else → saves + sends. pg076/77 were generalisations ABOUT a type of person ("ये अक्सर वही कहते हैं…", "ये परिचय नहीं…") — verdicts without a twist → 62–63% skip.
+Change from today: template = everyday phrase said TO you + line 2 that turns ONE word or ONE assumption of that phrase (‘हर बात’ → ‘हर बार’; ‘याद नहीं रहा’ → ‘याद रखनी नहीं पड़तीं’). Line 2 ≤8 words. Avoid "ये अक्सर वही…" style verdicts unless there is a word-turn.
+New (pri 40–42): **pg081** ‘तुम्हें हर बात का बुरा लगता है’ — / हर बात का नहीं, हर बार उसी बात का। (NEW scene **wall_drip**: tap dripping on a stone worn hollow at one spot) · **pg082** ‘हम तो दोस्त हैं ना’ — / ये अक्सर तभी याद आता है, जब कुछ चाहिए हो। (pump — echoes owner's benchmark ‘ज़रूरत पर’) · **pg083** ‘अरे, याद ही नहीं रहा’ — / ज़रूरी चीज़ें याद रखनी नहीं पड़तीं। (flowers). Stock = pg078–83 (6).
+Next: watch whether word-turn pairs (pg078 ‘मज़ाक’, pg081, pg083) repeat pg075's low skip; reserve idea: ‘अपना समझकर कह दिया’ — / अपना समझा था, तभी इतना चुभा।
+
 ## 2026-12-14 23:55 IST (writer run)
 Followers: **3,702** (−1 vs 13 Dec; new follows 12 Dec 3 · 13 Dec 1 · 14 Dec 0 so far). Pace: (5,000 − 3,702) / 17 days ≈ **76/day needed** vs ~2/day actual.
 14 Dec trials (<16 h): **pg071** ‘कोई बात नहीं’ (08:16) **1,179 reach** · 55% skip · 4.1 s · 2 saves · **0 shares** — biggest reach since pg066 · pg073 ‘तुम्हारे लिए इतना किया’ (17:16) 136 · 52% · 5.7 s · 0/0 · **pg072** ‘तुम बहुत सोचते हो’ (13:16) 103 · **74% skip** · 3.0 s · 0/0 — worst of the run.

@@ -2260,6 +2260,35 @@ def sc_wall_flowers(r):
 
 SCENES.update({"wall_flowers": sc_wall_flowers})
 
+def sc_wall_drip(r):
+    """हर बार वही बात (15 Dec): an old tap sticks out of the wall at the left and drips; under it a flat stone has a
+    hollow worn into it at exactly one spot — not by force, by the same drop again and again."""
+    g = [wall_base(r)]; base = 1690
+    # pipe along the wall + tap
+    tx, ty = 230, 1470
+    g.append(stroke(f"M70,{ty-20} L{tx-30},{ty-20} M70,{ty+4} L{tx-30},{ty+4}", 4))
+    g.append(stroke(f"M{tx-30},{ty-30} L{tx-10},{ty-30} L{tx-10},{ty+14} L{tx-30},{ty+14} Z", 3, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M{tx-10},{ty-16} L{tx+40},{ty-16} Q{tx+64},{ty-16} {tx+64},{ty+10} L{tx+64},{ty+28} L{tx+44},{ty+28} L{tx+44},{ty+10} Q{tx+44},{ty+2} {tx+36},{ty+2} L{tx-10},{ty+2} Z", 3.5, INK, 1, PAPER))
+    g.append(stroke(f"M{tx+12},{ty-16} L{tx+12},{ty-44} M{tx-6},{ty-44} L{tx+30},{ty-44}", 5))
+    # falling drops
+    dxx = tx + 54
+    for k, yy in enumerate([ty + 60, ty + 120, ty + 170]):
+        sz = 9 - k
+        g.append(stroke(f"M{dxx},{yy-sz*2} Q{dxx+sz},{yy} {dxx},{yy+sz*0.6:.0f} Q{dxx-sz},{yy} {dxx},{yy-sz*2} Z", 2.4, INK, 1, PAPER))
+    # flat stone with a worn hollow exactly under the tap, ripple rings
+    sx0, sx1, st = dxx - 150, dxx + 150, base - 46
+    g.append(stroke(f"M{sx0},{base} Q{sx0-10},{st} {sx0+30},{st-4} L{dxx-40},{st-6} Q{dxx},{st+22} {dxx+40},{st-6} L{sx1-30},{st-4} Q{sx1+10},{st} {sx1},{base} Z", 3.5, INK, 1, "url(#hatch2)"))
+    g.append(f'<ellipse cx="{dxx}" cy="{st+2}" rx="34" ry="9" fill="{PAPER}" stroke="{INK}" stroke-width="2.6"/>')
+    g.append(f'<ellipse cx="{dxx}" cy="{st+2}" rx="18" ry="4" fill="none" stroke="{INK}" stroke-width="1.6" opacity=".6"/>')
+    for k in range(5):
+        x0 = sx0 + 30 + k * 50
+        if abs(x0 - dxx) > 50: g.append(stroke(f"M{x0},{st+12} l18,-3", 1.4, INK, .45))
+    # a few wet marks on the wall under the tap
+    g.append(stroke(f"M{tx+50},{ty+34} q6,30 -2,60 M{tx+70},{ty+34} q4,20 0,40", 1.4, INK, .35))
+    g.append(painter()); return "".join(g)
+
+SCENES.update({"wall_drip": sc_wall_drip})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
