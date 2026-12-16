@@ -1942,12 +1942,13 @@
       "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/reels/pg078.mp4",
       "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/main/covers/pg078.jpg",
       "caption": "‘मज़ाक था, यार’ —\nमज़ाक तब होता है, जब दोनों हँसें।\n\nजिस बात पर एक हँसे और दूसरा चुप हो जाए, वो मज़ाक नहीं — मज़ाक की आड़ में कही गई बात है।\n\nउसे भेजो जिसका हर ताना ‘मज़ाक’ होता है।\n\n— @its_poetogram\n\n#its_poetogram #hindiquotes #rishte #dosti #sach",
-      "trial_posted": false,
-      "trial_media_id": null,
-      "trial_posted_at": null,
+      "trial_posted": true,
+      "trial_media_id": "18008148516008602",
+      "trial_posted_at": "2026-12-16T08:17:10+05:30",
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "graduation": "SS_PERFORMANCE"
     },
     {
       "id": "pg079",
