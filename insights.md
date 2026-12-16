@@ -15,6 +15,15 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-16 23:55 IST (writer run)
+Followers: **3,699** (−4 vs 15 Dec; new follows 15 Dec 2 · 16 Dec 0 so far). Pace: (5,000 − 3,699) / 15 days ≈ **87/day needed** vs ~2–3/day actual — 5k is out of reach; goal now = best possible reel quality + share rate.
+16 Dec (<12 h): **pg080** ‘मैंने तो पहले ही कहा था’ (17:15 trial) **788 reach** · 1,038 views · **39% skip** · 4.8 s · 1 save · 1 share · **pg081** ‘हर बात का बुरा लगता है’ (posted as MAIN 18:38) 621 reach in ~5 h · 45% skip · 5.3 s · 2 saves · 1 share · pg079 ‘वक़्त ही नहीं मिला’ (13:16) 174 · 59% · 0 sh · pg078 ‘मज़ाक था, यार’ (08:17) 132 · 54% · 2 saves · 0 sh.
+Matured: pg075 1,524 reach · 30% skip · 7.2 s · 12 saves · 5 sh (still the benchmark) · pg071 1,191 · 0 sh · pg076/77 103 each (62–63% skip).
+Two-liners 9–16 Dec (19 posts) ≈ 8,150 reach · 21 shares (2.6/1k) · 32 saves (3.9/1k). Owner reels (8–12 Dec) 270–290 reach with 9–13 s watch. Early Dec stories/wall-story (3–4 Dec) 1,100–4,100 reach, 30–45% skip — still the reach high-water mark, but owner retired that format.
+WHY: pg080 and pg081 both start with a sentence the viewer has been TOLD in a fight (blame phrase) → lowest skips of the day (39/45%). pg078 ‘मज़ाक’ had a word-turn but the 08:15 slot has now been weak 4 days in a row except pg075 — slot matters less than line 1 though. pg079 ‘वक़्त’ line 2 was guessable (common idea) → 59% skip. A line 2 the viewer can PREDICT kills watch time; a line 2 that turns a word they didn't expect (pg075 ‘अगर’, pg081 ‘हर बात → हर बार’) holds.
+Change from today: line 1 = phrase said to you in an argument/excuse; line 2 must be UNPREDICTABLE — reuse a word from line 1 and bend it (छोड़ो → छूट, मना → हाँ, भले → भला/सबके सामने). Avoid ideas already common online (time/priority, fake friends).
+New (pri 43–45): **pg084** ‘चलो, छोड़ो ये बातें’ — / बातें छोड़ते-छोड़ते, लोग छूट जाते हैं। (bench) · **pg085** ‘मैंने कब मना किया था?’ — / हाँ भी तो कभी नहीं कहा। (road) · **pg086** ‘तुम्हारे भले के लिए ही कहा था’ — / भला चाहने वाले, सबके सामने नहीं कहते। (stall). Stock = pg082–86 (5). New wall scene due 17 Dec.
+
 ## 2026-12-15 23:55 IST (writer run)
 Followers: **3,703** (+1 vs 14 Dec; new follows 14 Dec **9** — best day since 1 Dec, the day pg071 hit 1,189 reach · 13 Dec 1). Pace: (5,000 − 3,703) / 16 days ≈ **81/day needed** vs ~3/day actual.
 **pg075 ‘अगर बुरा लगा हो, तो माफ़ करना’ (08:15) = best two-liner ever at <16 h: 1,512 reach · 2,327 views · 30.3% skip (lowest of any reel this month) · 7.2 s avg watch on an 8 s reel (≈ rewatch) · 12 saves · 5 shares** (7.9 saves/1k, 3.3 shares/1k).
