@@ -1999,9 +1999,11 @@
       "trial_posted": false,
       "trial_media_id": null,
       "trial_posted_at": null,
-      "posted": false,
-      "media_id": null,
-      "posted_at": null
+      "posted": true,
+      "media_id": "18120968776833078",
+      "posted_at": "2026-12-16T18:38:37+05:30",
+      "post_type": "main",
+      "note_main": "owner approved main-reel posting live, 16 Dec"
     },
     {
       "id": "pg082",
