@@ -67,3 +67,4 @@ Reels sit at 1,000–1,800 views; the job now is outliers that get sent, saved a
 - 13 Dec: new scene wall_ledger (open ledger of tallies + unopened gift). New two-liners run dur 8, hold 4.4.
 - 14 Dec: new scene wall_flowers (wrapped bouquet lying on its side, drooping heads, tucked note, empty cracked pot). Over-the-shoulder lamp in wall_night: keep the wall box at [200,1075,560,300].
 - 15 Dec: new scene wall_drip (old tap dripping onto a flat stone with a hollow worn at one spot — the same hurt again and again). Wall box [150,1075,660,290].
+- 17 Dec: new scene wall_shoes (worn chappals on a stone step, one strap snapped and tied with thread — walking in someone else's place). Wall box [150,1075,600,300]. pg088 on wall_scale: box [215,1080,610,290] keeps long lines off the top-left brick patch.

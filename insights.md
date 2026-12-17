@@ -15,6 +15,15 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-17 23:55 IST (writer run)
+Followers: **3,698** (−1 vs 16 Dec; new follows 16 Dec 3 · 17 Dec 0 so far). Pace: (5,000 − 3,698) / 14 days ≈ **93/day needed** vs ~2–3/day actual — 5k not reachable; goal stays = quality + share rate.
+17 Dec (young): **pg082** ‘हम तो दोस्त हैं ना’ (08:16, ~15 h) 138 reach · 55% skip · 4.1 s · 0/0 · **pg083** ‘अरे, याद ही नहीं रहा’ (13:16, ~10 h) 162 · 49% · 4.8 s · 0/0 · **pg084** ‘चलो, छोड़ो ये बातें’ (17:16, ~6 h) 118 · **68% skip** · 2.7 s · 0/0.
+Matured: **pg080** ‘मैंने तो पहले ही कहा था’ grew 788 → **1,027** reach · 41% skip · 2 saves · 1 share · pg081 ‘हर बात का बुरा लगता है’ (main) 683 · 46% · 3 saves · pg075 still the benchmark (1,524 · 30% · 12 saves · 5 sh).
+Two-liners 9–17 Dec (22 trials/posts): 8,955 reach · 20 shares (2.2/1k) · 34 saves (3.8/1k). Owner reels (9 & 12 Dec) 275–290 reach, 9–13 s watch.
+WHY: the three winners (pg071 1,191 · pg075 1,524 · pg080 1,027) all quote a sentence said in a HIGH-STAKES moment — an apology, a failure, a hurt you swallowed. Today's three were LOW-STAKES everyday lines (a friend wanting something, forgetting, ‘let it go’) and their line 2 was an idea people have already seen (fake friends / ‘important things aren't forgotten’) → 49–68% skip, zero shares. pg084's soft opener ‘चलो, छोड़ो…’ gave no tension at frame 0 → worst skip of the week.
+Change from today: line 1 = a sentence that STINGS when you hear it (blame, judgement, disappointment, ‘honest’ cruelty, unasked advice); line 2 turns a word of it AND hands the viewer the reply they never managed to say. Skip anything that resembles a common online quote.
+New (pri 46–48): **pg087** ‘मैं तो मुँह पर बोलता हूँ’ — / अजीब है, मुँह पर कभी तारीफ़ नहीं आती। (stones) · **pg088** ‘तुमसे ये उम्मीद नहीं थी’ — / उम्मीद तुमने बाँधी थी, टूटी तो क़सूर मेरा? (scale) · **pg089** ‘मैं तुम्हारी जगह होता, तो…’ — / उस जगह पर, ‘तो’ के आगे कुछ नहीं सूझता। (NEW scene **wall_shoes**: worn chappals on a step, one strap tied with thread). Stock = pg085–89 (5). Next new wall scene due 19 Dec.
+
 ## 2026-12-16 23:55 IST (writer run)
 Followers: **3,699** (−4 vs 15 Dec; new follows 15 Dec 2 · 16 Dec 0 so far). Pace: (5,000 − 3,699) / 15 days ≈ **87/day needed** vs ~2–3/day actual — 5k is out of reach; goal now = best possible reel quality + share rate.
 16 Dec (<12 h): **pg080** ‘मैंने तो पहले ही कहा था’ (17:15 trial) **788 reach** · 1,038 views · **39% skip** · 4.8 s · 1 save · 1 share · **pg081** ‘हर बात का बुरा लगता है’ (posted as MAIN 18:38) 621 reach in ~5 h · 45% skip · 5.3 s · 2 saves · 1 share · pg079 ‘वक़्त ही नहीं मिला’ (13:16) 174 · 59% · 0 sh · pg078 ‘मज़ाक था, यार’ (08:17) 132 · 54% · 2 saves · 0 sh.

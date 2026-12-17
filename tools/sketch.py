@@ -2289,6 +2289,41 @@ def sc_wall_drip(r):
 
 SCENES.update({"wall_drip": sc_wall_drip})
 
+
+def sc_wall_shoes(r):
+    """उस जगह पर (17 Dec): a pair of worn-out chappals left on a stone step at the foot of the wall — soles worn thin
+    at the heel, one strap snapped and tied back with thread. Everyone advises about a road; few have walked it in these."""
+    g = [wall_base(r)]; base = 1690
+    def chappal(x, y, s=1.0, broken=False):
+        # side view: thin sole, thicker at the toe, worn almost flat at the heel; strap arch over the front half
+        L = 190*s
+        sole = (f"M{x:.0f},{y:.0f} L{x+L-20*s:.0f},{y:.0f} Q{x+L+6*s:.0f},{y-2:.0f} {x+L:.0f},{y-18*s:.0f} "
+                f"Q{x+L-30*s:.0f},{y-20*s:.0f} {x+L*0.45:.0f},{y-14*s:.0f} L{x+10*s:.0f},{y-6*s:.0f} Q{x-4*s:.0f},{y-5*s:.0f} {x:.0f},{y:.0f} Z")
+        out = [stroke(sole, 3.2, INK, 1, "url(#hatch2)")]
+        tx = x + L - 46*s; ty = y - 18*s; mx = x + L*0.42
+        if not broken:
+            out.append(stroke(f"M{tx:.0f},{ty:.0f} Q{tx-30*s:.0f},{ty-62*s:.0f} {mx:.0f},{y-14*s:.0f}", 6))
+        else:
+            out.append(stroke(f"M{tx:.0f},{ty:.0f} Q{tx-6*s:.0f},{ty-40*s:.0f} {tx-26*s:.0f},{ty-52*s:.0f}", 6))
+            out.append(stroke(f"M{tx-40*s:.0f},{ty-50*s:.0f} Q{mx+8*s:.0f},{ty-40*s:.0f} {mx:.0f},{y-14*s:.0f}", 6))
+            # thread tying the snapped strap
+            kx, ky = tx - 33*s, ty - 52*s
+            out.append(stroke(f"M{kx-12:.0f},{ky-2:.0f} L{kx+12:.0f},{ky+2:.0f} M{kx-10:.0f},{ky+6:.0f} L{kx+10:.0f},{ky-6:.0f} M{kx+2:.0f},{ky+4:.0f} q6,14 -2,26 M{kx-2:.0f},{ky+4:.0f} q-8,12 0,22", 1.8))
+        out.append(f'<circle cx="{tx:.0f}" cy="{ty+2:.0f}" r="{5*s:.0f}" fill="{INK}"/>')
+        return "".join(out)
+    # a low stone step against the wall
+    g.append(stroke(f"M140,{base} L140,{base-44} L600,{base-44} L600,{base} Z", 3.5, INK, 1, "url(#hatch)"))
+    g.append(stroke(f"M152,{base-30} l120,0 M340,{base-30} l90,0", 1.4, INK, .45))
+    g.append(chappal(190, base - 46, 1.0, False))
+    g.append(chappal(390, base - 46, 1.0, True))
+    # a little dust beside them
+    for k in range(6):
+        dx = 200 + k * 70 + r.uniform(-10, 10)
+        g.append(stroke(f"M{dx:.0f},{base-50} l10,-3", 1.3, INK, .4))
+    g.append(painter()); return "".join(g)
+
+SCENES.update({"wall_shoes": sc_wall_shoes})
+
 def render(scene, out, seed=11):
     r = random.Random(seed)
     dy = SHIFT.get(scene, 0)   # keep the bottom band (y > ~1700) clear for the signature
