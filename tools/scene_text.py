@@ -1,10 +1,18 @@
 # Writes Hindi lines INTO a scene (chalkboard / wall) and animates them being written.
-# Usage: python3 scene_text.py <kind chalk|wall> <scene.png> <music.mp3> <out.mp4> <cover.jpg> <rowdir>
-# Rows: <rowdir>/<kind>_r1.png ... (transparent, rendered from Kalam), <kind>_sig.png
-import sys, subprocess, numpy as np
+# Usage A (presets): python3 scene_text.py <chalk|wall> <scene.png> <music.mp3> <out.mp4> <cover.jpg> <rowdir>
+# Usage B (any location): python3 scene_text.py cfg.json   (keys below; rows = <rowdir>/<prefix>_r1.png..., <prefix>_sig.png)
+#   cfg: scene, music, out, cover, rowdir, prefix, rows, line1, crop [x0,y0,x1,y1 on the 1080x1920 scene], box [x0,y0,x1,y1 in view],
+#        maxw (px, widest row), sigw, blend screen|multiply|normal, texture chalk|paint|ink|neon, rot (deg)
+import sys, json, subprocess, numpy as np
 from PIL import Image, ImageFilter
 
-kind, scene, music, out, cover, rowdir = sys.argv[1:7]
+if sys.argv[1].endswith(".json"):
+    C = json.load(open(sys.argv[1]))
+    scene, music, out, cover, rowdir = C["scene"], C["music"], C["out"], C["cover"], C["rowdir"]
+    kind = C["prefix"]
+else:
+    kind, scene, music, out, cover, rowdir = sys.argv[1:7]
+    C = None
 W, H, FPS, DUR, S = 1080, 1920, 30, 10.0, 1.5          # work at 1.5x, output 1080x1920
 BW, BH = int(W * S), int(H * S)
 rng = np.random.default_rng(7)
@@ -15,7 +23,13 @@ CFG = {
                   sigw=300, blend="screen", rot=-1.2),
     "wall":  dict(crop=(0, 0, 1080, 1920), box=(200, 440, 860, 1150), rows=6, line1=2, maxw=620,
                   sigw=280, blend="multiply", rot=-0.8),
-}[kind]
+}.get(kind) if C is None else None
+if C is not None:
+    CFG = dict(crop=tuple(C.get("crop", (0, 0, 1080, 1920))), box=tuple(C["box"]), rows=C["rows"], line1=C["line1"],
+               maxw=C.get("maxw", 620), sigw=C.get("sigw", 280), blend=C.get("blend", "normal"), rot=C.get("rot", -1.0),
+               texture=C.get("texture", "paint"))
+else:
+    CFG["texture"] = "chalk" if kind == "chalk" else "paint"
 
 # ---- scene view
 im = Image.open(scene).convert("RGB").resize((W, H), Image.LANCZOS)
@@ -53,9 +67,16 @@ def apply(base, layer):
     img, L, T = layer
     a = np.asarray(img).astype(np.float32) / 255
     col, al = a[..., :3], a[..., 3]
-    g = grain(al.shape, 0.7 if kind == "chalk" else 1.4)
-    if kind == "chalk":
+    tex = CFG["texture"]
+    g = grain(al.shape, 0.7 if tex == "chalk" else 1.4)
+    if tex == "chalk":
         al = al * np.clip((g - 0.22) * 2.4, 0, 1) * 0.93
+    elif tex == "ink":
+        al = al * 0.92
+    elif tex == "neon":
+        glow = np.asarray(Image.fromarray((al * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))).astype(np.float32) / 255
+        al = np.clip(al + glow * 0.9, 0, 1)
+        col = np.clip(col + (1 - col) * (a[..., 3:4] > 0.5) * 0.55, 0, 1)
     else:
         al = al * np.clip(0.78 + (g - 0.5) * 0.7, 0, 1) * 0.94
     al = np.asarray(Image.fromarray((al * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7))).astype(np.float32) / 255
@@ -66,8 +87,10 @@ def apply(base, layer):
     al, col = al[:h2, :w2, None], col[:h2, :w2]
     if CFG["blend"] == "screen":
         mixed = 1 - (1 - region) * (1 - col)
-    else:
+    elif CFG["blend"] == "multiply":
         mixed = region * col
+    else:
+        mixed = col
     base[T2:T2 + h2, L2:L2 + w2] = region * (1 - al) + mixed * al
     return (L2, T2, w2, h2)
 

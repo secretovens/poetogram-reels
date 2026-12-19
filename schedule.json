@@ -2151,6 +2151,45 @@
       "media_id": null,
       "posted_at": null,
       "hold": "owner 19 Dec: old wall style paused, switching to scene two-liners"
+    },
+    {
+      "id": "pg090",
+      "series": "scene",
+      "location": "chalkboard",
+      "format": "twoliner",
+      "lines": [
+        "हम ज़िंदगी को रिहर्सल समझकर जीते रहे —",
+        "और पर्दा बिना बताए गिर गया।"
+      ],
+      "elevenlabs_flow": "NlptFjaQO8OzcKPRKT0U",
+      "video_url": "(posted)",
+      "posted": true,
+      "media_id": "17975297694209031",
+      "posted_at": "2026-12-19T11:46:00+05:30",
+      "post_type": "main",
+      "trial_posted": null
+    },
+    {
+      "id": "pg091",
+      "series": "scene",
+      "location": "night_wall",
+      "format": "twoliner",
+      "lines": [
+        "आदमी अँधेरे से नहीं डरता —",
+        "अँधेरे में ख़ुद के साथ अकेले रह जाने से डरता है।"
+      ],
+      "elevenlabs_flow": "NlptFjaQO8OzcKPRKT0U",
+      "video_url": "https://elevenlabsusercontent.com/database/workspace/c2c150bb56514974bbea1d0d0d608a83/content_generation/rPY3qbhwxua4M8aGvjFt/iSn6Tyw72TzFLZt2veoD/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_composition_2026-12-19T06%3A13%3A39.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_composition_2026-12-19T06%253A13%253A39.mp4&Expires=1797836400&KeyName=assets-cdn-key-1&Signature=zjOR6JoRIw9ISp3rSM8SCICJjzQ=",
+      "url_expires": "2026-12-21T06:00:00Z",
+      "thumb_offset": 9000,
+      "is_ai_generated": true,
+      "caption": "आदमी अँधेरे से नहीं डरता —\nअँधेरे में ख़ुद के साथ अकेले रह जाने से डरता है।\n\nइसलिए हम शोर ढूँढते हैं, फ़ोन ढूँढते हैं, भीड़ ढूँढते हैं।\nPascal ने 1670 में लिखा था — इंसान की ज़्यादातर मुसीबतें इसलिए हैं कि वो एक कमरे में अकेला, चुपचाप नहीं बैठ पाता।\n\nसच बताना — आख़िरी बार ख़ुद के साथ चुपचाप कब बैठे थे? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #akelapan #philosophy #mann",
+      "priority": 1,
+      "not_before": "2026-12-19T17:00:00+05:30",
+      "posted": false,
+      "media_id": null,
+      "posted_at": null,
+      "trial_posted": null
     }
   ],
   "carousels": [
