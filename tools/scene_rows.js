@@ -11,7 +11,7 @@ const font = fs.readFileSync(path.join(__dirname, 'fonts', spec.font || 'Kalam-B
   const items = spec.rows.map((r, i) => [`${prefix}_r${i + 1}.png`, r[0], r[1]]);
   items.push([`${prefix}_sig.png`, '— its_poetogram', spec.sig || spec.rows[0][1]]);
   for (const [name, text, color] of items) {
-    await p.setContent(`<style>@font-face{font-family:K;src:url(data:font/ttf;base64,${font})}body{margin:0;background:transparent}span{font-family:K;font-size:120px;line-height:1.25;color:${color};white-space:nowrap;padding:0 10px;display:inline-block}</style><span>${text}</span>`);
+    await p.setContent(`<style>@font-face{font-family:K;src:url(data:font/ttf;base64,${font})}body{margin:0;background:transparent}span{font-family:K;font-size:120px;line-height:1.25;color:${color};white-space:nowrap;padding:18px 10px 6px;display:inline-block}</style><span>${text}</span>`);
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
     await (await p.$('span')).screenshot({path: path.join(outDir, name), omitBackground: true});
   }
