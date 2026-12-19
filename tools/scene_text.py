@@ -2,7 +2,7 @@
 # Usage A (presets): python3 scene_text.py <chalk|wall> <scene.png> <music.mp3> <out.mp4> <cover.jpg> <rowdir>
 # Usage B (any location): python3 scene_text.py cfg.json   (keys below; rows = <rowdir>/<prefix>_r1.png..., <prefix>_sig.png)
 #   cfg: scene, music, out, cover, rowdir, prefix, rows, line1, crop [x0,y0,x1,y1 on the 1080x1920 scene], box [x0,y0,x1,y1 in view],
-#        maxw (px, widest row), sigw, blend screen|multiply|normal, texture chalk|paint|ink|neon, rot (deg)
+#        maxw (px, widest row), sigw, dur (seconds, default 10), blend screen|multiply|normal, texture chalk|paint|ink|neon, rot (deg)
 import sys, json, subprocess, numpy as np
 from PIL import Image, ImageFilter
 
@@ -13,7 +13,7 @@ if sys.argv[1].endswith(".json"):
 else:
     kind, scene, music, out, cover, rowdir = sys.argv[1:7]
     C = None
-W, H, FPS, DUR, S = 1080, 1920, 30, 10.0, 1.5          # work at 1.5x, output 1080x1920
+W, H, FPS, DUR, S = 1080, 1920, 30, float((C or {}).get("dur", 10.0)), 1.5   # work at 1.5x, output 1080x1920; cfg "dur" (s)
 BW, BH = int(W * S), int(H * S)
 rng = np.random.default_rng(7)
 
@@ -111,6 +111,8 @@ for b in boxes[CFG["line1"]:]:
 sched.append((sigbox, t + 0.4, t + 1.0))
 
 Image.fromarray((full * 255).astype(np.uint8)).resize((W, H), Image.LANCZOS).save(cover, quality=92)
+if C is not None and C.get("cover_only"):
+    print("cover", cover); sys.exit(0)
 
 zx, zy = cx, (y0 + y) / 2
 ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

@@ -15,6 +15,20 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-19 23:55 IST (writer run — v10 scene day 1)
+Followers: **3,690** (−8 vs 3,698 on 17 Dec; new follows 17 Dec 1 · 18 Dec 2 · 19 Dec 0 so far). 14-day new follows = 38 (≈2.7/day); unfollows outpace them. 10k/5k by 31 Dec are not reachable — the job now is a format that gets SENT.
+First scene reels (young, posted as MAIN): **pg090** chalkboard ‘ज़िंदगी को रिहर्सल…’ (11:45, ~12 h) 249 reach · 314 views · 50.2% skip · 4.6 s · 0 saves · 0 sh · **pg091** night wall ‘आदमी अँधेरे से नहीं डरता’ (17:16, ~6.5 h) 178 · 56.3% skip · 3.9 s · 1 save · 0 sh.
+Old wall two-liners, last 4 (pg082–85, 17–18 Dec): avg 171 reach · 55% skip · 4.0 s · 2 shares total. pg085 ‘मैंने कब मना किया था?’ 231 · 47% · 2 sh. 14-day benchmark still pg075 (1,533 · 30% · 11 saves · 5 sh) and pg080 (1,029 · 41%).
+Read: day 1 scene reels are already level with or above the last wall reels on reach and skip (chalkboard 50% vs wall avg 55%), with no slot advantage — the look stops the scroll a little better. Too early to judge sends. pg091's line 2 was 9 words / 3 rows → the payoff landed at ~3.9 s, exactly where viewers leave (avg watch 3.9 s); pg090 line 1 needed 3 rows.
+WHY watch stays ~4 s: the reel was 10 s but everything is said by ~4 s, so 60% of the runtime is a still image. Completion % is the ranking signal, not seconds.
+Changes applied from today:
+1. Reels are now **8 s** (scene_text cfg "dur"); line 2 is ≤ 2 rows, so the turn is fully written by ~2.9 s and the signature by ~4.3 s — the payoff lands BEFORE the 4-s drop-off and the reel is ~50% watched instead of ~40%.
+2. Lines shorter and sharper: line 1 ≤ 6 words, line 2 ≤ 6 words where possible; each pair flips ONE word/idea of line 1 (stone vs sand, "अलग" vs "एक जैसी", "जी ली" vs "मौत के हिस्से", "सही" vs "किसकी").
+3. Bigger text: rows cut tighter, maxw 700–820 px on wide surfaces; chai board cropped in (zoom) so the text fills it.
+4. scene_rows.js: top padding so matras/ि loops are never clipped; all rows of a night are packed into ONE sheet PNG (one attach call instead of 20).
+New (pri 1–4): **pg092** wet sand at golden hour ‘रेत पर लिखा था, लहर ले गई — / पत्थर पर लिखता, तो बस देर लगती।’ (santoor+waves) · **pg093** neon on a wet brick wall ‘मैं सबसे अलग हूँ — / ये सोच सबमें एक जैसी है।’ (lo-fi synth) · **pg094** fogged train window at dawn ‘जितनी उम्र जी ली — / वो मौत के हिस्से जा चुकी।’ (Seneca, cello) · **pg095** chai-tapri chalk menu board ‘सबने कहा, सही जी रहे हो — / किसी ने नहीं पूछा, किसकी ज़िंदगी?’ (Tolstoy, guitar). New location idea added to the library: dusty car windshield (finger in dust).
+Next: compare 8-s pg092–95 vs 10-s pg090/91 on completion (avg watch ÷ length) and shares/1k; watch which surface wins (warm/colour vs dark neon).
+
 ## 2026-12-17 23:55 IST (writer run)
 Followers: **3,698** (−1 vs 16 Dec; new follows 16 Dec 3 · 17 Dec 0 so far). Pace: (5,000 − 3,698) / 14 days ≈ **93/day needed** vs ~2–3/day actual — 5k not reachable; goal stays = quality + share rate.
 17 Dec (young): **pg082** ‘हम तो दोस्त हैं ना’ (08:16, ~15 h) 138 reach · 55% skip · 4.1 s · 0/0 · **pg083** ‘अरे, याद ही नहीं रहा’ (13:16, ~10 h) 162 · 49% · 4.8 s · 0/0 · **pg084** ‘चलो, छोड़ो ये बातें’ (17:16, ~6 h) 118 · **68% skip** · 2.7 s · 0/0.
