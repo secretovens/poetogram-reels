@@ -1565,7 +1565,8 @@
       "caption": "हर बार पहले तुम ही मनाते हो?\n\nग़लती किसी की भी हो, चुप्पी तुमसे सही नहीं जाती।\nतो फिर वही — ‘खाना खाया?’, ‘सुनो…’, ‘चलो छोड़ो’।\nरिश्ता बच जाता है, पर हर बार थोड़ा-सा तुम कम हो जाते हो।\n\nझुकना बुरा नहीं — बस हर बार अकेले झुकना थका देता है।\n\nउस दोस्त को भेजो जो हर लड़ाई के बाद पहला message करता है।\n\nदीवार पे लिखा — हर दिन एक सच, @its_poetogram पर।\n\nrishte | sorry | manana | unkahi baatein\n\n#its_poetogram #rishte #hindiquotes #relationship #unkahi",
       "note": "owner 8 Dec: inspired by street-wall quote pages, redrawn as 'दीवार पे लिखा' in the old sketch theme",
       "trial_priority": 90,
-      "fallback": true
+      "fallback": true,
+      "hold": "owner 19 Dec: old wall style paused, switching to scene two-liners"
     },
     {
       "id": "pg058",
@@ -1584,7 +1585,8 @@
       "caption": "सबसे गहरी चोट किससे लगी थी?\n\nपत्थर से लगी चोट पर पट्टी हो जाती है।\nटूटी हड्डी पर plaster।\nपर किसी अपने का एक वाक्य — उस पर कोई मरहम नहीं बनता। वो सालों बाद भी किसी शांत रात को फिर से सुनाई देता है।\n\nबोलने से पहले एक बार सोच लेना — शब्द वापस नहीं आते।\n\nउसे भेजो जो कहता है ‘अरे, बस बात ही तो थी।’\n\nदीवार पे लिखा — हर दिन एक सच, @its_poetogram पर।\n\nshabd | chot | apne | sach\n\n#its_poetogram #hindiquotes #words #dard #sach",
       "note": "owner 8 Dec: inspired by street-wall quote pages, redrawn as 'दीवार पे लिखा' in the old sketch theme",
       "trial_priority": 91,
-      "fallback": true
+      "fallback": true,
+      "hold": "owner 19 Dec: old wall style paused, switching to scene two-liners"
     },
     {
       "id": "pg059",
@@ -1603,7 +1605,8 @@
       "caption": "बस ज़रूरत पर याद आते हो?\n\nकाम हो तो call आता है।\nपैसे चाहिए हों तो ‘भाई’।\nपर तुम्हारे दिन, तुम्हारी ख़बर, तुम्हारा birthday — किसी को याद नहीं।\n\nहैंडपंप के पास भी लोग तभी आते हैं जब प्यास लगती है। अच्छे बनो, पर हर किसी का हैंडपंप मत बनो।\n\nउस दोस्त को भेजो जो सबके लिए हाज़िर रहता है, और आज उससे पूछ लेना — ‘तू कैसा है?’\n\nदीवार पे लिखा — हर दिन एक सच, @its_poetogram पर।\n\ndosti | matlabi log | self respect | sach\n\n#its_poetogram #selfrespect #hindiquotes #dosti #sach",
       "note": "owner 8 Dec: inspired by street-wall quote pages, redrawn as 'दीवार पे लिखा' in the old sketch theme",
       "trial_priority": 92,
-      "fallback": true
+      "fallback": true,
+      "hold": "owner 19 Dec: old wall style paused, switching to scene two-liners"
     },
     {
       "id": "pg060",
@@ -2110,7 +2113,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 19 Dec: old wall style paused, switching to scene two-liners"
     },
     {
       "id": "pg088",
@@ -2127,7 +2131,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 19 Dec: old wall style paused, switching to scene two-liners"
     },
     {
       "id": "pg089",
@@ -2144,7 +2149,8 @@
       "trial_posted_at": null,
       "posted": false,
       "media_id": null,
-      "posted_at": null
+      "posted_at": null,
+      "hold": "owner 19 Dec: old wall style paused, switching to scene two-liners"
     }
   ],
   "carousels": [
@@ -2276,5 +2282,5 @@
       "posted": "retired"
     }
   ],
-  "last_stock_alert": "2026-12-07"
+  "last_stock_alert": "2026-12-19"
 }
