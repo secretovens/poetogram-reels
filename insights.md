@@ -15,6 +15,15 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-20 23:55 IST (writer run — v10 day 2 · Sunday weekly) — ANALYTICS BLOCKED
+**No Instagram numbers tonight:** Windsor refused every read ("reads are paused: 6 accounts connected (instagram 3, youtube 3), Free plan includes 1"). Owner must disconnect 5 accounts or upgrade Windsor; until then the writer runs blind and the posting task's metrics/gates may also be blind. No local cache exists in the repo.
+Last known (19 Dec): followers 3,690; scene day 1 pg090 chalkboard 249 reach · 50% skip · 4.6 s, pg091 night wall 178 · 56% · 3.9 s vs wall avg ~171 · 55%. pg092–94 (sand, neon, train fog, posted 20 Dec) are unread.
+Decisions without data (kept from the 19 Dec plan): 8-s reels, line 2 ≤ 2 rows, colourful locations, each pair flips one idea. Tonight's three are all inner truths (fear, desire, self-deception) — no 'log'.
+Order for 21–22 Dec (never the same surface twice in a row): pg095 chai board (Mon 8:13) → **pg098** rolling shutter at night (13:13) → **pg097** school chalkboard, morning sun (17:13, Monday's chalkboard) → **pg096** Jodhpur blue wall with bougainvillea (Tue 8:13).
+New: **pg096** ‘डर, कल का होता है — / किराया आज से वसूलता है।’ (Seneca, kamaicha+sarangi) · **pg097** ‘चाहत पूरी हुई, तब पता चला — / मुझे चीज़ नहीं, चाहना पसंद था।’ (Schopenhauer, piano+celesta) · **pg098** ‘ख़ुद से झूठ सबसे आसान है — / सुनने वाला पहले से राज़ी है।’ (Dostoevsky, night downtempo guitar).
+Improved today: chalkboard cropped in 1.2x so the text fills the board (maxw 690); shutter cropped 1.125x (maxw 760); every line ≤ 14 characters a row; first use of two library locations (blue Jodhpur wall, rolling shutter). Credits ≈ 790 (3 krea-3 images + 3 music + sandbox).
+Next: as soon as Windsor reads work, compare pg090–98 by location (warm/colour: sand, chai, blue wall, school board vs dark: neon, night wall, shutter, train fog) on skip, completion (watch ÷ 8 s), shares/1k. Wednesday reel (‘complete the line’) is due in the 21 Dec run.
+
 ## 2026-12-19 23:55 IST (writer run — v10 scene day 1)
 Followers: **3,690** (−8 vs 3,698 on 17 Dec; new follows 17 Dec 1 · 18 Dec 2 · 19 Dec 0 so far). 14-day new follows = 38 (≈2.7/day); unfollows outpace them. 10k/5k by 31 Dec are not reachable — the job now is a format that gets SENT.
 First scene reels (young, posted as MAIN): **pg090** chalkboard ‘ज़िंदगी को रिहर्सल…’ (11:45, ~12 h) 249 reach · 314 views · 50.2% skip · 4.6 s · 0 saves · 0 sh · **pg091** night wall ‘आदमी अँधेरे से नहीं डरता’ (17:16, ~6.5 h) 178 · 56.3% skip · 3.9 s · 1 save · 0 sh.

@@ -172,3 +172,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - मैं सबसे अलग हूँ — / ये सोच सबमें एक जैसी है। (pg093, neon brick wall, 20–21 Dec)
 - जितनी उम्र जी ली — / वो मौत के हिस्से जा चुकी। (pg094, fogged train window, 20–21 Dec)
 - सबने कहा, सही जी रहे हो — / किसी ने नहीं पूछा, किसकी ज़िंदगी? (pg095, chai tapri board, 20–21 Dec)
+
+## v10 scene two-liners (20 Dec 2026 night) — line 1 / line 2
+- डर, कल का होता है — / किराया आज से वसूलता है। (pg096, Jodhpur blue wall, 22 Dec)
+- चाहत पूरी हुई, तब पता चला — / मुझे चीज़ नहीं, चाहना पसंद था। (pg097, school chalkboard morning, 21 Dec)
+- ख़ुद से झूठ सबसे आसान है — / सुनने वाला पहले से राज़ी है। (pg098, rolling shutter at night, 21 Dec)
