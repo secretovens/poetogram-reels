@@ -177,3 +177,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - डर, कल का होता है — / किराया आज से वसूलता है। (pg096, Jodhpur blue wall, 22 Dec)
 - चाहत पूरी हुई, तब पता चला — / मुझे चीज़ नहीं, चाहना पसंद था। (pg097, school chalkboard morning, 21 Dec)
 - ख़ुद से झूठ सबसे आसान है — / सुनने वाला पहले से राज़ी है। (pg098, rolling shutter at night, 21 Dec)
+
+## v10 scene two-liners (21 Dec 2026 night) — line 1 / line 2
+- जिसे खोने से डरते हो — / वो तुम्हारा नहीं, तुम उसके हो। (pg099, neon teal-tile café alley, 22 Dec)
+- हर शहर में सुकून ढूँढा — / हर शहर में, मैं साथ था। (pg100, dusty car windshield on a highway, 22 Dec)
+- इंसान सबसे ज़्यादा थकता है — / …………? (pg101, complete-the-line, Kutch terracotta mud wall, 23 Dec)
