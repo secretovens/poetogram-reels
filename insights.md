@@ -15,6 +15,14 @@ New renderer: tools/cine/cine.py + cine.html (Chromium canvas). Procedural cinem
 Writing bar: one mature, original truth people avoid saying; hook ≤7 words; 2–3 short lines; turn phrase lands last. No series numbers, no "2 AM डायरी", no childish/generic family themes.
 First 3: pg047 'तुम थके हुए नहीं हो।' (rain) · pg048 'सबसे ज़्यादा शोर कहाँ होता है?' (bulb) · pg049 'असल डर हार का नहीं होता।' (fog). All old unposted sketch items put on hold.
 
+## 2026-12-22 23:55 IST (writer run — v10 day 4) — ANALYTICS BLOCKED (3rd night) + ElevenLabs OUTAGE → 0 new reels
+**Two blockers tonight:** (1) Windsor still refuses every read ("6 accounts connected, Free plan includes 1") — no followers, no reel numbers since 19 Dec (last known 3,690). pg092–pg100 (9 scene reels) are unread. (2) ElevenLabs refused EVERY generation run — krea-3 images, music and even re-running an old composition — with "Query rejected by admin query settings" for ~25 min of retries (sandbox and file attach still work). Without a composition there is no public video URL, so nothing could be rendered.
+Stock: only **pg101** (Kutch wall, complete-the-line) for Wed 8:13; Wed 13:13 / 17:13 will be empty unless a retry works.
+Ready to render (pending_20261222.json; rows pushed in 8fabb96, sheet node on flow eB9jICWWBGakzvxwP76O, image + music nodes created, not run):
+**pg102** Varanasi ghat steps at sunset, chalk on stone ‘टालने वाला हर आदमी — / ख़ुद को अमर समझता है।’ (Seneca, sitar+tanpura) · **pg103** Kerala backwater boat hull, NEW location ‘कहते हैं, वक़्त गुज़र गया — / वक़्त वहीं है, हम गुज़र गए।’ (Austin Dobson 1877, guitar+cello) · **pg104** fogged city-bus window in night rain (Thursday glass) ‘सोचते-सोचते समझ आया — / ये सोच भी किसी और की थी।’ (Oscar Wilde, De Profundis 1905, piano+synth).
+Writing improved: each line 1 is ≤ 4 words and creates a question at frame 0 (who? what was said?); line 2 flips ONE word (टालना→अमर, वक़्त गुज़रा→हम गुज़रे, मेरी सोच→किसी और की). Rows ≤ 14 characters, rebalanced pg103 so no row is twice as wide as another.
+Next run: FIRST run the 6 nodes of flow eB9jICWWBGakzvxwP76O and finish pg102–pg104 (priority 11–13), then the normal 3 new.
+
 ## 2026-12-21 23:55 IST (writer run — v10 day 3) — ANALYTICS STILL BLOCKED (2nd night)
 **No Instagram numbers again:** Windsor still refuses every read ("6 accounts connected, Free plan includes 1"). Owner must disconnect 5 accounts (keep only Instagram @its_poetogram) or upgrade Windsor; the writer and the posting task's gates are blind until then. Last known: 3,690 followers (19 Dec). pg092–pg098 (sand, neon, train fog, chai board, chalkboard, shutter) are unread.
 Decisions without data (best guess from the 19 Dec read: colour + payoff before 4 s): keep 8-s reels, line 2 ≤ 2 rows; keep alternating warm-colour and dark-neon surfaces so the first readable night can compare them.

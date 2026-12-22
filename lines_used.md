@@ -182,3 +182,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - जिसे खोने से डरते हो — / वो तुम्हारा नहीं, तुम उसके हो। (pg099, neon teal-tile café alley, 22 Dec)
 - हर शहर में सुकून ढूँढा — / हर शहर में, मैं साथ था। (pg100, dusty car windshield on a highway, 22 Dec)
 - इंसान सबसे ज़्यादा थकता है — / …………? (pg101, complete-the-line, Kutch terracotta mud wall, 23 Dec)
+
+## v10 scene two-liners (22 Dec 2026 night) — written, render PENDING (ElevenLabs generation outage) — see pending_20261222.json
+- टालने वाला हर आदमी — / ख़ुद को अमर समझता है। (pg102, Varanasi ghat steps at sunset)
+- कहते हैं, वक़्त गुज़र गया — / वक़्त वहीं है, हम गुज़र गए। (pg103, Kerala backwater boat hull)
+- सोचते-सोचते समझ आया — / ये सोच भी किसी और की थी। (pg104, fogged bus window, night rain)

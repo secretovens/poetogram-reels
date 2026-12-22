@@ -1,0 +1,50 @@
+{
+ "note": "22 Dec writer run: ElevenLabs refused every generation/composition run ('Query rejected by admin query settings', ~25 min of retries). Everything below is ready; next run: run these 6 nodes on flow eB9jICWWBGakzvxwP76O, then render with tools/scene_text.py (sheet node 1wQNwjki8GsuZxLKciBw, sheet_20261222.json) and compose.",
+ "elevenlabs_flow": "eB9jICWWBGakzvxwP76O",
+ "sheet_node": "1wQNwjki8GsuZxLKciBw",
+ "rows_commit": "8fabb96a228ce97a73c2a81b6869f23f1c1b4a1a",
+ "items": [
+  {
+   "id": "pg102",
+   "location": "varanasi_ghat_steps_sunset",
+   "surface": "dark stone riser, chalk (screen, texture chalk)",
+   "image_node": "iDtdC0pYIPO19ya8vpn5",
+   "music_node": "i2NhGJhtcPHo8GFyIKp9",
+   "rows": 4,
+   "line1": 2,
+   "lines": [
+    "टालने वाला हर आदमी —",
+    "ख़ुद को अमर समझता है।"
+   ],
+   "caption": "टालने वाला हर आदमी —\nख़ुद को अमर समझता है।\n\nसेनेका (On the Shortness of Life) — हम डरते मरने वालों की तरह हैं, और टालते अमर लोगों की तरह।\n'कल कर लूँगा' वही कह सकता है, जिसे कल पक्का मिलना है।\n\nएक शब्द में — आप क्या टाल रहे हो? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #seneca #waqt #likhahuasach"
+  },
+  {
+   "id": "pg103",
+   "location": "kerala_backwater_boat_hull",
+   "surface": "turquoise boat hull, white/yellow paint (normal, texture paint) — NEW location",
+   "image_node": "mG0uDSrIUHwmEzhCX4yp",
+   "music_node": "ZfFadEoWc8kl18EVJiRU",
+   "rows": 4,
+   "line1": 2,
+   "lines": [
+    "कहते हैं, वक़्त गुज़र गया —",
+    "वक़्त वहीं है, हम गुज़र गए।"
+   ],
+   "caption": "कहते हैं, वक़्त गुज़र गया —\nवक़्त वहीं है, हम गुज़र गए।\n\nऑस्टिन डॉब्सन (1877): \"Time goes, you say? Ah no! Alas, Time stays, we go.\"\nनदी वहीं रहती है — नाव और नाविक बदलते रहते हैं।\n\nएक शब्द में — जो गुज़र गया, उसमें सबसे क़ीमती क्या था? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #waqt #hindipoetry #likhahuasach"
+  },
+  {
+   "id": "pg104",
+   "location": "fogged_bus_window_night_rain",
+   "surface": "fogged glass, finger (screen, texture ink) — Thursday fogged glass",
+   "image_node": "fb4z4ARMD5QNGa0B2c1o",
+   "music_node": "bVwVwrgd5aWPLPqjklxy",
+   "rows": 4,
+   "line1": 2,
+   "lines": [
+    "सोचते-सोचते समझ आया —",
+    "ये सोच भी किसी और की थी।"
+   ],
+   "caption": "सोचते-सोचते समझ आया —\nये सोच भी किसी और की थी।\n\nऑस्कर वाइल्ड, De Profundis (1905) — ज़्यादातर लोग 'दूसरे लोग' होते हैं; उनके विचार किसी और की राय होते हैं।\nकौन-सी बात सच में आपकी है, और कौन-सी बस सुनते-सुनते अपनी लगने लगी?\n\nएक शब्द में — आपकी सबसे अपनी सोच? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #oscarwilde #soch #likhahuasach"
+  }
+ ]
+}
