@@ -2416,10 +2416,11 @@
       "is_ai_generated": true,
       "caption": "इंसान सबसे ज़्यादा थकता है —\n…………?\n\nदूसरी लाइन दीवार पर ख़ाली छोड़ी है — आप पूरी कीजिए।\nसबसे सच्चा जवाब अगली रील की दीवार पर लिखा जाएगा।\n\nदूसरी लाइन लिखिए 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #adhurilines #thakan #likhahuasach",
       "priority": 10,
-      "posted": false,
-      "media_id": null,
-      "posted_at": null,
-      "trial_posted": null
+      "posted": true,
+      "media_id": "17958141528302890",
+      "posted_at": "2026-12-23T08:17:12+05:30",
+      "trial_posted": null,
+      "post_type": "main"
     }
   ],
   "carousels": [
@@ -2551,5 +2552,5 @@
       "posted": "retired"
     }
   ],
-  "last_stock_alert": "2026-12-22"
+  "last_stock_alert": "2026-12-23"
 }
