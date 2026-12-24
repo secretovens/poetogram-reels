@@ -2524,6 +2524,66 @@
       "posted": false,
       "media_id": null,
       "posted_at": null
+    },
+    {
+      "id": "pg107",
+      "series": "scene",
+      "location": "haveli_wooden_door_golden_hour",
+      "lines": [
+        "सच का सबसे बड़ा दुश्मन झूठ नहीं —",
+        "हमारा पक्का यक़ीन है।"
+      ],
+      "elevenlabs_flow": "branYkCCMcdhRwtgi2Ba",
+      "composition_node": "KXDyfE0LEVaaIC01n9XQ",
+      "video_url": "https://elevenlabsusercontent.com/database/workspace/c2c150bb56514974bbea1d0d0d608a83/content_generation/jGzvKvmYHXBCrfgMcLYn/y0ygGUEY6gCMzHodA1ar/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_composition_2026-12-24T18%3A35%3A25.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_composition_2026-12-24T18%253A35%253A25.mp4&Expires=1798228800&KeyName=assets-cdn-key-1&Signature=-cvDZAs7ih1WJYvuGOw6oUJdPPA=",
+      "url_expires": "2026-12-25T20:00:00Z",
+      "thumb_offset": 7000,
+      "is_ai_generated": true,
+      "caption": "सच का सबसे बड़ा दुश्मन झूठ नहीं —\nहमारा पक्का यक़ीन है।\n\nनीत्शे (Human, All Too Human, 1878): \"Convictions are more dangerous enemies of truth than lies.\"\nझूठ पकड़ा जा सकता है; यक़ीन तो सवाल सुनने से पहले ही दरवाज़ा बंद कर देता है।\n\nएक शब्द में — आपका सबसे पक्का यक़ीन? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #nietzsche #sach #likhahuasach",
+      "priority": 16,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "pg108",
+      "series": "scene",
+      "location": "fogged_bathroom_mirror_vanity_bulbs",
+      "lines": [
+        "सबसे ज़्यादा प्यार ख़ुद से है —",
+        "सबसे कम भरोसा अपनी राय पर।"
+      ],
+      "elevenlabs_flow": "branYkCCMcdhRwtgi2Ba",
+      "composition_node": "T2HmEEA3ZJHkHsXb2ejb",
+      "video_url": "https://elevenlabsusercontent.com/database/workspace/c2c150bb56514974bbea1d0d0d608a83/content_generation/hX1Gy7oyojnCqfs16Uul/hLuv7d95IFah4HRVBxPa/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_composition_2026-12-24T18%3A35%3A23.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_composition_2026-12-24T18%253A35%253A23.mp4&Expires=1798228800&KeyName=assets-cdn-key-1&Signature=JWERkyUu2PL63rLOFXlOZDnfq7M=",
+      "url_expires": "2026-12-25T20:00:00Z",
+      "thumb_offset": 7000,
+      "is_ai_generated": true,
+      "caption": "सबसे ज़्यादा प्यार ख़ुद से है —\nसबसे कम भरोसा अपनी राय पर।\n\nमार्कस ऑरेलियस (Meditations 12.4) — हैरानी है कि हर इंसान ख़ुद को सबसे ज़्यादा चाहता है, फिर भी अपने बारे में अपनी राय को दूसरों की राय से कम आँकता है।\nआईना हमारा है, पर उसमें दिखता वही है जो लोग कह गए।\n\nएक शब्द में — किसकी राय आपको सबसे ज़्यादा चुभती है? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #marcusaurelius #khud #likhahuasach",
+      "priority": 17,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "pg109",
+      "series": "scene",
+      "location": "stepwell_sandstone_panel_golden_hour",
+      "lines": [
+        "जिसे हम ‘मैं’ कहते हैं —",
+        "वो बस यादों की एक गठरी है।"
+      ],
+      "elevenlabs_flow": "branYkCCMcdhRwtgi2Ba",
+      "composition_node": "1yS1eAQgQYhZ9f6coBzB",
+      "video_url": "https://elevenlabsusercontent.com/database/workspace/c2c150bb56514974bbea1d0d0d608a83/content_generation/PPoljpumCzbmNE5pnHFZ/tcE3VyuOgevO4Xn6FbJy/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_composition_2026-12-24T18%3A35%3A24.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_composition_2026-12-24T18%253A35%253A24.mp4&Expires=1798228800&KeyName=assets-cdn-key-1&Signature=jHb2FLLnP4LwwDTA511iDW9c1EE=",
+      "url_expires": "2026-12-25T20:00:00Z",
+      "thumb_offset": 7000,
+      "is_ai_generated": true,
+      "caption": "जिसे हम ‘मैं’ कहते हैं —\nवो बस यादों की एक गठरी है।\n\nडेविड ह्यूम (A Treatise of Human Nature, 1739) — भीतर झाँको तो कोई ‘मैं’ नहीं मिलता, बस अनुभवों का एक गट्ठर मिलता है।\nयादें हटा दो, तो बताओ — बचा कौन?\n\nएक शब्द में — कौन-सी याद आपको ‘आप’ बनाती है? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #main #hindithoughts #likhahuasach",
+      "priority": 18,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
     }
   ],
   "carousels": [

@@ -191,3 +191,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 ## v10 scene two-liners (23 Dec 2026 night) — line 1 / line 2
 - हमें सच नहीं चाहिए — / हमें सही होने का सबूत चाहिए। (pg105, diary page with marigolds, Bacon idea)
 - आज़ाद होने से डर लगता है — / फिर दोष देने को कोई नहीं बचता। (pg106, Ladakh mani wall slate + prayer flags, Dostoevsky idea)
+
+## v10 scene two-liners (24 Dec 2026 night) — line 1 / line 2
+- सच का सबसे बड़ा दुश्मन झूठ नहीं — / हमारा पक्का यक़ीन है। (pg107, haveli wooden door at golden hour, Nietzsche idea)
+- सबसे ज़्यादा प्यार ख़ुद से है — / सबसे कम भरोसा अपनी राय पर। (pg108, fogged bathroom mirror, Marcus Aurelius idea)
+- जिसे हम ‘मैं’ कहते हैं — / वो बस यादों की एक गठरी है। (pg109, stepwell sandstone panel, Hume idea)
