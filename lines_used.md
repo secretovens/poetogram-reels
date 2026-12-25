@@ -196,3 +196,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - सच का सबसे बड़ा दुश्मन झूठ नहीं — / हमारा पक्का यक़ीन है। (pg107, haveli wooden door at golden hour, Nietzsche idea)
 - सबसे ज़्यादा प्यार ख़ुद से है — / सबसे कम भरोसा अपनी राय पर। (pg108, fogged bathroom mirror, Marcus Aurelius idea)
 - जिसे हम ‘मैं’ कहते हैं — / वो बस यादों की एक गठरी है। (pg109, stepwell sandstone panel, Hume idea)
+
+## v10 scene two-liners (25 Dec 2026 night) — line 1 / line 2
+- हम जिस दिन का इंतज़ार करते रहे — / वो रोज़ आया, और चला गया। (pg110, railway platform notice board at dusk, Seneca idea)
+- ज़िंदगी के सबसे बड़े हादसे — / वो थे, जो कभी हुए ही नहीं। (pg111, Goa beach-shack turquoise signboard at sunrise, Seneca Letter 13 idea)
+- दुनिया का सबसे मुश्किल काम — / अकेले कमरे में, चुपचाप बैठना। (pg112, empty room ochre wall + window light, Pascal idea)
