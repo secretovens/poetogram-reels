@@ -2650,6 +2650,66 @@
       "posted": false,
       "media_id": null,
       "posted_at": null
+    },
+    {
+      "id": "pg113",
+      "series": "scene",
+      "location": "pondicherry_yellow_wall_bougainvillea_golden_hour",
+      "lines": [
+        "हम आज़ादी नहीं माँगते —",
+        "बस अपनी पसंद की ज़ंजीर माँगते हैं।"
+      ],
+      "elevenlabs_flow": "9z5fQxohcGyHmCTnYTdy",
+      "composition_node": "j4aVLVGYlhjB8uxOMD5q",
+      "video_url": "https://elevenlabsusercontent.com/database/workspace/c2c150bb56514974bbea1d0d0d608a83/content_generation/4T2YajHAgjoeNOa6HqeG/F27GHo7teN7VJaQQ7XlH/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_composition_pg113_2026-12-26T18%3A28%3A55.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_composition_pg113_2026-12-26T18%253A28%253A55.mp4&Expires=1798401600&KeyName=assets-cdn-key-1&Signature=9xssrNFyMQ3rH1PQyNY1Qtk0YbY=",
+      "url_expires": "2026-12-27T20:00:00Z",
+      "thumb_offset": 7000,
+      "is_ai_generated": true,
+      "caption": "हम आज़ादी नहीं माँगते —\nबस अपनी पसंद की ज़ंजीर माँगते हैं।\n\nरूसो (The Social Contract, 1762): “इंसान आज़ाद पैदा होता है, और हर जगह ज़ंजीरों में है।”\nफ़र्क़ बस इतना है — आज की ज़ंजीरें हम ख़ुद चुनकर पहनते हैं।\n\nएक शब्द में — आपकी ज़ंजीर का नाम? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #rousseau #azadi #likhahuasach",
+      "priority": 22,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "pg114",
+      "series": "scene",
+      "location": "village_school_chalkboard_morning_sunbeams",
+      "lines": [
+        "मन से छूटने की हर कोशिश —",
+        "मन ही कर रहा है।"
+      ],
+      "elevenlabs_flow": "9z5fQxohcGyHmCTnYTdy",
+      "composition_node": "ZLfH5yOAZWoqYaiwu5GC",
+      "video_url": "https://elevenlabsusercontent.com/database/workspace/c2c150bb56514974bbea1d0d0d608a83/content_generation/7L6aGMgI7OXjvukeUYk6/tsWeq6Vb3E6gycYpYxrC/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_composition_pg114_2026-12-26T18%3A28%3A52.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_composition_pg114_2026-12-26T18%253A28%253A52.mp4&Expires=1798401600&KeyName=assets-cdn-key-1&Signature=7p57XE-NTG9UxNbxg-1KlR-Nm7k=",
+      "url_expires": "2026-12-27T20:00:00Z",
+      "thumb_offset": 7000,
+      "is_ai_generated": true,
+      "caption": "मन से छूटने की हर कोशिश —\nमन ही कर रहा है।\n\nइसीलिए बुद्ध ने मन से लड़ना नहीं, उसे बस देखना सिखाया।\nजो देख रहा है, वो लड़ नहीं रहा।\n\nएक शब्द में — आपका मन सबसे ज़्यादा कहाँ भागता है? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #mann #buddha #likhahuasach",
+      "priority": 23,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "pg115",
+      "series": "scene",
+      "location": "wet_sand_golden_hour_wave",
+      "lines": [
+        "हम मौत से इतना डरते हैं —",
+        "जैसे अब तक जी रहे थे।"
+      ],
+      "elevenlabs_flow": "9z5fQxohcGyHmCTnYTdy",
+      "composition_node": "XpI3biGbJMVBYtLzFvuV",
+      "video_url": "https://elevenlabsusercontent.com/database/workspace/c2c150bb56514974bbea1d0d0d608a83/content_generation/3jiPGc7eeeu6S3x5ctVP/4uRLjEwlGDXH9gegaMIR/content.mp4?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_video_composition_pg115_2026-12-26T18%3A28%3A56.mp4%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_video_composition_pg115_2026-12-26T18%253A28%253A56.mp4&Expires=1798401600&KeyName=assets-cdn-key-1&Signature=MSPpdJL0x3DVFnxGQ7wkRkUu8CQ=",
+      "url_expires": "2026-12-27T20:00:00Z",
+      "thumb_offset": 7000,
+      "is_ai_generated": true,
+      "caption": "हम मौत से इतना डरते हैं —\nजैसे अब तक जी रहे थे।\n\nतॉल्स्तॉय की ‘इवान इल्यिच की मृत्यु’ (1886) में आख़िरी दिनों में इवान को एक ही सवाल डराता है — “अगर मेरी पूरी ज़िंदगी ही ग़लत थी तो?”\nडर मौत का नहीं, उन दिनों का है जो जिए ही नहीं।\n\nएक शब्द में — आज तक क्या जीना टाला? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #tolstoy #zindagi #likhahuasach",
+      "priority": 24,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
     }
   ],
   "carousels": [

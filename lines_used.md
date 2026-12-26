@@ -201,3 +201,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - हम जिस दिन का इंतज़ार करते रहे — / वो रोज़ आया, और चला गया। (pg110, railway platform notice board at dusk, Seneca idea)
 - ज़िंदगी के सबसे बड़े हादसे — / वो थे, जो कभी हुए ही नहीं। (pg111, Goa beach-shack turquoise signboard at sunrise, Seneca Letter 13 idea)
 - दुनिया का सबसे मुश्किल काम — / अकेले कमरे में, चुपचाप बैठना। (pg112, empty room ochre wall + window light, Pascal idea)
+
+## v10 scene two-liners (26 Dec 2026 night) — line 1 / line 2
+- हम आज़ादी नहीं माँगते — / बस अपनी पसंद की ज़ंजीर माँगते हैं। (pg113, Pondicherry yellow wall + bougainvillea, Rousseau idea)
+- मन से छूटने की हर कोशिश — / मन ही कर रहा है। (pg114, village school chalkboard in morning sun, Buddhist idea)
+- हम मौत से इतना डरते हैं — / जैसे अब तक जी रहे थे। (pg115, wet sand at golden hour, Tolstoy Ivan Ilyich idea)
