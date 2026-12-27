@@ -206,3 +206,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - हम आज़ादी नहीं माँगते — / बस अपनी पसंद की ज़ंजीर माँगते हैं। (pg113, Pondicherry yellow wall + bougainvillea, Rousseau idea)
 - मन से छूटने की हर कोशिश — / मन ही कर रहा है। (pg114, village school chalkboard in morning sun, Buddhist idea)
 - हम मौत से इतना डरते हैं — / जैसे अब तक जी रहे थे। (pg115, wet sand at golden hour, Tolstoy Ivan Ilyich idea)
+
+## v10 scene two-liners (27 Dec 2026 night) — line 1 / line 2
+- सब कुछ पाने की दौड़ में — / ‘बस, काफ़ी है’ कहना भूल गए। (pg116, Munnar tea-estate green signboard at sunrise, Seneca Letter 2 idea)
+- उम्मीद सबसे मीठी सज़ा है — / रोज़ कहती है, बस कल तक। (pg117, rooftop night brick wall, neon pink/cyan, Nietzsche HATH 71 idea)
+- दुख ने इतना नहीं तोड़ा — / जितना ‘मेरे साथ ही क्यों?’ ने। (pg118, library desk open notebook, Buddha's second arrow / Sallatha Sutta idea)
