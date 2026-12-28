@@ -211,3 +211,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - सब कुछ पाने की दौड़ में — / ‘बस, काफ़ी है’ कहना भूल गए। (pg116, Munnar tea-estate green signboard at sunrise, Seneca Letter 2 idea)
 - उम्मीद सबसे मीठी सज़ा है — / रोज़ कहती है, बस कल तक। (pg117, rooftop night brick wall, neon pink/cyan, Nietzsche HATH 71 idea)
 - दुख ने इतना नहीं तोड़ा — / जितना ‘मेरे साथ ही क्यों?’ ने। (pg118, library desk open notebook, Buddha's second arrow / Sallatha Sutta idea)
+
+## v10 scene two-liners (28 Dec 2026 night) — line 1 / line 2
+- अहंकार हार से नहीं डरता — / पकड़े जाने से डरता है। (pg119, theatre backstage green chalkboard + vanity bulbs, ego / persona idea)
+- हम सबसे ज़्यादा जिससे भागते हैं — / …………? (pg120, Wednesday "complete the line", highway truck-art tailgate at golden hour)
+- हमें चीज़ नहीं चाहिए — / उसे पाने वाला ‘मैं’ चाहिए। (pg121, Jaipur Pink City arch wall + brass lanterns, mimetic desire idea)
