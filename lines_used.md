@@ -216,3 +216,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - अहंकार हार से नहीं डरता — / पकड़े जाने से डरता है। (pg119, theatre backstage green chalkboard + vanity bulbs, ego / persona idea)
 - हम सबसे ज़्यादा जिससे भागते हैं — / …………? (pg120, Wednesday "complete the line", highway truck-art tailgate at golden hour)
 - हमें चीज़ नहीं चाहिए — / उसे पाने वाला ‘मैं’ चाहिए। (pg121, Jaipur Pink City arch wall + brass lanterns, mimetic desire idea)
+
+## v10 scene two-liners (29 Dec 2026 night) — line 1 / line 2
+- जीने की आदत पहले पड़ गई — / सोचने की बारी ही नहीं आई। (pg122, Manali snowfall café slate board at blue hour, Camus idea)
+- आख़िरी दिन ही क़ीमती लगता है — / बाक़ी सबको हमने ‘आम’ कह दिया। (pg123, fogged window at winter dawn, 31 Dec, Seneca idea)
+- सौ साल जियो या बीस — / छिनता सिर्फ़ यही एक पल है। (pg124, Marine Drive sea wall at sunset, Marcus Aurelius Meditations 2.14)
