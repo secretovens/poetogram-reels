@@ -2870,9 +2870,9 @@
       "url_expires": "2026-12-31T20:00:00Z",
       "thumb_offset": 7000,
       "is_ai_generated": true,
-      "posted": false,
-      "media_id": null,
-      "posted_at": null,
+      "posted": true,
+      "media_id": "18077409527784694",
+      "posted_at": "2026-12-31T08:16:33+05:30",
       "id": "pg123",
       "location": "fogged_window_winter_dawn_kulhad_marigold",
       "lines": [
@@ -2881,7 +2881,8 @@
       ],
       "priority": 32,
       "caption": "आख़िरी दिन ही क़ीमती लगता है —\nबाक़ी सबको हमने ‘आम’ कह दिया।\n\nसाल के आख़िरी दिन सब गिनते हैं कि क्या रह गया।\nजो रह गया, उसे किसी ‘आम’ दिन में ही होना था।\n\nइस साल का सबसे क़ीमती दिन, एक शब्द में? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #likhahuasach #newyear #zindagi",
-      "composition_node": "MUVWCwfORWIOTwyUcBdQ"
+      "composition_node": "MUVWCwfORWIOTwyUcBdQ",
+      "post_type": "main"
     },
     {
       "series": "scene",
@@ -3033,5 +3034,5 @@
       "posted": "retired"
     }
   ],
-  "last_stock_alert": "2026-12-23"
+  "last_stock_alert": "2026-12-31"
 }
