@@ -221,3 +221,9 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - जीने की आदत पहले पड़ गई — / सोचने की बारी ही नहीं आई। (pg122, Manali snowfall café slate board at blue hour, Camus idea)
 - आख़िरी दिन ही क़ीमती लगता है — / बाक़ी सबको हमने ‘आम’ कह दिया। (pg123, fogged window at winter dawn, 31 Dec, Seneca idea)
 - सौ साल जियो या बीस — / छिनता सिर्फ़ यही एक पल है। (pg124, Marine Drive sea wall at sunset, Marcus Aurelius Meditations 2.14)
+
+## v10 scene two-liners (31 Dec 2026 night — LOCAL renderer, no ElevenLabs credits) — line 1 / line 2
+- हर साल जश्न मनाते हैं — / कि ज़िंदगी से एक साल और घट गया। (pg125, fogged_window_new_year_fireworks_bokeh_local)
+- सच कड़वा नहीं लगता — / कड़वा लगता है, उसके बाद बदलना। (pg127, neon_brick_wall_pink_cyan_local)
+- संकल्प आज वाला ‘मैं’ लेता है — / निभाना कल वाले अजनबी को पड़ता है। (pg126, fogged_car_window_rain_signal_lights_local)
+- जिसे हम ‘मैं’ कहते हैं — / वो आदतों की एक भीड़ है। (pg128, neon_brick_wall_amber_violet_local)
