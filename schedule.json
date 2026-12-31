@@ -2891,9 +2891,9 @@
       "url_expires": "2026-12-31T20:00:00Z",
       "thumb_offset": 7000,
       "is_ai_generated": true,
-      "posted": false,
-      "media_id": null,
-      "posted_at": null,
+      "posted": true,
+      "media_id": "17925818904242397",
+      "posted_at": "2026-12-31T13:16:19+05:30",
       "id": "pg124",
       "location": "marine_drive_sea_wall_sunset",
       "lines": [
@@ -2902,7 +2902,8 @@
       ],
       "priority": 33,
       "caption": "सौ साल जियो या बीस —\nछिनता सिर्फ़ यही एक पल है।\n\nमार्कस ऑरेलियस (Meditations 2.14): सबसे लंबी और सबसे छोटी उम्र वाला, दोनों एक ही चीज़ खोते हैं — यह वर्तमान। बीता हुआ किसी के पास नहीं, आने वाला भी नहीं।\nसाल बदलता है, पर हाथ में हमेशा यही एक पल रहता है।\n\nइस पल आप कहाँ हैं, एक शब्द में? 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #likhahuasach #marcusaurelius #waqt",
-      "composition_node": "fy1l6RCnXn9zSTBf1MTT"
+      "composition_node": "fy1l6RCnXn9zSTBf1MTT",
+      "post_type": "main"
     }
   ],
   "carousels": [
