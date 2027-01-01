@@ -183,10 +183,72 @@ def render_neon(it, rows, sig, rng):
         return out * vign[..., None]
     return frame
 
+def render_chalk(it, rows, sig, rng):
+    """Classroom chalkboard in warm window light (added 1 Jan 2027). Board fills the middle; wooden frame,
+    chalk tray with two sticks, cream wall above/below, ghost smudges of erased writing, a diagonal sun beam."""
+    bx0, bx1, by0, by1 = it.get("board", [50, 1030, 250, 1560])
+    yy = np.arange(H, dtype=np.float32)[:, None]; xx = np.arange(W, dtype=np.float32)[None, :]
+    wall = hexc(it.get("wall", "#d9c7a3")); wood = hexc(it.get("wood", "#6b3f22")); board = hexc(it.get("board_col", "#2e4a3b"))
+    img = np.broadcast_to(wall, (H, W, 3)).copy()
+    img *= (1 + gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 30)[..., None] * 1.2)
+    fr = 34
+    inb = ((xx >= bx0) & (xx < bx1) & (yy >= by0) & (yy < by1)).astype(np.float32)
+    inf = ((xx >= bx0 - fr) & (xx < bx1 + fr) & (yy >= by0 - fr) & (yy < by1 + fr)).astype(np.float32)
+    grain = gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), (1, 14))  # wood grain
+    woodc = wood * (1 + grain[..., None] * 1.6) * (1 + 0.15 * np.sin(xx / 7.0)[..., None] * 0)
+    img = img * (1 - inf[..., None]) + woodc * inf[..., None]
+    # board: mottled slate green + erased ghost strokes
+    bt = board * (1 + gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 50)[..., None] * 2.2
+                  + gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 1.2)[..., None] * 0.10)
+    ghost = np.zeros((H, W), np.float32)
+    for _ in range(it.get("ghosts", 14)):
+        x, y = rng.uniform(bx0 + 40, bx1 - 200), rng.uniform(by0 + 60, by1 - 60); L = rng.uniform(150, 520)
+        ghost[int(y):int(y) + int(rng.uniform(30, 70)), int(x):int(min(bx1, x + L))] += rng.uniform(0.3, 1)
+    for _ in range(5):  # eraser swipes (arcs)
+        cx, cy, r = rng.uniform(bx0, bx1), rng.uniform(by0, by1), rng.uniform(150, 380)
+        d = np.abs(np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) - r)
+        ghost += np.clip(1 - d / 45, 0, 1) * rng.uniform(0.4, 0.9)
+    ghost = gaussian_filter(ghost, 12) * 0.09
+    bt = bt + ghost[..., None] * hexc("#e8efe6")
+    img = img * (1 - inb[..., None]) + bt * inb[..., None]
+    # inner frame shadow
+    sh = gaussian_filter(1 - inb, 10) * inb
+    img *= (1 - 0.5 * sh)[..., None]
+    # chalk tray + two sticks
+    ty = by1 + fr
+    img[ty:ty + 30, bx0 - fr - 10:bx1 + fr + 10] = wood * 0.75
+    img[ty + 26:ty + 40, bx0 - fr - 10:bx1 + fr + 10] *= 0.5
+    for (sx, c) in ((bx0 + 160, "#f4f1e6"), (bx0 + 250, "#f6d55c")):
+        img[ty - 14:ty + 2, sx:sx + 70] = hexc(c) * 0.92
+    # sun beam (diagonal warm band) + vignette
+    beam = np.clip(1 - np.abs((xx - 0.55 * yy) - it.get("beam_x", 180)) / 300, 0, 1) ** 1.5
+    img = img * (0.78 + 0.5 * beam[..., None] * hexc("#ffe1a8"))
+    vign = 1 - 0.5 * np.clip(((xx - 540) / 640) ** 2 + ((yy - 900) / 1150) ** 2, 0, 1) ** 1.3
+    img *= vign[..., None]
+    L = layout(it, rows, sig)
+    cols = [hexc(c) for c in it.get("chalk", ["#f4f1e6", "#f6d55c", "#f4f1e6"])]
+    rowcol = [cols[0], cols[0], cols[1], cols[1], cols[2]]
+    tex = np.clip(0.55 + rng.standard_normal((H, W)).astype(np.float32) * 0.35, 0, 1)
+    tex = np.clip(gaussian_filter(tex, 0.6) * 1.5 - 0.15, 0, 1)
+    pre = [(np.clip(m * 1.15, 0, 1) * tex, x0, x1) for (m, x0, x1) in L]
+    dust = [gaussian_filter(m, 6) * 0.18 for (m, _, _) in L]
+    def frame(t):
+        out = img.copy()
+        for k, ((m, x0, x1), c) in enumerate(zip(pre, rowcol)):
+            p = 1.0 if TIMES[k] is None else wipe_p(t, *TIMES[k])
+            if p <= 0: continue
+            cm = colmask(x0, x1, p, soft=10) if p < 1 else 1
+            a = (m * cm)[..., None] * 0.93; dd = (dust[k] * cm)[..., None]
+            out = out * (1 - a) + c * a + c * dd * 0.6
+        return out
+    return frame
+
+RENDER = {"fog": render_fog, "neon": render_neon, "chalk": render_chalk}
+
 def main(it):
     rng = np.random.default_rng(it.get("seed", 1))
     rows, sig = load_rows(it)
-    frame = (render_fog if it["mode"] == "fog" else render_neon)(it, rows, sig, rng)
+    frame = RENDER[it["mode"]](it, rows, sig, rng)
     dur = it.get("dur", 8); tmp = tempfile.mkdtemp()
     raw, wav = os.path.join(tmp, "v.mp4"), os.path.join(tmp, "m.wav")
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -216,7 +278,7 @@ def main(it):
 
 def still(it, t, path):
     rng = np.random.default_rng(it.get("seed", 1)); rows, sig = load_rows(it)
-    f = (render_fog if it["mode"] == "fog" else render_neon)(it, rows, sig, rng)(t)
+    f = RENDER[it["mode"]](it, rows, sig, rng)(t)
     Image.fromarray((np.clip(f, 0, 1) * 255).astype(np.uint8)).save(path, quality=88)
 
 if __name__ == "__main__":

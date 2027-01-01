@@ -80,5 +80,61 @@
   "ambient": "#141826",
   "maxw": 760,
   "y0": 480
+ },
+ {
+  "id": "pg129",
+  "mode": "fog",
+  "seed": 129,
+  "mood": "hopeful",
+  "sky": [
+   "#2a2f5e",
+   "#c97a8f"
+  ],
+  "palette": [
+   "#ffb3c7",
+   "#ffd6a0",
+   "#9fc4ff",
+   "#ff8fab",
+   "#fff0c2"
+  ],
+  "fog": "#c8bcc8",
+  "maxw": 800,
+  "y0": 480,
+  "n_far": 220,
+  "n_near": 40,
+  "sigw": 400
+ },
+ {
+  "id": "pg130",
+  "mode": "chalk",
+  "seed": 130,
+  "mood": "eastern",
+  "chalk": [
+   "#f4f1e6",
+   "#f6d55c",
+   "#f4f1e6"
+  ],
+  "board_col": "#2e4a3b",
+  "wall": "#dcc59b",
+  "maxw": 840,
+  "y0": 560,
+  "sigw": 360,
+  "cx": 540
+ },
+ {
+  "id": "pg131",
+  "mode": "neon",
+  "seed": 131,
+  "mood": "dark",
+  "neon": [
+   "#ff4f8b",
+   "#39ff88",
+   "#ffe3b0"
+  ],
+  "brick": "#3a2f2c",
+  "mortar": "#1c1816",
+  "ambient": "#141a18",
+  "maxw": 780,
+  "y0": 470
  }
 ]
