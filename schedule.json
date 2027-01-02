@@ -3057,6 +3057,69 @@
       "posted": false,
       "media_id": null,
       "posted_at": null
+    },
+    {
+      "id": "pg132",
+      "series": "scene",
+      "location": "wet_sand_golden_hour_stick_local",
+      "lines": [
+        "समुंदर के आगे हम छोटे लगते हैं —",
+        "इसीलिए वहाँ दुख भी छोटा लगता है।"
+      ],
+      "elevenlabs_flow": null,
+      "render": "local_glass",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/c56c85360f996b109fe67c465e1c5d7cea239010/reels/pg132.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/c56c85360f996b109fe67c465e1c5d7cea239010/covers/pg132.jpg",
+      "url_expires": "2027-12-31T00:00:00Z",
+      "thumb_offset": 6500,
+      "is_ai_generated": true,
+      "caption": "समुंदर के आगे हम छोटे लगते हैं —\nइसीलिए वहाँ दुख भी छोटा लगता है।\n\nदुख इसलिए बड़ा लगता है, क्योंकि हम ख़ुद को हर चीज़ के बीच में रखकर देखते हैं।\nसमुंदर वो ‘बीच’ छीन लेता है — और साथ में बोझ भी।\n\nआपका समुंदर कौन-सा? एक शब्द 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #likhahuasach #samundar #sukoon",
+      "priority": 41,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "pg133",
+      "series": "scene",
+      "location": "fogged_window_blue_hour_bokeh_local",
+      "lines": [
+        "ख़ुद को हम सबसे अच्छा जानते हैं —",
+        "इसीलिए सबसे ज़्यादा ख़ुद से छुपाते हैं।"
+      ],
+      "elevenlabs_flow": null,
+      "render": "local_glass",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/c56c85360f996b109fe67c465e1c5d7cea239010/reels/pg133.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/c56c85360f996b109fe67c465e1c5d7cea239010/covers/pg133.jpg",
+      "url_expires": "2027-12-31T00:00:00Z",
+      "thumb_offset": 6500,
+      "is_ai_generated": true,
+      "caption": "ख़ुद को हम सबसे अच्छा जानते हैं —\nइसीलिए सबसे ज़्यादा ख़ुद से छुपाते हैं।\n\nदोस्तोयेव्स्की, ‘नोट्स फ़्रॉम अंडरग्राउंड’ (1864): कुछ बातें ऐसी होती हैं, जो इंसान ख़ुद से कहने से भी डरता है।\nसबसे अच्छा जानने वाला ही सबसे अच्छा छुपा सकता है।\n\nसच या सुकून? एक शब्द 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #likhahuasach #khud #sach",
+      "priority": 42,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
+    },
+    {
+      "id": "pg134",
+      "series": "scene",
+      "location": "black_chalkboard_pink_chalk_local",
+      "lines": [
+        "जवाब जितने बढ़ते गए —",
+        "हम सवाल पूछना उतना ही भूलते गए।"
+      ],
+      "elevenlabs_flow": null,
+      "render": "local_glass",
+      "video_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/c56c85360f996b109fe67c465e1c5d7cea239010/reels/pg134.mp4",
+      "cover_url": "https://raw.githubusercontent.com/secretovens/poetogram-reels/c56c85360f996b109fe67c465e1c5d7cea239010/covers/pg134.jpg",
+      "url_expires": "2027-12-31T00:00:00Z",
+      "thumb_offset": 6500,
+      "is_ai_generated": true,
+      "caption": "जवाब जितने बढ़ते गए —\nहम सवाल पूछना उतना ही भूलते गए।\n\nबच्चा दिन में सैकड़ों ‘क्यों’ पूछता है।\nबड़े होकर हम ‘क्यों’ को बचपना समझने लगते हैं — और रटे हुए जवाबों को समझदारी।\n\nआपका आख़िरी ‘क्यों’ कब था? एक शब्द 👇\n\nलिखा हुआ सच · @its_poetogram\n\n#its_poetogram #hindiquotes #likhahuasach #sawal #soch",
+      "priority": 43,
+      "posted": false,
+      "media_id": null,
+      "posted_at": null
     }
   ],
   "carousels": [

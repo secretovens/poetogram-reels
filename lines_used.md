@@ -232,3 +232,8 @@ Earlier cards (not in series): हँसकर खोना और खोकर 
 - जिनकी नज़र से डरकर जीते रहे — / वो अपनी ही नज़र से डरे बैठे थे। (pg129, fogged_window_pink_dawn_bokeh_local, spotlight effect idea)
 - हम बीते कल को याद नहीं करते — / हर बार उसे नया लिख देते हैं। (pg130, classroom_chalkboard_window_sun_local, Nietzsche BGE 68 + memory reconsolidation)
 - जो सबसे ज़ोर से बोलता है — / वो अपने ही शक़ को चुप करा रहा है। (pg131, neon_brick_wall_pink_green_local, Hamlet 1600 idea)
+
+## v10 scene two-liners (2 Jan 2027 night — LOCAL renderer, no ElevenLabs credits) — line 1 / line 2
+- समुंदर के आगे हम छोटे लगते हैं — / इसीलिए वहाँ दुख भी छोटा लगता है। (pg132, wet_sand_golden_hour_stick_local, awe / small-self idea)
+- ख़ुद को हम सबसे अच्छा जानते हैं — / इसीलिए सबसे ज़्यादा ख़ुद से छुपाते हैं। (pg133, fogged_window_blue_hour_bokeh_local, Dostoevsky Notes from Underground 1864)
+- जवाब जितने बढ़ते गए — / हम सवाल पूछना उतना ही भूलते गए। (pg134, black_chalkboard_pink_chalk_local, curiosity vs certainty)
