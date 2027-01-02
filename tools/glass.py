@@ -4,6 +4,7 @@ Made 31 Dec 2026 when ElevenLabs credits ran out (reset 4 Jan). Modes:
   fog  — night city bokeh behind a fogged window; the lines are wiped into the fog by a finger (clear glass shows through),
          drips run from the letters, a few rain drops slide down.  palette = list of bokeh colours, sky = [top, bottom].
   neon — dark brick wall at night; the lines are neon tubes that flicker on row by row and light the bricks.
+  chalk — classroom chalkboard in window light (1 Jan).  sand — wet sand at golden hour, written with a stick (2 Jan).
 Usage: python3 tools/glass.py <id> [<id>...]   (items in tools/glass_items.json; rows from samples/ov/local/<id>_r1.png ...)
 Output: reels/<id>.mp4 (8 s, 1080x1920, 30 fps, -14 LUFS), covers/<id>.jpg"""
 import json, os, sys, subprocess, tempfile, numpy as np
@@ -243,7 +244,72 @@ def render_chalk(it, rows, sig, rng):
         return out
     return frame
 
-RENDER = {"fog": render_fog, "neon": render_neon, "chalk": render_chalk}
+def render_sand(it, rows, sig, rng):
+    """Wet sand at golden hour (added 2 Jan 2027). Sea + moving foam line at the top, glossy wet sand reflecting the
+    warm sky, drier ripple sand lower down; the lines are drawn INTO the sand with a stick (dark grooves, lit lower lip,
+    pushed-up rim), sun glints twinkle on the wet sand, a stick lies at the bottom."""
+    yy = np.arange(H, dtype=np.float32)[:, None]; xx = np.arange(W, dtype=np.float32)[None, :]
+    sea_y = it.get("sea_y", 330)
+    sky0, sky1 = hexc(it.get("sea_top", "#2f5f73")), hexc(it.get("sea_bot", "#e0a15e"))
+    g = np.clip(yy / sea_y, 0, 1)[..., None]
+    sea = sky0 * (1 - g) + sky1 * g
+    sea = np.broadcast_to(sea, (H, W, 3)).copy()
+    sea *= (1 + gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), (1.5, 18))[..., None] * 0.9)
+    # sun path: bright column of glints on the water
+    col = np.exp(-((xx - it.get("sun_x", 700)) / 160) ** 2)
+    gl = (rng.random((H, W)) > 0.985).astype(np.float32) * col
+    sea += gaussian_filter(gl, (0.6, 2.5))[..., None] * hexc("#fff1c9") * 5
+    wet = hexc(it.get("wet", "#8a6a4c")); dry = hexc(it.get("dry", "#d6b48a"))
+    gd = np.clip((yy - sea_y) / (H - sea_y), 0, 1)[..., None] ** 1.3
+    sand = wet * (1 - gd) + dry * gd
+    warp = gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 30) * 260
+    rip = np.sin((yy + warp) / 11.0) * 0.5 + 0.5
+    rip = gaussian_filter(rip, 1.2) * np.clip((yy - 1250) / 400, 0, 1)        # ripples only on the drier lower sand
+    sand = sand * (1 + (rip[..., None] - 0.5) * 0.16)
+    sand *= (1 + gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 0.8)[..., None] * 0.07
+             + gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 60)[..., None] * 1.3)
+    sheen = np.clip(1 - (yy - sea_y) / 900, 0, 1) ** 2 * np.exp(-((xx - it.get("sun_x", 700)) / 420) ** 2)
+    sand = sand + sheen[..., None] * hexc("#ffcf8a") * 0.35
+    sparks = [(rng.uniform(0, W), rng.uniform(sea_y + 60, sea_y + 900), rng.uniform(0, 6.3), rng.uniform(1.5, 4)) for _ in range(70)]
+    # stick at the bottom
+    stick = np.zeros((H, W), np.float32)
+    for k in range(260):
+        x = 640 + k * 1.3; y = 1735 - k * 0.42
+        stick[int(y) - 5:int(y) + 6, int(x):int(x) + 3] = 1
+    stick = gaussian_filter(stick, 1.2)
+    L = layout(it, rows, sig)
+    grooves = []
+    for (m, x0, x1) in L:
+        d = gaussian_filter(np.clip(m * 1.4, 0, 1), 1.6)
+        gy = np.gradient(gaussian_filter(m, 3.0), axis=0)
+        rim = np.clip(gaussian_filter(m, 7) * 1.6 - d * 1.2, 0, 1)
+        grooves.append((d, gy, rim, x0, x1))
+    vign = 1 - 0.5 * np.clip(((xx - 540) / 640) ** 2 + ((yy - 900) / 1150) ** 2, 0, 1) ** 1.3
+    def frame(t):
+        fy = sea_y + 38 * np.sin(t * 0.8) + 18 * np.sin(xx / 90 + t * 1.3) + gaussian_filter(np.zeros(1), 1)[0]
+        wetband = np.clip((fy + 40 - yy) / 40, 0, 1)                 # water over the sand
+        foam = np.clip(1 - np.abs(yy - fy) / 16, 0, 1) * (0.7 + 0.3 * np.sin(xx / 13 + t * 3)) 
+        out = sand * (1 - wetband[..., None]) + sea * wetband[..., None]
+        out = out + foam[..., None] * hexc("#fff8ee") * 0.9
+        for k, (d, gy, rim, x0, x1) in enumerate(grooves):
+            p = 1.0 if TIMES[k] is None else wipe_p(t, *TIMES[k])
+            if p <= 0: continue
+            cm = colmask(x0, x1, p, soft=12) if p < 1 else 1
+            dd, gg, rr = d * cm, gy * cm, rim * cm
+            out = out * (1 - 0.62 * dd[..., None]) + np.clip(gg, 0, None)[..., None] * 9 * hexc("#ffd9a0") \
+                  - np.clip(-gg, 0, None)[..., None] * 6 * 0.3 + rr[..., None] * hexc("#f3d2a2") * 0.10
+        tw = np.zeros((H, W), np.float32)
+        for (x, y, ph, r) in sparks:
+            a = max(0.0, np.sin(t * 2.2 + ph)) ** 6
+            if a < 0.05: continue
+            tw[int(y) - 1:int(y) + 2, int(x) - int(r * 3):int(x) + int(r * 3)] += a
+            tw[int(y) - int(r * 2):int(y) + int(r * 2), int(x) - 1:int(x) + 2] += a * 0.7
+        out = out + gaussian_filter(tw, 1.0)[..., None] * hexc("#fff3d6") * 1.2
+        out = out * (1 - 0.8 * stick[..., None]) + stick[..., None] * hexc("#5b3b22") * 0.8
+        return np.clip(out, 0, 1.2) * vign[..., None]
+    return frame
+
+RENDER = {"fog": render_fog, "neon": render_neon, "chalk": render_chalk, "sand": render_sand}
 
 def main(it):
     rng = np.random.default_rng(it.get("seed", 1))

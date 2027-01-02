@@ -1,140 +1,196 @@
 [
- {
-  "id": "pg125",
-  "mode": "fog",
-  "seed": 125,
-  "mood": "dark",
-  "sky": [
-   "#1a2350",
-   "#4a2a55"
-  ],
-  "palette": [
-   "#ffb347",
-   "#ff5fa2",
-   "#47d1ff",
-   "#ffd27a",
-   "#c86bff"
-  ],
-  "fireworks": [
-   "#ff5fa2",
-   "#ffd27a",
-   "#7fe3ff"
-  ],
-  "fog": "#b4b8cc",
-  "maxw": 800,
-  "y0": 480,
-  "n_far": 240,
-  "n_near": 45,
-  "sigw": 400
- },
- {
-  "id": "pg127",
-  "mode": "neon",
-  "seed": 127,
-  "mood": "eastern",
-  "neon": [
-   "#ff3fa4",
-   "#36e6ff",
-   "#ffd86b"
-  ],
-  "brick": "#5a2a26",
-  "ambient": "#2a3148",
-  "maxw": 780,
-  "y0": 470
- },
- {
-  "id": "pg126",
-  "mode": "fog",
-  "seed": 126,
-  "mood": "hopeful",
-  "sky": [
-   "#13303a",
-   "#2c3b3a"
-  ],
-  "palette": [
-   "#ff3b3b",
-   "#ff6a3d",
-   "#3dff8a",
-   "#ffb347",
-   "#ffe08a"
-  ],
-  "fog": "#a9b6b8",
-  "maxw": 820,
-  "y0": 470,
-  "n_far": 240,
-  "n_near": 45,
-  "sigw": 400
- },
- {
-  "id": "pg128",
-  "mode": "neon",
-  "seed": 128,
-  "mood": "dark",
-  "neon": [
-   "#ff8a3d",
-   "#b98bff",
-   "#fff1c1"
-  ],
-  "brick": "#34354f",
-  "mortar": "#1a1a24",
-  "ambient": "#141826",
-  "maxw": 760,
-  "y0": 480
- },
- {
-  "id": "pg129",
-  "mode": "fog",
-  "seed": 129,
-  "mood": "hopeful",
-  "sky": [
-   "#2a2f5e",
-   "#c97a8f"
-  ],
-  "palette": [
-   "#ffb3c7",
-   "#ffd6a0",
-   "#9fc4ff",
-   "#ff8fab",
-   "#fff0c2"
-  ],
-  "fog": "#c8bcc8",
-  "maxw": 800,
-  "y0": 480,
-  "n_far": 220,
-  "n_near": 40,
-  "sigw": 400
- },
- {
-  "id": "pg130",
-  "mode": "chalk",
-  "seed": 130,
-  "mood": "eastern",
-  "chalk": [
-   "#f4f1e6",
-   "#f6d55c",
-   "#f4f1e6"
-  ],
-  "board_col": "#2e4a3b",
-  "wall": "#dcc59b",
-  "maxw": 840,
-  "y0": 560,
-  "sigw": 360,
-  "cx": 540
- },
- {
-  "id": "pg131",
-  "mode": "neon",
-  "seed": 131,
-  "mood": "dark",
-  "neon": [
-   "#ff4f8b",
-   "#39ff88",
-   "#ffe3b0"
-  ],
-  "brick": "#3a2f2c",
-  "mortar": "#1c1816",
-  "ambient": "#141a18",
-  "maxw": 780,
-  "y0": 470
- }
+{
+"id": "pg125",
+"mode": "fog",
+"seed": 125,
+"mood": "dark",
+"sky": [
+"#1a2350",
+"#4a2a55"
+],
+"palette": [
+"#ffb347",
+"#ff5fa2",
+"#47d1ff",
+"#ffd27a",
+"#c86bff"
+],
+"fireworks": [
+"#ff5fa2",
+"#ffd27a",
+"#7fe3ff"
+],
+"fog": "#b4b8cc",
+"maxw": 800,
+"y0": 480,
+"n_far": 240,
+"n_near": 45,
+"sigw": 400
+},
+{
+"id": "pg127",
+"mode": "neon",
+"seed": 127,
+"mood": "eastern",
+"neon": [
+"#ff3fa4",
+"#36e6ff",
+"#ffd86b"
+],
+"brick": "#5a2a26",
+"ambient": "#2a3148",
+"maxw": 780,
+"y0": 470
+},
+{
+"id": "pg126",
+"mode": "fog",
+"seed": 126,
+"mood": "hopeful",
+"sky": [
+"#13303a",
+"#2c3b3a"
+],
+"palette": [
+"#ff3b3b",
+"#ff6a3d",
+"#3dff8a",
+"#ffb347",
+"#ffe08a"
+],
+"fog": "#a9b6b8",
+"maxw": 820,
+"y0": 470,
+"n_far": 240,
+"n_near": 45,
+"sigw": 400
+},
+{
+"id": "pg128",
+"mode": "neon",
+"seed": 128,
+"mood": "dark",
+"neon": [
+"#ff8a3d",
+"#b98bff",
+"#fff1c1"
+],
+"brick": "#34354f",
+"mortar": "#1a1a24",
+"ambient": "#141826",
+"maxw": 760,
+"y0": 480
+},
+{
+"id": "pg129",
+"mode": "fog",
+"seed": 129,
+"mood": "hopeful",
+"sky": [
+"#2a2f5e",
+"#c97a8f"
+],
+"palette": [
+"#ffb3c7",
+"#ffd6a0",
+"#9fc4ff",
+"#ff8fab",
+"#fff0c2"
+],
+"fog": "#c8bcc8",
+"maxw": 800,
+"y0": 480,
+"n_far": 220,
+"n_near": 40,
+"sigw": 400
+},
+{
+"id": "pg130",
+"mode": "chalk",
+"seed": 130,
+"mood": "eastern",
+"chalk": [
+"#f4f1e6",
+"#f6d55c",
+"#f4f1e6"
+],
+"board_col": "#2e4a3b",
+"wall": "#dcc59b",
+"maxw": 840,
+"y0": 560,
+"sigw": 360,
+"cx": 540
+},
+{
+"id": "pg131",
+"mode": "neon",
+"seed": 131,
+"mood": "dark",
+"neon": [
+"#ff4f8b",
+"#39ff88",
+"#ffe3b0"
+],
+"brick": "#3a2f2c",
+"mortar": "#1c1816",
+"ambient": "#141a18",
+"maxw": 780,
+"y0": 470
+},
+{
+"id": "pg132",
+"mode": "sand",
+"seed": 132,
+"mood": "hopeful",
+"maxw": 820,
+"y0": 600,
+"sigw": 340,
+"sea_y": 330,
+"sun_x": 720
+},
+{
+"id": "pg133",
+"mode": "fog",
+"seed": 133,
+"mood": "dark",
+"sky": [
+"#14285a",
+"#5b6fb0"
+],
+"palette": [
+"#ffc46b",
+"#8fd3ff",
+"#ff9a5c",
+"#c9b6ff",
+"#fff0c2"
+],
+"fog": "#b4c3dd",
+"maxw": 820,
+"y0": 500,
+"n_far": 260,
+"n_near": 44,
+"sigw": 380,
+"fog_lift": 0.42,
+"clear_gain": 2.0,
+"drips": 1
+},
+{
+"id": "pg134",
+"mode": "chalk",
+"seed": 134,
+"mood": "eastern",
+"chalk": [
+"#f4f1e6",
+"#ff8fc0",
+"#f4f1e6"
+],
+"board_col": "#1f2426",
+"wall": "#c9d8d0",
+"wood": "#5a3a26",
+"maxw": 840,
+"y0": 560,
+"sigw": 360,
+"cx": 540,
+"beam_x": 260
+}
 ]
